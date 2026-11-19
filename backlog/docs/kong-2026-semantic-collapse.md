@@ -124,5 +124,4 @@ loop does not collapse, so two outcomes matter:
 - the text arm does not collapse either, which points to their design (the
   shared start, the agents' memory of the history).
 
-None of these has been costed. It is recorded here as an open question, not a
-task.
+None of these has been costed. TASK-111 takes the text-only arm forward.
