@@ -22,6 +22,8 @@ priority: medium
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+Roles (2026-12-02): this is the text-only arm of TASK-112. Sungyeon owns the question and the analysis (AC#1, AC#4); the pipeline support and the run (AC#2, AC#3) are proposed for Ben, subject to his agreement.
+
 Kong et al. (2026, arXiv:2605.17193) run text-only closed loops of LLM agents for 1,000 rounds and report semantic collapse. Our image-text loops do not collapse: in the follow-up (experiment 01a10613) memory is 0.25 at 1,000 text states and still falling, and runs from different prompts converge only 5-8% (drift-and-memory.md). backlog/docs/kong-2026-semantic-collapse.md, "The question it raises: is it the modality?", sets out why the two cannot be compared directly and what would separate the explanations.
 
 The obvious difference is the image step, and two things change there. A diffusion seed adds fresh noise at every step, while our captioners decode greedily (decision-02). And a captioner sees only the last image, never the run's history. Either could be what keeps our runs moving and our strangers apart. Kong's design differs in other ways too (three agents, a shared history, a topic-free start), so their data cannot settle it.
