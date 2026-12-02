@@ -1,0 +1,201 @@
+item,experiment,network,captioner,initial_prompt,run_number,text_state,band
+L001,01a09e21,"[""SD35Medium"",""Moondream3""]",Moondream3,two friends talking at a cafe,1,9,early
+L002,01a09e21,"[""Flux2Klein"",""Gemma4""]",Gemma4,a glass bottle beside a candle,1,138,late
+L003,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a family dinner in a small kitchen,0,144,late
+L004,01a09e21,"[""SD35Medium"",""Moondream3""]",Moondream3,a glass bottle beside a candle,1,0,early
+L005,01a09e21,"[""Flux2Dev"",""JoyCaption""]",JoyCaption,a woman reading beside a window,0,130,late
+L006,01a09e21,"[""SD35Medium"",""JoyCaption""]",JoyCaption,"a bookshelf filled with plants, books, and photographs",1,139,late
+L007,01a10613,"[""SD35Medium"",""Moondream3""]",Moondream3,a train station with travellers carrying colourful luggage,0,986,late
+L008,01a09e21,"[""SD35Medium"",""Gemma4""]",Gemma4,a train station with travellers carrying colourful luggage,1,9,early
+L009,01a09e21,"[""Flux2Dev"",""Gemma4""]",Gemma4,a man standing in a doorway,0,145,late
+L010,01a09e21,"[""ZImageTurbo"",""JoyCaption""]",JoyCaption,a library with impossible architecture,1,7,early
+L011,01a09e21,"[""Flux2Klein"",""JoyCaption""]",JoyCaption,the feeling of nostalgia,0,4,early
+L012,01a09e21,"[""Flux2Klein"",""JoyCaption""]",JoyCaption,a festival procession moving through a narrow street,1,6,early
+L013,01a10613,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a train station with travellers carrying colourful luggage,4,987,late
+L014,01a09e21,"[""Flux2Dev"",""Qwen25VL""]",Qwen25VL,a woman reading beside a window,1,148,late
+L015,01a09e21,"[""ZImageTurbo"",""JoyCaption""]",JoyCaption,two friends talking at a cafe,0,134,late
+L016,01a09e21,"[""Flux2Klein"",""JoyCaption""]",JoyCaption,the feeling of nostalgia,1,134,late
+L017,01a09e21,"[""Flux2Dev"",""Moondream3""]",Moondream3,"a bookshelf filled with plants, books, and photographs",0,0,early
+L018,01a09e21,"[""SD35Medium"",""Qwen25VL""]",Qwen25VL,"a market stall displaying fruit, flowers, and handmade crafts",0,138,late
+L019,01a10613,"[""ZImageTurbo"",""Gemma4""]",Gemma4,firefighters responding to a building fire,6,994,late
+L020,01a10613,"[""Flux2Klein"",""Moondream3""]",Moondream3,a city slowly turning into a forest,5,997,late
+L021,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,"a bookshelf filled with plants, books, and photographs",1,133,late
+L022,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,a storm approaching a fishing village,0,1,early
+L023,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a bicycle leaning against a brick wall,1,5,early
+L024,01a09e21,"[""SD35Medium"",""JoyCaption""]",JoyCaption,a glass bottle beside a candle,0,148,late
+L025,01a09e21,"[""ZImageTurbo"",""Qwen25VL""]",Qwen25VL,a train station with travellers carrying colourful luggage,0,135,late
+L026,01a09e21,"[""ZImageTurbo"",""Gemma4""]",Gemma4,a bicycle leaning against a brick wall,0,1,early
+L027,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a man standing in a doorway,1,4,early
+L028,01a09e21,"[""ZImageTurbo"",""Qwen25VL""]",Qwen25VL,a glass bottle beside a candle,0,148,late
+L029,01a09e21,"[""Flux2Klein"",""JoyCaption""]",JoyCaption,"a market stall displaying fruit, flowers, and handmade crafts",1,142,late
+L030,01a09e21,"[""Flux2Dev"",""Gemma4""]",Gemma4,two friends talking at a cafe,0,140,late
+L031,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,a family dinner in a small kitchen,0,2,early
+L032,01a09e21,"[""SD35Medium"",""Moondream3""]",Moondream3,a library with impossible architecture,1,2,early
+L033,01a09e21,"[""Flux2Dev"",""JoyCaption""]",JoyCaption,a woman reading beside a window,0,0,early
+L034,01a09e21,"[""SD35Medium"",""Gemma4""]",Gemma4,a red apple on a wooden table,0,4,early
+L035,01a10613,"[""Flux2Klein"",""Moondream3""]",Moondream3,firefighters responding to a building fire,5,987,late
+L036,01a09e21,"[""ZImageTurbo"",""JoyCaption""]",JoyCaption,a train station with travellers carrying colourful luggage,0,148,late
+L037,01a09e21,"[""Flux2Dev"",""Gemma4""]",Gemma4,a woman reading beside a window,1,146,late
+L038,01a09e21,"[""ZImageTurbo"",""Qwen25VL""]",Qwen25VL,a train station with travellers carrying colourful luggage,0,0,early
+L039,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,a city slowly turning into a forest,1,4,early
+L040,01a10613,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a city slowly turning into a forest,0,995,late
+L041,01a09e21,"[""SD35Medium"",""Qwen25VL""]",Qwen25VL,a machine dreaming of a forest,0,131,late
+L042,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,the feeling of nostalgia,1,133,late
+L043,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,a festival procession moving through a narrow street,1,139,late
+L044,01a09e21,"[""Flux2Dev"",""Moondream3""]",Moondream3,a glass bottle beside a candle,1,137,late
+L045,01a10613,"[""ZImageTurbo"",""Gemma4""]",Gemma4,firefighters responding to a building fire,6,980,late
+L046,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,a red apple on a wooden table,0,8,early
+L047,01a10613,"[""SD35Medium"",""Gemma4""]",Gemma4,a man standing in a doorway,2,983,late
+L048,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,two friends talking at a cafe,1,7,early
+L049,01a09e21,"[""ZImageTurbo"",""JoyCaption""]",JoyCaption,two friends talking at a cafe,0,5,early
+L050,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a woman reading beside a window,1,144,late
+L051,01a09e21,"[""Flux2Klein"",""Gemma4""]",Gemma4,a cat sitting on a windowsill,1,133,late
+L052,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,"a bookshelf filled with plants, books, and photographs",1,138,late
+L053,01a09e21,"[""SD35Medium"",""Gemma4""]",Gemma4,a woman reading beside a window,1,9,early
+L054,01a09e21,"[""SD35Medium"",""Moondream3""]",Moondream3,"a market stall displaying fruit, flowers, and handmade crafts",0,140,late
+L055,01a10613,"[""Flux2Klein"",""Gemma4""]",Gemma4,a train station with travellers carrying colourful luggage,1,990,late
+L056,01a10613,"[""Flux2Klein"",""Gemma4""]",Gemma4,a city slowly turning into a forest,2,992,late
+L057,01a09e21,"[""ZImageTurbo"",""JoyCaption""]",JoyCaption,a cat sitting on a windowsill,1,142,late
+L058,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a cat sitting on a windowsill,0,5,early
+L059,01a10613,"[""ZImageTurbo"",""Gemma4""]",Gemma4,a city slowly turning into a forest,3,993,late
+L060,01a10613,"[""Flux2Klein"",""Gemma4""]",Gemma4,a red apple on a wooden table,7,993,late
+L061,01a09e21,"[""Flux2Dev"",""Moondream3""]",Moondream3,a picnic basket under a tree beside a river,1,138,late
+L062,01a09e21,"[""Flux2Klein"",""JoyCaption""]",JoyCaption,a bustling Tokyo street at night,0,7,early
+L063,01a09e21,"[""Flux2Klein"",""Gemma4""]",Gemma4,a library with impossible architecture,1,145,late
+L064,01a10613,"[""SD35Medium"",""Moondream3""]",Moondream3,firefighters responding to a building fire,0,997,late
+L065,01a09e21,"[""Flux2Klein"",""Gemma4""]",Gemma4,a storm approaching a fishing village,0,2,early
+L066,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,a library with impossible architecture,1,144,late
+L067,01a09e21,"[""Flux2Dev"",""JoyCaption""]",JoyCaption,a red apple on a wooden table,1,2,early
+L068,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,a cat sitting on a windowsill,0,136,late
+L069,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,"a bookshelf filled with plants, books, and photographs",1,9,early
+L070,01a10613,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a train station with travellers carrying colourful luggage,0,989,late
+L071,01a09e21,"[""Flux2Dev"",""Qwen25VL""]",Qwen25VL,a woman reading beside a window,0,8,early
+L072,01a09e21,"[""Flux2Dev"",""Moondream3""]",Moondream3,a city slowly turning into a forest,0,140,late
+L073,01a09e21,"[""ZImageTurbo"",""Gemma4""]",Gemma4,a machine dreaming of a forest,0,135,late
+L074,01a10613,"[""Flux2Klein"",""Gemma4""]",Gemma4,a red apple on a wooden table,2,987,late
+L075,01a09e21,"[""Flux2Klein"",""Gemma4""]",Gemma4,firefighters responding to a building fire,1,137,late
+L076,01a09e21,"[""Flux2Dev"",""JoyCaption""]",JoyCaption,a picnic basket under a tree beside a river,0,9,early
+L077,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,the feeling of nostalgia,1,8,early
+L078,01a10613,"[""ZImageTurbo"",""Gemma4""]",Gemma4,a man standing in a doorway,6,980,late
+L079,01a09e21,"[""ZImageTurbo"",""JoyCaption""]",JoyCaption,a city slowly turning into a forest,1,137,late
+L080,01a09e21,"[""ZImageTurbo"",""Qwen25VL""]",Qwen25VL,a city slowly turning into a forest,0,5,early
+L081,01a10613,"[""SD35Medium"",""Gemma4""]",Gemma4,a train station with travellers carrying colourful luggage,7,992,late
+L082,01a09e21,"[""Flux2Klein"",""JoyCaption""]",JoyCaption,a bicycle leaning against a brick wall,0,2,early
+L083,01a09e21,"[""SD35Medium"",""Gemma4""]",Gemma4,a machine dreaming of a forest,0,1,early
+L084,01a10613,"[""Flux2Klein"",""Moondream3""]",Moondream3,a man standing in a doorway,7,991,late
+L085,01a09e21,"[""SD35Medium"",""Qwen25VL""]",Qwen25VL,two friends talking at a cafe,0,137,late
+L086,01a10613,"[""SD35Medium"",""Gemma4""]",Gemma4,a city slowly turning into a forest,5,985,late
+L087,01a10613,"[""SD35Medium"",""Moondream3""]",Moondream3,a red apple on a wooden table,6,986,late
+L088,01a09e21,"[""SD35Medium"",""JoyCaption""]",JoyCaption,a storm approaching a fishing village,1,137,late
+L089,01a09e21,"[""ZImageTurbo"",""JoyCaption""]",JoyCaption,a picnic basket under a tree beside a river,0,131,late
+L090,01a10613,"[""Flux2Klein"",""Gemma4""]",Gemma4,a man standing in a doorway,4,981,late
+L091,01a10613,"[""Flux2Klein"",""Gemma4""]",Gemma4,a red apple on a wooden table,6,991,late
+L092,01a09e21,"[""SD35Medium"",""JoyCaption""]",JoyCaption,a machine dreaming of a forest,0,141,late
+L093,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a storm approaching a fishing village,1,138,late
+L094,01a09e21,"[""ZImageTurbo"",""JoyCaption""]",JoyCaption,"a bookshelf filled with plants, books, and photographs",1,9,early
+L095,01a09e21,"[""Flux2Dev"",""Gemma4""]",Gemma4,the feeling of nostalgia,1,1,early
+L096,01a10613,"[""SD35Medium"",""Gemma4""]",Gemma4,a man standing in a doorway,3,988,late
+L097,01a09e21,"[""ZImageTurbo"",""Qwen25VL""]",Qwen25VL,a storm approaching a fishing village,0,141,late
+L098,01a10613,"[""SD35Medium"",""Moondream3""]",Moondream3,a red apple on a wooden table,2,997,late
+L099,01a09e21,"[""SD35Medium"",""Qwen25VL""]",Qwen25VL,the feeling of nostalgia,0,9,early
+L100,01a09e21,"[""SD35Medium"",""JoyCaption""]",JoyCaption,a storm approaching a fishing village,1,7,early
+L101,01a10613,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a city slowly turning into a forest,4,985,late
+L102,01a09e21,"[""Flux2Klein"",""Gemma4""]",Gemma4,the feeling of nostalgia,1,133,late
+L103,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,a family dinner in a small kitchen,1,9,early
+L104,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,a man standing in a doorway,0,140,late
+L105,01a09e21,"[""ZImageTurbo"",""Qwen25VL""]",Qwen25VL,a man standing in a doorway,0,132,late
+L106,01a10613,"[""Flux2Klein"",""Moondream3""]",Moondream3,a red apple on a wooden table,1,996,late
+L107,01a09e21,"[""Flux2Dev"",""Gemma4""]",Gemma4,"a bookshelf filled with plants, books, and photographs",1,8,early
+L108,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,a picnic basket under a tree beside a river,0,137,late
+L109,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a woman reading beside a window,1,5,early
+L110,01a09e21,"[""Flux2Klein"",""JoyCaption""]",JoyCaption,a library with impossible architecture,1,137,late
+L111,01a09e21,"[""ZImageTurbo"",""Gemma4""]",Gemma4,"a market stall displaying fruit, flowers, and handmade crafts",0,139,late
+L112,01a09e21,"[""SD35Medium"",""Gemma4""]",Gemma4,a city slowly turning into a forest,1,6,early
+L113,01a09e21,"[""SD35Medium"",""Gemma4""]",Gemma4,a cat sitting on a windowsill,0,1,early
+L114,01a09e21,"[""Flux2Dev"",""Gemma4""]",Gemma4,a family dinner in a small kitchen,0,4,early
+L115,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,a picnic basket under a tree beside a river,0,5,early
+L116,01a10613,"[""Flux2Klein"",""Gemma4""]",Gemma4,a red apple on a wooden table,5,986,late
+L117,01a09e21,"[""Flux2Dev"",""Gemma4""]",Gemma4,a picnic basket under a tree beside a river,1,1,early
+L118,01a09e21,"[""SD35Medium"",""Gemma4""]",Gemma4,a festival procession moving through a narrow street,1,145,late
+L119,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,firefighters responding to a building fire,1,130,late
+L120,01a09e21,"[""ZImageTurbo"",""JoyCaption""]",JoyCaption,firefighters responding to a building fire,0,2,early
+L121,01a09e21,"[""ZImageTurbo"",""Gemma4""]",Gemma4,"a bookshelf filled with plants, books, and photographs",1,133,late
+L122,01a09e21,"[""ZImageTurbo"",""JoyCaption""]",JoyCaption,a family dinner in a small kitchen,0,8,early
+L123,01a09e21,"[""Flux2Dev"",""JoyCaption""]",JoyCaption,a cat sitting on a windowsill,0,3,early
+L124,01a10613,"[""ZImageTurbo"",""Gemma4""]",Gemma4,firefighters responding to a building fire,4,995,late
+L125,01a09e21,"[""ZImageTurbo"",""Qwen25VL""]",Qwen25VL,a festival procession moving through a narrow street,1,9,early
+L126,01a09e21,"[""SD35Medium"",""Gemma4""]",Gemma4,two friends talking at a cafe,0,8,early
+L127,01a09e21,"[""Flux2Dev"",""Qwen25VL""]",Qwen25VL,a family dinner in a small kitchen,1,132,late
+L128,01a09e21,"[""SD35Medium"",""JoyCaption""]",JoyCaption,a bicycle leaning against a brick wall,0,149,late
+L129,01a09e21,"[""Flux2Dev"",""Gemma4""]",Gemma4,a glass bottle beside a candle,0,9,early
+L130,01a09e21,"[""SD35Medium"",""JoyCaption""]",JoyCaption,a man standing in a doorway,1,4,early
+L131,01a09e21,"[""SD35Medium"",""Qwen25VL""]",Qwen25VL,a picnic basket under a tree beside a river,0,8,early
+L132,01a09e21,"[""SD35Medium"",""Gemma4""]",Gemma4,firefighters responding to a building fire,0,9,early
+L133,01a09e21,"[""Flux2Dev"",""Qwen25VL""]",Qwen25VL,the feeling of nostalgia,1,133,late
+L134,01a10613,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a train station with travellers carrying colourful luggage,7,995,late
+L135,01a09e21,"[""Flux2Dev"",""Moondream3""]",Moondream3,a storm approaching a fishing village,1,7,early
+L136,01a09e21,"[""Flux2Klein"",""JoyCaption""]",JoyCaption,a train station with travellers carrying colourful luggage,0,8,early
+L137,01a09e21,"[""SD35Medium"",""Qwen25VL""]",Qwen25VL,"a market stall displaying fruit, flowers, and handmade crafts",1,4,early
+L138,01a09e21,"[""ZImageTurbo"",""Gemma4""]",Gemma4,a man standing in a doorway,1,8,early
+L139,01a09e21,"[""Flux2Dev"",""JoyCaption""]",JoyCaption,a bustling Tokyo street at night,1,136,late
+L140,01a09e21,"[""Flux2Dev"",""Qwen25VL""]",Qwen25VL,a city slowly turning into a forest,1,146,late
+L141,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,"a market stall displaying fruit, flowers, and handmade crafts",1,4,early
+L142,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,a cat sitting on a windowsill,1,0,early
+L143,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a bustling Tokyo street at night,1,149,late
+L144,01a09e21,"[""SD35Medium"",""Moondream3""]",Moondream3,a train station with travellers carrying colourful luggage,0,136,late
+L145,01a09e21,"[""ZImageTurbo"",""Qwen25VL""]",Qwen25VL,a glass bottle beside a candle,0,3,early
+L146,01a09e21,"[""ZImageTurbo"",""Qwen25VL""]",Qwen25VL,a bicycle leaning against a brick wall,1,5,early
+L147,01a10613,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a red apple on a wooden table,1,980,late
+L148,01a10613,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a man standing in a doorway,0,990,late
+L149,01a09e21,"[""Flux2Dev"",""Moondream3""]",Moondream3,a red apple on a wooden table,1,148,late
+L150,01a09e21,"[""Flux2Klein"",""JoyCaption""]",JoyCaption,"a market stall displaying fruit, flowers, and handmade crafts",0,9,early
+L151,01a09e21,"[""Flux2Dev"",""JoyCaption""]",JoyCaption,a man standing in a doorway,0,133,late
+L152,01a09e21,"[""ZImageTurbo"",""Gemma4""]",Gemma4,a bustling Tokyo street at night,0,148,late
+L153,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,a cat sitting on a windowsill,1,130,late
+L154,01a09e21,"[""ZImageTurbo"",""Gemma4""]",Gemma4,a library with impossible architecture,1,0,early
+L155,01a10613,"[""Flux2Klein"",""Moondream3""]",Moondream3,a man standing in a doorway,4,989,late
+L156,01a09e21,"[""Flux2Klein"",""JoyCaption""]",JoyCaption,firefighters responding to a building fire,0,130,late
+L157,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,a bustling Tokyo street at night,0,139,late
+L158,01a10613,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a man standing in a doorway,5,989,late
+L159,01a09e21,"[""Flux2Dev"",""JoyCaption""]",JoyCaption,a glass bottle beside a candle,0,8,early
+L160,01a09e21,"[""Flux2Dev"",""Gemma4""]",Gemma4,a bicycle leaning against a brick wall,1,135,late
+L161,01a09e21,"[""Flux2Klein"",""Gemma4""]",Gemma4,a picnic basket under a tree beside a river,1,135,late
+L162,01a09e21,"[""ZImageTurbo"",""Gemma4""]",Gemma4,a bustling Tokyo street at night,1,9,early
+L163,01a09e21,"[""Flux2Klein"",""Gemma4""]",Gemma4,a red apple on a wooden table,0,130,late
+L164,01a09e21,"[""ZImageTurbo"",""Gemma4""]",Gemma4,a festival procession moving through a narrow street,1,0,early
+L165,01a09e21,"[""SD35Medium"",""Qwen25VL""]",Qwen25VL,a man standing in a doorway,1,5,early
+L166,01a09e21,"[""Flux2Klein"",""JoyCaption""]",JoyCaption,a city slowly turning into a forest,1,2,early
+L167,01a09e21,"[""SD35Medium"",""JoyCaption""]",JoyCaption,a red apple on a wooden table,0,136,late
+L168,01a09e21,"[""Flux2Dev"",""Qwen25VL""]",Qwen25VL,a machine dreaming of a forest,0,8,early
+L169,01a10613,"[""SD35Medium"",""Gemma4""]",Gemma4,firefighters responding to a building fire,7,987,late
+L170,01a10613,"[""Flux2Klein"",""Gemma4""]",Gemma4,a train station with travellers carrying colourful luggage,5,980,late
+L171,01a09e21,"[""SD35Medium"",""Qwen25VL""]",Qwen25VL,a red apple on a wooden table,1,137,late
+L172,01a09e21,"[""Flux2Klein"",""JoyCaption""]",JoyCaption,a machine dreaming of a forest,1,4,early
+L173,01a10613,"[""Flux2Klein"",""Moondream3""]",Moondream3,firefighters responding to a building fire,5,992,late
+L174,01a09e21,"[""Flux2Klein"",""Gemma4""]",Gemma4,a train station with travellers carrying colourful luggage,0,147,late
+L175,01a09e21,"[""Flux2Klein"",""Gemma4""]",Gemma4,a city slowly turning into a forest,0,134,late
+L176,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,firefighters responding to a building fire,1,3,early
+L177,01a09e21,"[""Flux2Dev"",""Qwen25VL""]",Qwen25VL,a red apple on a wooden table,0,9,early
+L178,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,a train station with travellers carrying colourful luggage,1,8,early
+L179,01a10613,"[""ZImageTurbo"",""Moondream3""]",Moondream3,firefighters responding to a building fire,5,982,late
+L180,01a09e21,"[""SD35Medium"",""Qwen25VL""]",Qwen25VL,a bicycle leaning against a brick wall,0,149,late
+L181,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a festival procession moving through a narrow street,0,8,early
+L182,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,a library with impossible architecture,0,8,early
+L183,01a09e21,"[""Flux2Klein"",""Qwen25VL""]",Qwen25VL,firefighters responding to a building fire,1,137,late
+L184,01a10613,"[""Flux2Klein"",""Gemma4""]",Gemma4,a train station with travellers carrying colourful luggage,2,986,late
+L185,01a09e21,"[""Flux2Dev"",""Moondream3""]",Moondream3,a bustling Tokyo street at night,0,0,early
+L186,01a09e21,"[""SD35Medium"",""Qwen25VL""]",Qwen25VL,a bustling Tokyo street at night,0,0,early
+L187,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a machine dreaming of a forest,1,5,early
+L188,01a09e21,"[""SD35Medium"",""Gemma4""]",Gemma4,a storm approaching a fishing village,0,146,late
+L189,01a09e21,"[""Flux2Dev"",""Gemma4""]",Gemma4,"a market stall displaying fruit, flowers, and handmade crafts",0,0,early
+L190,01a10613,"[""SD35Medium"",""Moondream3""]",Moondream3,a city slowly turning into a forest,3,982,late
+L191,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,two friends talking at a cafe,1,137,late
+L192,01a09e21,"[""ZImageTurbo"",""Moondream3""]",Moondream3,a library with impossible architecture,1,138,late
+L193,01a09e21,"[""Flux2Dev"",""Moondream3""]",Moondream3,a machine dreaming of a forest,1,147,late
+L194,01a09e21,"[""SD35Medium"",""Gemma4""]",Gemma4,a family dinner in a small kitchen,1,132,late
+L195,01a09e21,"[""Flux2Dev"",""Qwen25VL""]",Qwen25VL,firefighters responding to a building fire,1,0,early
+L196,01a09e21,"[""SD35Medium"",""JoyCaption""]",JoyCaption,a family dinner in a small kitchen,1,149,late
+L197,01a09e21,"[""SD35Medium"",""Moondream3""]",Moondream3,a festival procession moving through a narrow street,0,131,late
+L198,01a09e21,"[""Flux2Klein"",""Moondream3""]",Moondream3,a bicycle leaning against a brick wall,1,139,late
+L199,01a10613,"[""SD35Medium"",""Gemma4""]",Gemma4,a city slowly turning into a forest,6,980,late
+L200,01a09e21,"[""ZImageTurbo"",""JoyCaption""]",JoyCaption,a festival procession moving through a narrow street,0,142,late

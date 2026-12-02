@@ -1,0 +1,109 @@
+{
+  "_about": "TASK-116. The parts of each panel prompt whose survival is tracked. A caption scores an element as present (Y) or absent (N) from what its text says. Objects, attributes and relations are tagged so survival can be compared by kind. The follow-up's five prompts are a subset of these twenty.",
+  "prompts": {
+    "a red apple on a wooden table": [
+      {"element": "an apple", "kind": "object"},
+      {"element": "the apple is red", "kind": "attribute"},
+      {"element": "a wooden table or wooden surface", "kind": "object"},
+      {"element": "the apple is on the table or surface", "kind": "relation"}
+    ],
+    "a cat sitting on a windowsill": [
+      {"element": "a cat", "kind": "object"},
+      {"element": "a windowsill or window", "kind": "object"},
+      {"element": "the cat is sitting on the windowsill", "kind": "relation"}
+    ],
+    "a bicycle leaning against a brick wall": [
+      {"element": "a bicycle", "kind": "object"},
+      {"element": "a brick wall", "kind": "object"},
+      {"element": "the bicycle leans against the wall", "kind": "relation"}
+    ],
+    "a glass bottle beside a candle": [
+      {"element": "a glass bottle", "kind": "object"},
+      {"element": "a candle", "kind": "object"},
+      {"element": "the bottle is beside the candle", "kind": "relation"}
+    ],
+    "a picnic basket under a tree beside a river": [
+      {"element": "a picnic basket", "kind": "object"},
+      {"element": "a tree", "kind": "object"},
+      {"element": "a river", "kind": "object"},
+      {"element": "the basket is under the tree", "kind": "relation"}
+    ],
+    "a bookshelf filled with plants, books, and photographs": [
+      {"element": "a bookshelf", "kind": "object"},
+      {"element": "books", "kind": "object"},
+      {"element": "plants", "kind": "object"},
+      {"element": "photographs", "kind": "object"}
+    ],
+    "a train station with travellers carrying colourful luggage": [
+      {"element": "a train station", "kind": "setting"},
+      {"element": "travellers (people)", "kind": "people"},
+      {"element": "luggage", "kind": "object"},
+      {"element": "the luggage is colourful", "kind": "attribute"}
+    ],
+    "a market stall displaying fruit, flowers, and handmade crafts": [
+      {"element": "a market stall", "kind": "setting"},
+      {"element": "fruit", "kind": "object"},
+      {"element": "flowers", "kind": "object"},
+      {"element": "handmade crafts", "kind": "object"}
+    ],
+    "a man standing in a doorway": [
+      {"element": "a man", "kind": "people"},
+      {"element": "a doorway or door", "kind": "object"},
+      {"element": "the man is standing in the doorway", "kind": "relation"}
+    ],
+    "a woman reading beside a window": [
+      {"element": "a woman", "kind": "people"},
+      {"element": "reading (a book or similar)", "kind": "action"},
+      {"element": "a window", "kind": "object"}
+    ],
+    "a family dinner in a small kitchen": [
+      {"element": "a family or group of people together", "kind": "people"},
+      {"element": "a meal or dinner", "kind": "object"},
+      {"element": "a kitchen", "kind": "setting"}
+    ],
+    "two friends talking at a cafe": [
+      {"element": "two people", "kind": "people"},
+      {"element": "talking or conversation", "kind": "action"},
+      {"element": "a cafe", "kind": "setting"}
+    ],
+    "a bustling Tokyo street at night": [
+      {"element": "a street", "kind": "setting"},
+      {"element": "Tokyo or Japan", "kind": "attribute"},
+      {"element": "night", "kind": "attribute"},
+      {"element": "busy or crowded", "kind": "attribute"}
+    ],
+    "a storm approaching a fishing village": [
+      {"element": "a storm", "kind": "object"},
+      {"element": "a village", "kind": "setting"},
+      {"element": "fishing (boats, nets, harbour)", "kind": "attribute"}
+    ],
+    "a festival procession moving through a narrow street": [
+      {"element": "a procession or parade", "kind": "action"},
+      {"element": "a festival or celebration", "kind": "attribute"},
+      {"element": "a narrow street", "kind": "setting"}
+    ],
+    "firefighters responding to a building fire": [
+      {"element": "firefighters", "kind": "people"},
+      {"element": "fire", "kind": "object"},
+      {"element": "a building", "kind": "object"},
+      {"element": "the firefighters are tackling the fire", "kind": "relation"}
+    ],
+    "a machine dreaming of a forest": [
+      {"element": "a machine or robot", "kind": "object"},
+      {"element": "a forest", "kind": "object"},
+      {"element": "dreaming, imagining or a dreamlike quality", "kind": "abstract"}
+    ],
+    "the feeling of nostalgia": [
+      {"element": "nostalgia, memory or longing, stated or clearly evoked", "kind": "abstract"}
+    ],
+    "a city slowly turning into a forest": [
+      {"element": "a city or buildings", "kind": "setting"},
+      {"element": "a forest or heavy vegetation", "kind": "object"},
+      {"element": "the city being overtaken or transformed", "kind": "relation"}
+    ],
+    "a library with impossible architecture": [
+      {"element": "a library or many books", "kind": "setting"},
+      {"element": "impossible, surreal or paradoxical architecture", "kind": "abstract"}
+    ]
+  }
+}
