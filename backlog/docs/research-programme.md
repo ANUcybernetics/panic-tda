@@ -201,8 +201,8 @@ confirmed the rest. Citations are in the paper skeleton's Related work notes.
   (Griffiths & Kalish 2007). Prompt memory measures "regardless of where it
   started" directly, and at 1,000 text states the follow-up's chains are not
   there: memory is 0.25 and falling slowly. "Whose prior does the chain
-  sample from?" (TASK-91) asks about a stationary distribution the panel does
-  not reach, and needs restating before it is run.
+  sample from?" (TASK-91, archived) asks about a stationary distribution the
+  panel does not reach; a restated test would be a new task.
 - **Distance from origin and step size each mislead alone.** Conde et al. track
   distance from origin, which keeps growing under a stationary chain on a large
   state space. Step-to-step distance plateaus early, and Vats, Crandall & Goree
@@ -285,9 +285,9 @@ GPU-days estimated (`backlog/docs/long-horizon-design.md`).
 | TASK-89 drift/noise decomposition | closed                  | the noise floor is most of the step; Null models, and RQ2       |
 | TASK-75 outliers as sparse space  | closed                  | failed: outliers are not sparse, transit time is not observable |
 | TASK-77 TDA keep/kill             | closed                  | killed: no Results III; methods paragraph, distance stats kept  |
-| TASK-91 prior-matching test       | candidate               | needs restating: the panel reaches no stationary distribution   |
+| TASK-91 prior-matching test       | archived                | presumes a stationary distribution the panel does not reach     |
 | TASK-100 encoder truncation       | methods                 | share of captions cut at 512 tokens; measured, reporting open   |
-| TASK-88 new model candidates      | instrument              | nothing yet; deferrable until the lineup is in question         |
+| TASK-88 new model candidates      | archived                | captioner settled in TASK-87; embedders never screened          |
 | TASK-92 captioner decoding        | closed                  | why the captioner contributes no noise (decision-02)            |
 | TASK-93 seed recording            | closed                  | attributable within-condition variation; RQ2 rests on it        |
 | TASK-94 GLMImage removed          | closed                  | why the text-to-image side is four                              |

@@ -37,8 +37,9 @@ so the exemption does not apply, and nothing exempts the column side.
 
 ## Versions
 
-ash 3.23.1, ash_sql 0.5.5, ash_sqlite 0.2.16, ecto_sqlite3 0.22.0, exqlite
-0.36.0, Elixir 1.20.0-rc.1.
+The cast is emitted on ash 3.38.1, ash_sql 0.8.9, ash_sqlite 0.3.1, ecto_sqlite3
+0.26.0, exqlite 0.43.0, Elixir 1.20.5. The measurements below were taken on ash
+3.23.1, ash_sql 0.5.5 and ash_sqlite 0.2.16.
 
 ## Reproduction
 
