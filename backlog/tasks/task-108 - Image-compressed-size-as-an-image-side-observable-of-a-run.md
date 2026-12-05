@@ -1,11 +1,11 @@
 ---
 id: TASK-108
 title: Image compressed size as an image-side observable of a run
-status: In Progress
+status: Done
 assignee:
   - '@claude'
-created_date: '2026-10-05 02:25'
-updated_date: '2026-10-07 04:58'
+created_date: '2026-10-05T02:25:00Z'
+updated_date: '2026-12-05T12:16:10Z'
 labels:
   - analysis
 dependencies: []
@@ -33,7 +33,7 @@ WHAT LIMITS IT. Size depends on the AVIF encoder settings (lib/panic_tda/models/
 - [x] #2 The script reports the between-prompt, between-run and within-run split, and autocorrelation within runs after removing each run's mean
 - [x] #3 It reports whether steps in byte length coincide with steps in caption-embedding distance
 - [x] #4 The AVIF encoder settings in force for the experiment are confirmed and recorded with the result
-- [ ] #5 A short note in backlog/docs says whether the measure is kept, and for what
+- [x] #5 A short note in backlog/docs says whether the measure is kept, and for what
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -44,4 +44,6 @@ MEASURED 2026-10-07 on the first finished cell of 01a10613 (Flux2Klein + Gemma4,
 The first look's 81% between runs was at 330 images per run and does not hold over the full run, and the doorway run it called settled left its white corridor in the last quarter.
 
 AC#5 is open on Ben's call: the note recommends keeping it as a cheap second instrument for slow movement and not as a step-level detector. Rerun per cell as the SD35Medium and ZImageTurbo cells finish (the script takes --network and --out).
+
+Closed by audit 2026-12-05: backlog/docs/image-size.md (abf6280) is the note AC#5 asks for and recommends keeping the measure as a second instrument for slow movement. Not done: Ben's sign-off on that recommendation, and reruns of analysis/image_size.py on the SD35Medium and ZImageTurbo cells of 01a10613 (image_size.json still covers only Flux2Klein + Gemma4).
 <!-- SECTION:NOTES:END -->

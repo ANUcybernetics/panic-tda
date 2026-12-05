@@ -3,8 +3,8 @@ id: TASK-95
 title: Trial CogView4-6B as the fifth text-to-image model
 status: To Do
 assignee: []
-created_date: '2026-09-04 07:59'
-updated_date: '2026-09-04 08:15'
+created_date: '2026-09-04T07:59:00Z'
+updated_date: '2026-12-05T12:16:10Z'
 labels:
   - models
   - instrument
@@ -37,3 +37,9 @@ Fallback if CogView4 is rejected: lodestones/Chroma1-HD (apache-2.0, ~26 GB, 512
 - [ ] #5 The 1024-token context confirmed to accept our longest captions without truncation, measured in the pipeline's own tokenizer rather than by word count
 - [ ] #6 Caption fidelity checked the way the rest of the lineup was: captions of CogView4 images sit in the same cosine range as captions of the other generators' images, so it is a comparable generator rather than an outlier
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Archived by audit 2026-12-05: never started, and the premise is gone. The TASK-90 panel ran 4x4 (Qwen3VL also removed in TASK-101), and the TASK-104 follow-up ran on the same lineup; research-programme.md no longer lists a fifth generator. No CogView4 or Chroma1-HD code exists. Reopen if the generator lineup comes back into question.
+<!-- SECTION:NOTES:END -->

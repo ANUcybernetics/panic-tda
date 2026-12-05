@@ -5,8 +5,8 @@ title: >-
   survey
 status: To Do
 assignee: []
-created_date: '2026-09-03 09:30'
-updated_date: '2026-09-04 08:15'
+created_date: '2026-09-03T09:30:00Z'
+updated_date: '2026-12-05T12:16:11Z'
 labels:
   - models
   - research
@@ -61,4 +61,6 @@ Two lessons from that screen worth carrying into the remaining evaluations:
 Enumerate first-class diffusers pipelines rather than searching for notable releases. A model without one cannot be measured without a spike, and the pipeline's own __call__ signature answers the context-length and prompt-rewriting screens for free, before any download. None of NextStep-1.1, BAGEL, Janus-Pro, Emu3.5 or Infinity-8B --- the generation candidates in the survey table above --- would survive that screen, and the first four are also ruled out by size at bfloat16 (NextStep-1.1 55.7 GB, Qwen-Image 53.7, HiDream-I1-Full 43.9, Emu3.5 34B).
 
 Read the call signature for prompt-modifying defaults. Five of the sixteen text-to-image candidates rewrite or augment the prompt by default, so GLM-Image's glyph branch was a genre convention, not a one-off. Any captioner candidate deserves the same check for a default system prompt or instruction template.
+
+Archived by audit 2026-12-05: the captioner half was settled in TASK-87 (JoyCaption adopted, CapRL rejected on the 512-token ceiling, 2d651d0 and bd94524), the generation candidates were ruled out in this task's own notes, and the text-to-image half went to TASK-95, also archived. Only the embedder candidates (jina-embeddings-v4, nemotron-colembed) were never looked at; the task was parked as deferrable until the lineup is in question, and the panel and follow-up have since run on the fixed lineup. Reopen if the lineup changes.
 <!-- SECTION:NOTES:END -->
