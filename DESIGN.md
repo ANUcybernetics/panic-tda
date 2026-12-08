@@ -61,9 +61,9 @@ this tool are:
 
 - reproducible research: if you're interested in the same questions about the
   way that information flows through these nonlinear, multi-billion parameter
-  information processing systems, then do [get in touch](ben.swift@anu.edu.au)
-  --- but this tool has been designed such that anyone with access to a decent
-  gaming rig can reproduce our results
+  information processing systems, then do
+  [get in touch](ben.swift@anu.edu.au) --- but this tool has been designed such
+  that anyone with access to a decent gaming rig can reproduce our results
 
 ## Domain data model
 
@@ -119,8 +119,8 @@ The computation then proceeds through two stages:
   invocations are embedded using every embedding model named in the experiment
   config. Each embedding is stored as a float32 binary vector. Only text is
   embedded: in an alternating network every second state is text anyway, and a
-  caption is itself a representation of the image before it, so the image
-  states are observed through the captioner rather than in a parallel space.
+  caption is itself a representation of the image before it, so the image states
+  are observed through the captioner rather than in a parallel space.
 
 Persistence diagrams are opt-in: `mix experiment.diagrams`
 (`Engine.compute_persistence_diagrams/2`, which runs `PdStage`) processes each
@@ -187,6 +187,5 @@ distance description of the runs (`backlog/docs/drift-and-memory.md`). A run's
 Rips diagram is predicted by distance statistics and has fewer loops than a null
 matched to the run's drift. Sliding-window persistence beats that null on
 1,000-state runs, but its loops are a captioner rewording one settled scene, not
-cycles in the trajectory. The full write-up is
-`backlog/docs/tda-keep-kill.md`. The diagrams can still be computed with
-`mix experiment.diagrams`.
+cycles in the trajectory. TASK-77 holds the detail. The diagrams can still be
+computed with `mix experiment.diagrams`.

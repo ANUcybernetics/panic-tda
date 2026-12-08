@@ -17,7 +17,7 @@ Two analyses are separate manual steps, not part of the pipeline:
 embeddings for each embedding model, pooled across experiments, and
 `mise exec -- mix experiment.diagrams <id-prefix>` computes each run's
 persistence diagram (opt-in since TASK-77 found they add nothing to distance
-statistics; `backlog/docs/tda-keep-kill.md`).
+statistics; `backlog/docs/research-programme.md`, "Ruled out").
 
 For detailed design rationale, see @DESIGN.md.
 
@@ -146,8 +146,8 @@ per-captioner lengths and timings in
   (`bin/panic-experiment@.service`) that keeps it alive
 
 Cells (one network's runs, batched in lockstep) execute in the order the config
-lists them, and each cell is embedded as soon as its runs finish, so put the slow generators last and analyse the fast cells
-while they run.
+lists them, and each cell is embedded as soon as its runs finish, so put the
+slow generators last and analyse the fast cells while they run.
 
 While a long run is live (`systemctl --user list-units 'panic-experiment@*'`),
 leave `lib/`, `priv/`, `config/` and `bin/long-run` alone and keep other work

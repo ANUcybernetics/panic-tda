@@ -4,8 +4,8 @@ defmodule Mix.Tasks.Experiment.Diagrams do
   @moduledoc """
   Computes a Vietoris-Rips persistence diagram for every run of an experiment
   that lacks one, for each of its embedding models. Diagrams are not part of
-  the experiment pipeline (see `backlog/docs/tda-keep-kill.md`), so this is the
-  only way they get made.
+  the experiment pipeline (TASK-77 found they add nothing to distances), so
+  this is the only way they get made.
 
       $ mix experiment.diagrams <experiment-id-prefix>
   """

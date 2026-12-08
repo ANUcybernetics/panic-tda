@@ -245,22 +245,9 @@ prompt faster than an 83-word fragment --- and stays further out, ending at
 the trajectory, the pilot 0.104. Whatever complete captions do to the step size,
 they do not visibly shorten the journey.
 
-These figures were recomputed on 2026-09-05 after TASK-96: every vector in the
-database had been mean-pooled, and the numbers first reported here were on that
-collapsed scale. The direction of every result survived; the sizes did not. The
-step-size reduction was reported as 28% and is 13%, and what looked like the
-pilot travelling much less than the panel (0.023 against 0.038) is a difference
-that mostly disappears. Finite-time Lyapunov exponents were also reported here;
-they are gone rather than recomputed, since TASK-73 dropped FTLE from the
-analysis entirely.
-
 So the answer is that truncation changed the dynamics, not merely the captions.
 A mid-sentence fragment is a noisier input than a complete description, and the
-loop driven by fragments takes visibly larger and less repeatable steps. The
-FTLE comparison first reported here showed no change, but it was made on the
-mean-pooled vectors and was not recomputed, so nothing here rests on it.
-
-<!-- TODO(write-up): the FTLE result was never recomputed on the corrected vectors; leave it out of the paper or recompute it -->
+loop driven by fragments takes visibly larger and less repeatable steps.
 
 For the paper, `balanced_panel_5x5` has to be described as a truncated dataset
 for four of five captioners and for all five SD35Medium networks, with the
@@ -369,13 +356,6 @@ JoyCaption, all of which stay under 512 on every image measured so far.
    embedding-based similarity is not comparable across different text lengths.
    Since 79.9% of our captions exceed that cap, our captioner effects are not
    directly comparable to theirs without a length-capped arm.
-
-## Related
-
-- TASK-75 acceptance criterion 3 requires checking outlier status against
-  caption length and per-model verbosity. The measurement above is the first
-  half of that; what remains is testing whether outlier status tracks length.
-- TASK-80 covers the design decision this forces.
 
 ## Reproducing
 

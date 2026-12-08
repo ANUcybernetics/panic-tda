@@ -13,8 +13,8 @@ shipped config and twice under forced greedy, then embed with Qwen3Embed.
 Spread about the centroid is the captioner's contribution to a step, in the
 same cosine-distance units as the trajectory step size.
 
-Also emits the length-stratified caption set that `step_decomposition.py`
-uses, taken from the greedy captions so it is reproducible.
+Also emits a length-stratified caption set (`analysis/caption_set.json`),
+taken from the greedy captions so it is reproducible.
 
     _build/dev/snex/projects/Elixir.PanicTda.Models.PythonInterpreter/venv/bin/python analysis/captioner_noise.py
 
@@ -97,7 +97,7 @@ def spread(vecs: np.ndarray) -> dict:
 
     Vectors are unit-normalised, so ||a - b||^2 = 2(1 - cos). The mean squared
     displacement about the centroid divided by two is therefore the variance
-    term of the exact decomposition used in step_decomposition.py, in the same
+    term of a step's exact decomposition into drift and noise, in the same
     units as a mean cosine distance. Unbiased: the centroid is estimated from
     the same sample, so divide by n - 1.
     """

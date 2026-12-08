@@ -298,8 +298,7 @@ A caption that repeats exactly from one text state to the next is a step in
 which nothing moved at all. Late in the run that is 8.6% of steps in Flux2Dev +
 Moondream3, 5.0% in ZImageTurbo + Moondream3 and 3.3% in Flux2Klein +
 Moondream3. Everywhere else it is 1.5% or less. It goes with the captioner
-that writes the shortest captions, as `long_horizon_baseline.py` found on the
-old data. After state 75, 134 runs repeat a caption at least once, and three
+that writes the shortest captions. After state 75, 134 runs repeat a caption at least once, and three
 repeat for more than half of it.
 
 ### Runs that simplify
@@ -386,8 +385,7 @@ twins and strangers are the same distance apart after the first 250 states.
 TASK-104 ran the experiment the panel could not: experiment `01a10613`, six
 networks (Flux2Klein, SD35Medium and ZImageTurbo, each with Moondream3 and
 Gemma4), five prompts, eight runs of each and 1,000 text states per run
-(`long-follow-up-design.md`; `follow-up-audit.md` is the check that its data is
-sound). `analysis/long_follow_up.py` reads it with the quantities defined
+(`follow-up-audit.md` is the check that its data is sound). `analysis/long_follow_up.py` reads it with the quantities defined
 above, and the numbers are in `analysis/long_follow_up.json` with the figures
 in `analysis/long_follow_up/`. Intervals resample runs within each prompt, so
 they hold for these five prompts and say nothing about prompts in general.
