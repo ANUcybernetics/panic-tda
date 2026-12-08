@@ -442,7 +442,7 @@ the fall is robust and its attribution to strangers converging in four
 networks is not. The other claims checked hold under both embedders: memory
 falls, seed noise is most of a step, displacement grows more slowly than a
 random walk's and slows with age, and the two embedders rank the networks and
-the prompts alike (Spearman 0.9 or more for memory).
+the prompts alike (Spearman 0.9 or more for memory at the end of a run).
 
 The red apple still remembers most, but below it the panel's order has not
 held. Averaged over the six networks, memory at the end is 0.33 for the red
