@@ -1,9 +1,12 @@
 # What this repo is for
 
-A map from the code and the backlog to the scientific question, written
-2026-09-04 after a long run of instrument work had branched in several
-directions at once, and redrawn 2026-10-04 once TASK-90's panel was in. If a
-task is not on this map it is probably not worth doing.
+A map from the code and the backlog to the scientific question. If a task is
+not on this map it is probably not worth doing.
+
+These notes state what is currently true. When an analysis is ruled out, its
+finding and the reason go in its task, one line goes in "Ruled out" below, and
+its note, script and JSON are deleted. Each figure belongs to one note and is
+quoted from the JSON beside its script; other notes link to it.
 
 ## The question
 
@@ -90,6 +93,10 @@ TASK-103 reads it off distances between embeddings, with no clustering.
   captioner's way of writing is removed, against 0.19 for swapping the prompt.
 - Seven of the 640 runs spend a third or more of their length on images with
   almost nothing in them, and four end there.
+- A caption repeats exactly on 1.5% of late steps or less in thirteen
+  networks. The other three, at 3--9%, all use Moondream3, the shortest
+  captioner. A run leaves a repeated caption again, so repetition is a
+  descriptive statistic and not a state.
 
 ### The long follow-up: memory falls slowly, and no run covers its region
 
@@ -122,7 +129,7 @@ same way (`drift-and-memory.md`, "What the long follow-up shows").
 
 ### Checks on the description, and a first pass at a model
 
-Seven cheap analyses of December 2026, each with its JSON beside the script.
+Each has its JSON beside the script.
 
 - **A second embedder agrees.** Under BGE-M3 memory falls, jitter is most of a
   step, and displacement is slow and ages, in every network of both
@@ -158,47 +165,7 @@ Seven cheap analyses of December 2026, each with its JSON beside the script.
 
 <!-- TODO(write-up): update the fixed-seed figures from `analysis/fixed_seed_check.json` once the Moondream3 passes are in -->
 
-### The Markov state model had nothing to count
-
-A Markov state model estimates escape times from runs crossing between states
-they share. In every cell of the panel each run keeps to its own region. A
-partition coarse enough for runs to share states is one they almost never
-leave, and one fine enough to be crossed gives states private to a single run
-(`analysis/trajectory_mixing.py`). TASK-76 carries the rationale and is
-archived.
-
-### The step settles before the run does
-
-`analysis/long_horizon_baseline.py` reads the four 200-step experiments from
-February and March (old lineup, truncated captions, Moondream in `short` mode;
-design evidence, not paper data). Median step-to-step distance falls from
-roughly 0.051--0.082 to 0.030--0.050 and stays there, and distance from the
-initial caption stops growing in the same window. That was read as a stationary
-regime.
-
-The panel agrees about the step and corrects the reading. Its step size changes
-little after the first 25 text states (0.046 falling to 0.041). Two states of
-one run still get further apart with separation, as far as a 150-state run can
-show, and movement keeps slowing as a run ages. A steady step is what jitter
-looks like, and says little about whether the slow part has settled.
-
-Every number from the old runs was recomputed on 2026-09-05 after TASK-96 found
-the stored vectors had been mean-pooled; the distances are about three times
-larger on the corrected scale, and the plateau keeps its shape.
-
-### Exact caption repetition is not absorption
-
-In the 200-step runs, a run whose caption repeats on consecutive steps leaves
-that string immediately: afterwards about 2% of steps sit at it, no run ever
-stays, and around fifty distinct strings follow. Repetition tracks caption
-length and nothing else --- 38 of 40 runs for a 23-word captioner, 0 of 32 for a
-100-word one. Under random seeds a repeat is a coincidence of a low-entropy
-captioner. In the panel, where decision-01 has made every captioner three to
-seven times more verbose, repeats are 1.5% of late steps or less in thirteen
-networks. The other three, at 3--9%, all use Moondream3, the shortest
-captioner. Repetition is a descriptive statistic, not a state definition.
-
-### A run covers its region, given long enough
+### The old deep runs: a run covers its region, given long enough
 
 The 5,000-invocation runs of April 2025 are the only data deep enough to see
 where displacement goes (`analysis/long_run_drift.py`; old models, short
@@ -211,40 +178,34 @@ SDXLTurbo + BLIP2, also converges: the distance between its runs falls from
 The long follow-up, with prompts that have content, is slower. In no network
 has a run covered its region by a separation of 500 states.
 
-### EVoC's outliers are not sparse space, and outlier time is not transit time
+### Ruled out
 
-TASK-75 (`backlog/docs/outlier-sparsity.md`) measured the reading the
-programme had assumed. Outliers have the same local density as clustered
-points; the 26--45% outlier share holds across every EVoC hyperparameter but
-the outlier set changes wholesale under it, and a second EVoC pass over the
-outliers alone leaves 39% of them unlabelled again, so the share is the
-procedure's, not the data's. Length and captioner explain nothing. Three
-quarters of outlier time is runs that end in the outlier region or never leave
-it (median 19-step tails); genuine transits between clusters are a tenth. The
-outlier region is one connected, ordinarily dense place that thousands of runs
-settle into and EVoC does not partition. Consequence: no analysis rests on
-EVoC's labels.
+Each of these was tried and dropped. The task holds the finding and what it
+rested on; the note and scripts were last present at the commit given.
+
+| analysis                             | why it was dropped                                                                                                                                              | task              | last at   |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | --------- |
+| Markov state model, escape times     | each run keeps to its own region: a partition coarse enough for runs to share states is one they never leave, and a finer one gives states private to one run   | TASK-76, archived | `ca6d833` |
+| EVoC outliers as sparse space        | outliers are as dense as clustered points, the outlier set changes wholesale with the hyperparameters, and three quarters of outlier time is runs that end there | TASK-75           | `ca6d833` |
+| persistent homology                  | Rips diagrams are predicted by distance statistics; sliding-window loops at 1,000 states are rewordings of one settled caption                                  | TASK-77           | `ca6d833` |
+| finite-time Lyapunov exponents       | distances on the unit sphere are bounded, and the fits never worked                                                                                             | TASK-73           | `ca6d833` |
+| a stationary regime after a burn-in  | step size is steady from state 25, but a steady step is jitter; twins keep separating and displacement keeps growing                                            | TASK-90, TASK-103 | `ca6d833` |
+| noise share of a step, old runs      | measured on the 200-step runs of the old lineup; re-measured on the panel as jitter                                                                             | TASK-89           | `ca6d833` |
+| whose prior the chain samples from   | presumes a stationary distribution the panel does not reach                                                                                                     | TASK-91, archived | none      |
+| one or two timescales, a power law   | fitted to the panel, each overpredicts the follow-up's movement by 1.1--3.8 times                                                                               | TASK-117          | live      |
+
+No analysis rests on EVoC's cluster labels. `mix cluster.recompute` and
+`mix experiment.diagrams` still exist and are run only on request.
 
 ## What the literature adds
 
-A 2026-09-04 search (four angles: closed-loop genAI, MSM methodology, iterated
-learning and other analogues, drift/noise measurement) changed three things and
-confirmed the rest. Citations are in the paper skeleton's Related work notes.
+Citations are in the paper skeleton's Related work notes.
 
-- **Many short runs were the right design, for a different reason.** The
-  longest resolvable implied timescale scales with aggregate sampling time, not
-  single-trajectory length (Sinitskiy & Pande 2018), and the uniform factorial
-  was built on that. The argument needs runs that visit common states, and the
-  panel's do not. What two runs per prompt across a full factorial did buy is
-  the twin. With it, a run's own offset and its prompt's share can be told
-  apart. A few long runs would have had no twins.
 - **Iterated learning says what forgetting would look like.** A chain of
   samplers converges to the learner's prior regardless of where it started
   (Griffiths & Kalish 2007). Prompt memory measures "regardless of where it
   started" directly, and at 1,000 text states the follow-up's chains are not
-  there: memory is 0.25 and falling slowly. "Whose prior does the chain
-  sample from?" (TASK-91, archived) asks about a stationary distribution the
-  panel does not reach; a restated test would be a new task.
+  there: memory is 0.25 and falling slowly.
 - **Distance from origin and step size each mislead alone.** Conde et al. track
   distance from origin, which keeps growing under a stationary chain on a large
   state space. Step-to-step distance plateaus early, and Vats, Crandall & Goree
@@ -259,8 +220,7 @@ confirmed the rest. Citations are in the paper skeleton's Related work notes.
   from memory, and their runs share one start. The follow-up's twins and
   strangers show memory and little convergence. Whether the image step is the
   difference is open (`kong-2026-semantic-collapse.md`).
-
-- **TASK-89 has a decision rule and a caveat.** Drift is called real only above
+- **Jitter has a decision rule and a caveat.** Drift is called real only above
   the Bland--Altman minimal detectable change computed from the seed-resample
   spread, and distilled generators may be the _least_ seed-noisy (distillation
   flattens seed sensitivity), so the noise share is measured per model with no
@@ -276,46 +236,28 @@ captions repeating and long ones not.
 
 ## The horizon
 
-The paper does not claim a fixed 1000-iteration horizon. The panel ran 300
-invocations, which is 150 text states, and that settles some things and leaves
-others open. It is long enough to see the jitter, the early movement that twins
-share, the twins separating, and memory falling to a level. It is too short to
-see whether memory stays at that level. At the rate of the last fifty states
-the twins would reach the stranger distance after about another 570 text
-states, and that rate has been falling. It is also too short to see a run cover
-its prompt's region, which the old runs say takes from 200 to more than 1,250
-text states.
+The panel ran 300 invocations, which is 150 text states. That is long enough
+to see the jitter, the early movement that twins share, the twins separating
+and memory falling. It is too short to see whether memory stops falling or a
+run covers its prompt's region.
 
-So the next experiment was fewer prompts, more runs per prompt and a longer
-run. TASK-104 ran it as experiment `01a10613`: five prompts by eight runs in
-six cells, to 1,000 text states, for 20 GPU-days (`long-follow-up-design.md`).
-At 1,000 text states memory is still falling, too slowly to tell from a level,
-and runs have not covered their regions. Either question would need runs of
-several thousand text states. TASK-105 projects 1,800--11,000 for a run to
-cover its region. The panel's own step times priced it. A cell of
-40 runs to 1,000 text states costs two to four days with Flux2Klein, SD35Medium
-or ZImageTurbo. With Flux2Dev it costs 21 to 27, which is why Flux2Dev is not
-in it.
+The long follow-up (experiment `01a10613`) ran six of the panel's cells to
+1,000 text states with five prompts by eight runs. At 1,000 text states memory
+is still falling, too slowly to tell from a level, and runs have not covered
+their regions. Either question would need runs of several thousand text
+states: TASK-105 projects 1,800--11,000 for a run to cover its region.
 
-Measured per-item times (the model predicted 14.9 days for the earlier July
-panel, which took ~17; the 4x4 panel's own time is given below):
+A cell of 40 runs to 1,000 text states costs two to four GPU-days with
+Flux2Klein, SD35Medium or ZImageTurbo. With Flux2Dev it costs 21 to 27, which
+is why Flux2Dev is not in the follow-up. The panel took 19.5 days of wall
+clock and the follow-up 20.
 
-<!-- TODO(write-up): recheck both run times: 14.9 predicted and ~17 taken for the July panel (`long-horizon-design.md`), 19.5 days for the 4x4 panel (first run inserted 2026-09-14, last invocation 2026-10-03) -->
+<!-- TODO(write-up): recheck the run times against the database: the panel's first run was inserted 2026-09-14 and its last invocation completed 2026-10-03; the follow-up ran 2026-10-04 to 2026-10-24 -->
 
-| scenario                                | GPU-days |
-| --------------------------------------- | -------- |
-| a 50-step 4x5 panel, 20 prompts, 4 runs | 9.8      |
-| 250 steps, full 4x5, 20 prompts, 4 runs | 48       |
-| 300 steps, full 4x5, 20 prompts, 4 runs | 58       |
-| 300 steps, full 4x5, 20 prompts, 2 runs | 29       |
-
-The panel is 4x4, not 5x5. GLMImage was removed (TASK-94): dropping it takes the
-300-step four-run design from 89 GPU-days to 58, which is what made the horizon
-affordable at all, and leaves Flux2Dev at 78% of all text-to-image time. Qwen3VL
-was removed (TASK-101): its captions of early-step images exceed the 512-token
-encoder ceiling, and so do its smaller variants'. TASK-90 settled on two runs
-per prompt, and the 4x4 panel took 19.5 days of wall clock against the 20
-GPU-days estimated (`backlog/docs/long-horizon-design.md`).
+The panel is 4x4. GLMImage was removed because it renders parts of the caption
+as text in the image (TASK-94). Qwen3VL was removed because its captions of
+early-step images exceed the 512-token encoder ceiling, and so do its smaller
+variants' (TASK-101).
 
 ## What each task is for
 
@@ -325,17 +267,9 @@ GPU-days estimated (`backlog/docs/long-horizon-design.md`).
 | TASK-103 jitter, offset, memory   | **primary description** | Results I, and both RQs as now stated                           |
 | TASK-104 the long follow-up       | closed                  | six networks, five prompts by eight runs, 1,000 text states     |
 | TASK-105 reading the follow-up    | **primary description** | memory falls slowly; no prompt forgotten, no region covered     |
-| TASK-76 Markov state model        | abandoned               | the panel has no states that runs both share and cross          |
-| TASK-89 drift/noise decomposition | closed                  | the noise floor is most of the step; Null models, and RQ2       |
-| TASK-75 outliers as sparse space  | closed                  | failed: outliers are not sparse, transit time is not observable |
-| TASK-77 TDA keep/kill             | closed                  | killed: no Results III; methods paragraph, distance stats kept  |
-| TASK-91 prior-matching test       | archived                | presumes a stationary distribution the panel does not reach     |
 | TASK-100 encoder truncation       | methods                 | share of captions cut at 512 tokens; measured, reporting open   |
-| TASK-88 new model candidates      | archived                | captioner settled in TASK-87; embedders never screened          |
 | TASK-92 captioner decoding        | closed                  | why the captioner contributes no noise (decision-02)            |
 | TASK-93 seed recording            | closed                  | attributable within-condition variation; RQ2 rests on it        |
-| TASK-94 GLMImage removed          | closed                  | why the text-to-image side is four                              |
-| TASK-101 Qwen3VL replacement      | closed                  | why the captioner side is four: the 512-token ceiling           |
 | TASK-117 a model of the curves    | open, first             | stationary forms fail; a confined waiting model is next to fit  |
 | TASK-116 content of the captions  | open, pilots done       | where runs go, set against Hintze's motifs; a sample is next    |
 | TASK-118 embedder and judgement   | open, people's scores   | holds under BGE-M3 and a model judge, but for convergence       |
@@ -343,60 +277,37 @@ GPU-days estimated (`backlog/docs/long-horizon-design.md`).
 | TASK-114, 115 predictors          | open                    | what about a prompt predicts how much is kept over 150 states   |
 | TASK-111 text-only and history    | deferred                | the arms that move toward Kong et al.'s design                  |
 
-Dependency order for the analysis tasks is **89 → 75 → 103 → (77)**. TASK-89
-came first because it decides how much of each step is deterministic drift and
-how much is generator sampling noise. On the old 200-step runs it found the
-generator's own sampling accounts for essentially the whole settled step
-(89--107% of it, matched by generator), falling to 53--62% in the 50-step arms
-where the chain is still drifting. TASK-103 re-measured that on the panel's own
-trajectories: about four-fifths of a step by the chain's own estimate, and
-nine-tenths by redrawing 528 steps at new seeds. TASK-75 answered negatively: the
-outlier share is an artefact of the clustering procedure and outlier time is
-settled time. TASK-76 was to be the standard MSM pipeline, and was abandoned
-when the panel turned out to have nothing for it to count. TASK-103 replaced it
-with a description that needs no states. TASK-77, measured against that, killed
-persistent homology: the diagrams add nothing to distance statistics, and the
-sliding-window loops on 1,000-state runs are rewordings of one settled caption
-(`tda-keep-kill.md`). TASK-92 and TASK-93 gated TASK-90 rather than the analysis chain: both
-change what a recorded step means, and neither can be applied to a run after
-the fact.
-
 The open tasks ask why the loop does what the description says. TASK-117 and
 TASK-116 run first, on data already held, with TASK-118 beside them. TASK-113's
 arms wait on TASK-117, whose model says before any GPU time what each arm
 should show (`analysis/follow_up_premises.py` is the check that a single
 timescale does not fit).
 
-## What is instrument, and why it took so long
+## What the instrument is
 
-Everything closed in the 2026-09-02/04 stretch was making the instrument
-trustworthy rather than answering the question. It is recorded because the
-results matter, but none of it is a paper claim:
+None of this is a paper claim, but the results rest on it.
 
-- caption truncation was silently cutting four of five captioners
-  (TASK-80/82/85, decision-01) --- and it changed the dynamics, not just the
-  captions: step-to-step distance fell 13% once captions were complete
-- diffusion step counts were never measured against a quality metric (TASK-83);
-  Flux2Dev went 15 to 12 steps
-- models floated to whatever was cached; all are now pinned (TASK-84)
-- the captioner lineup was two generations old (TASK-87)
-- batching headroom (TASK-74/78), step-level CUDA retry (TASK-79)
-- NomicVision silently wrote zero vectors (TASK-86); image embedding is now
-  removed, since every second state in an alternating network is
-  already text
-- FTLE removed (TASK-73): bounded distances on the unit sphere mean the
-  fits never worked
+- every model output runs to its natural length (decision-01). Truncated
+  captions take larger steps: step-to-step distance fell 13% once captions
+  were complete (`caption-length-by-i2t-model.md`)
+- diffusion step counts were chosen against a quality metric (TASK-83);
+  Flux2Dev runs 12 steps
+- every model is pinned to a revision (TASK-84)
+- inference is batched, and a transient CUDA error retries the step (TASK-74,
+  TASK-78, TASK-79; `model-optimisation-log.md`)
+- only text is embedded, since every second state in an alternating network
+  is already text
 
-The instrument was in a known state for the long-horizon run. The audit after
-it (`panel-audit.md`) regenerated stored images, captions and embeddings from
-their stored inputs. It found nothing in the panel that was not the loop's own
-doing.
+The audits (`panel-audit.md`, `follow-up-audit.md`) regenerated stored images,
+captions and embeddings from their stored inputs. They found nothing in either
+experiment that was not the loop's own doing.
 
 ## Standing constraints
 
-- **Three rules for using the literature.** The trajectory-mapping and
-  metastability work (MSM, milestoning, iterated learning, serial reproduction)
-  is old, stable and the thing to build on. Results about generative models
+- **Three rules for using the literature.** The older dynamics and
+  statistics literature (variance components and variograms, ageing and trap
+  models, iterated learning, serial reproduction) is stable and the thing to
+  build on. Results about generative models
   themselves date fast: cite them as context, never as a foundation, and
   re-verify any that a design choice would rest on. Hintze et al.
   (Patterns 2025) is the motivating paper: every result should read as a direct
