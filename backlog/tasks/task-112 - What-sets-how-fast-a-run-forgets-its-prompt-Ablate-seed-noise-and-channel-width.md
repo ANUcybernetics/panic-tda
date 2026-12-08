@@ -7,7 +7,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T14:18:23Z'
+updated_date: '2026-12-08T14:18:37Z'
 labels:
   - analysis
   - paper
@@ -67,7 +67,7 @@ DETERMINISTIC. The six runs give the same captions, all 30 of them, in a second 
 
 NOT A NOISE-FREE LOOP. Over 150 states the fixed-seed runs take steps of 0.047, 0.040 and 0.040 (states 0-49, 50-99, 100-149) against 0.051, 0.050 and 0.047 for the follow-up's fresh-seed runs of the same prompts, and the part of a step that the next step gives back, `2 D(1) - D(2)`, is 0.034-0.038 against 0.041-0.044. About four fifths of what the write-up calls seed noise is still there with no seed drawn. Two runs of a prompt with different fixed seeds separate at least as fast as fresh-seed twins: 0.28, 0.37, 0.44 against 0.26, 0.33, 0.35 (three pairs, so the difference is not established). The loop is sensitive to its own captions: a reworded caption redraws an image about as much as a new seed does. Fixing the seed therefore removes the randomness and leaves the jitter, and the arm cannot be read as the loop with its noise switched off.
 
-FEW CYCLES IN 150 STATES. One run of six repeats a caption (state 130 returns to 124) and is periodic from there with period 6. The other five produce 150 distinct captions. With Gemma4's captions of about 200 words, time to a cycle is mostly longer than 150 states, so the arm's own quantities (time to a fixed point or cycle, cycle length, distinct endpoints) need either much longer runs or a captioner with short captions, where exact repeats are already common with fresh seeds (5-16% of steps in the Moondream3 networks move less than 0.005).
+FEW CYCLES IN 150 STATES. One run of six repeats a caption (state 130 returns to 124) and is periodic from there with period 6. The other five produce 150 distinct captions. With Gemma4's captions of about 200 words, time to a cycle is mostly longer than 150 states, so the arm's own quantities (time to a fixed point or cycle, cycle length, distinct endpoints) need either much longer runs or a captioner with short captions, where the follow-up's fresh-seed runs already repeat a caption nearly word for word in a fair share of their steps.
 
 Two prompts that share a seed sit slightly closer than two that do not (0.59 against 0.61-0.63).
 
