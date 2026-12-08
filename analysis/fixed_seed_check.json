@@ -1,0 +1,165 @@
+{
+  "network": [
+    "Flux2Klein",
+    "Gemma4"
+  ],
+  "runs": [
+    {
+      "prompt": "a red apple on a wooden table",
+      "seed": 20261208
+    },
+    {
+      "prompt": "a red apple on a wooden table",
+      "seed": 1123581321
+    },
+    {
+      "prompt": "a man standing in a doorway",
+      "seed": 20261208
+    },
+    {
+      "prompt": "a man standing in a doorway",
+      "seed": 1123581321
+    },
+    {
+      "prompt": "a city slowly turning into a forest",
+      "seed": 20261208
+    },
+    {
+      "prompt": "a city slowly turning into a forest",
+      "seed": 1123581321
+    }
+  ],
+  "short_text_states": 30,
+  "other_batch_mates": {
+    "compared": "a against b (another process, runs rotated by one)",
+    "first_difference": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "another_process": {
+    "compared": "a against the first 30 states of long (same order)",
+    "first_difference": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "long": {
+    "text_states": 150,
+    "recurrence": [
+      null,
+      {
+        "first_recurrence_at": 130,
+        "returns_to": 124,
+        "period": 6,
+        "periodic_from_there": true
+      },
+      null,
+      null,
+      null,
+      null
+    ],
+    "distinct_captions": [
+      150,
+      130,
+      150,
+      150,
+      150,
+      150
+    ],
+    "windows": [
+      {
+        "text_states": [
+          0,
+          50
+        ],
+        "step": 0.04724781157306669,
+        "two_steps": 0.05678029763151734,
+        "one_prompt_two_seeds": 0.2779789030425733,
+        "two_prompts_one_seed": 0.5965579891852822,
+        "two_prompts_two_seeds": 0.6129607755757384
+      },
+      {
+        "text_states": [
+          50,
+          100
+        ],
+        "step": 0.039744774837322853,
+        "two_steps": 0.04483806925286704,
+        "one_prompt_two_seeds": 0.3710173998112623,
+        "two_prompts_one_seed": 0.5859342684741244,
+        "two_prompts_two_seeds": 0.6123075803960353
+      },
+      {
+        "text_states": [
+          100,
+          150
+        ],
+        "step": 0.03972885716270674,
+        "two_steps": 0.04551498901026851,
+        "one_prompt_two_seeds": 0.4429788008622169,
+        "two_prompts_one_seed": 0.5871408635864177,
+        "two_prompts_two_seeds": 0.6321949931521095
+      }
+    ],
+    "step_by_run_last_50": [
+      0.055472322770429905,
+      0.012866080438527673,
+      0.01651288041462799,
+      0.03453220899435854,
+      0.06128613337251661,
+      0.05770351698577978
+    ],
+    "last_captions": [
+      "This is a photograph of a richly decorated, traditional library or study room.\n\n**Key Features:**\n\n*   **Woodwork and Shelving:** The room is characterized by extensive, dark, rich wood paneling and built-in bookshelves that line all visible walls. These shelves are filled with numerous books, giving the room a classic, academic, and warm atmosphere.\n*   **Fireplace and Mantel:** Centered on the main wall is a substantial fireplace with a dark mantelpiece. Above the mantel hangs a framed landscape painting, which is illuminated by the ambient light.\n*   **Lighting:** The room features several sources of warm, inviting light:\n    *   Two matching wall sconces flank the painting above the mantel.\n    *   Several table lamps are placed on side tables and the large central desk, casting a soft, golden glow.\n    *   A large, ornate chandelier hangs from the ceiling.\n*   **Furniture:**\n    *   A large, dark wood executive desk sits prominently in the center of the room. It is accompanied by a leather desk chair.\n    *   Several comfortable, high-backed leather armchairs are arranged around the desk area, suggesting a space for reading or conversation.\n*   **Flooring and Rug:** The room has polished hardwood floors, partially covered by a large, light-colored (likely cream or beige) area rug that anchors the seating and desk area.\n\n**Overall Impression:**\n\nThe room exudes an atmosphere of old-world elegance, warmth, and intellectual comfort. The combination of dark wood, leather, and warm lighting creates a very luxurious and cozy environment, reminiscent of a private club or a stately home library.",
+      "This is a high-quality, studio-style photograph featuring a single, vibrant red apple set against a stark black background.\n\n**Key elements:**\n\n*   **The Apple:** The apple is the central focus. It is a deep, glossy red, suggesting ripeness and freshness. The surface is smooth and highly reflective, catching the light to create bright highlights, particularly on the upper curve. A small brown stem protrudes from the top.\n*   **The Background:** The background is pure, deep black, which creates a dramatic contrast that makes the red of the apple \"pop\" and draws all attention to the fruit.\n*   **The Surface:** The apple is resting on a rustic wooden surface. The wood appears to be made of planks with visible grain, knots, and a warm, natural brown tone. The texture of the wood contrasts nicely with the smooth, polished texture of the apple.\n\n**Overall Impression:**\n\nThe image has a dramatic, almost editorial quality due to the high contrast between the bright red subject and the dark background. It is a classic still life composition, emphasizing the beauty, color, and perfect form of the apple.",
+      "This is a portrait photograph of a middle-aged to older man standing indoors, leaning slightly against a brick wall.\n\n**Subject:**\nThe man has graying, wavy hair and a warm, friendly expression, smiling directly at the camera. He is wearing a simple, black polo shirt and blue jeans. His posture is relaxed, with his hands casually tucked into his front pockets.\n\n**Setting and Background:**\nThe background is divided into two main elements:\n1.  **To the left:** There is a tall, dark wooden bookshelf filled with numerous books, suggesting a library, study, or home office setting.\n2.  **To the right:** The man is positioned next to a textured, reddish-brown brick wall. Mounted on this brick wall is an antique-style, black metal lantern with a glowing, warm-toned light bulb, which casts a warm glow on the wall and the man's side.\n\n**Lighting and Mood:**\nThe lighting is warm and inviting. The light from the lantern provides a strong, localized warm highlight on the brick and the man's right side, contrasting with the more ambient light illuminating the bookshelf area. The overall mood is warm, intellectual, and approachable.",
+      "This is a bright, modern, and airy photograph featuring a young man standing in a contemporary indoor space with a large glass facade overlooking lush greenery.\n\n**Subject:**\nThe central figure is a young man with dark hair, who is smiling warmly at the camera. He is dressed casually in a dark navy or black long-sleeved sweater and light-wash, distressed blue jeans. He appears confident and relaxed.\n\n**Setting:**\nThe setting is a high-end, modern interior, possibly the lobby or atrium of a contemporary building.\n*   **Interior:** The walls on the left are clad in large, white, rectangular tiles, giving the space a clean, minimalist aesthetic. A modern staircase with glass railings is visible to his left.\n*   **Exterior View:** To the right, there is an expansive wall of floor-to-ceiling glass. This glass provides a stunning view of a tropical or heavily landscaped outdoor area, featuring numerous tall palm trees and dense green foliage, suggesting a warm climate.\n*   **Architecture:** The ceiling is white and modern, and the overall design emphasizes natural light and open space.\n\n**Mood and Atmosphere:**\nThe image conveys a feeling of freshness, modernity, and tranquility, blending sleek architectural design with vibrant natural surroundings. The subject's smile adds a welcoming and positive energy to the scene.",
+      "This is a beautiful, sun-drenched photograph featuring a stately, traditional house reflected perfectly in a long, still body of water.\n\n**Key Elements:**\n\n*   **The House:** In the center background stands a classic, multi-story house, likely in a colonial or traditional American architectural style. It is painted a light color (perhaps white or cream) and features multiple windows and a prominent front entrance.\n*   **The Setting/Foliage:** The house is framed by lush, mature trees, many of which appear to be draped with Spanish moss, suggesting a Southern or humid climate. The trees create a dense, verdant border around the property.\n*   **The Light:** The photograph is taken during a time when the sun is low in the sky (likely morning or late afternoon). A brilliant sunburst shines intensely from the upper right corner, casting strong lens flare and creating dramatic rays of light that filter through the tree canopy. This backlighting gives the scene a warm, golden, and ethereal glow.\n*   **The Water Feature:** In the foreground, there is a long, rectangular pool or canal. The water is exceptionally calm, acting as a near-perfect mirror.\n*   **The Reflection:** The most striking element is the reflection. The house, the surrounding trees, and the bright sunlight are all mirrored in the water's surface, creating a symmetrical and highly composed image. The reflection of the sun's rays in the water is particularly dramatic.\n\n**Overall Mood:**\n\nThe image evokes a feeling of grandeur, tranquility, timeless elegance, and warmth. The combination of the stately architecture, the lush nature, and the dramatic golden light makes it feel idyllic and picturesque.",
+      "This is a dramatic and vibrant photograph of a road cutting through a dense forest on a bright, sunny day.\n\nHere is a detailed description:\n\n**Setting and Composition:**\nThe image is taken from a low perspective, looking straight down a paved, asphalt road that stretches into the distance. The road is perfectly centered in the frame, with a clear white dashed line guiding the viewer's eye toward the horizon. The road is flanked on both sides by tall, dark evergreen trees, creating a natural, tunnel-like corridor.\n\n**Lighting and Atmosphere:**\nThe most striking element is the intense, brilliant sunlight positioned directly at the vanishing point of the road. The sun is so bright that it creates a powerful lens flare effect, radiating numerous sharp, golden rays outward. This intense light bursts through the canopy, illuminating the road ahead and casting a warm, golden glow over the entire scene. The contrast between the bright, radiant center and the dark, shadowed forest edges is very high, giving the image a sense of drama and awe.\n\n**Mood and Interpretation:**\nThe overall mood is one of hope, journey, and possibility. The bright light at the end of the dark, enclosed path strongly suggests a destination, a new beginning, or a bright future. The combination of the winding road and the powerful sun makes the image feel epic and aspirational.\n\n**In summary, it is a high-contrast, cinematic photograph capturing a sunlit road emerging from a dark, towering forest.**"
+    ]
+  },
+  "fresh_seed_reference": {
+    "experiment": "01a10613",
+    "windows": [
+      {
+        "text_states": [
+          0,
+          50
+        ],
+        "step": 0.051139450481194344,
+        "two_steps": 0.0614072351416548,
+        "one_prompt_two_runs": 0.2605737007935202,
+        "two_prompts": 0.61703257651267
+      },
+      {
+        "text_states": [
+          50,
+          100
+        ],
+        "step": 0.050061047459612026,
+        "two_steps": 0.056523459809125244,
+        "one_prompt_two_runs": 0.3275600444944288,
+        "two_prompts": 0.6138495637010803
+      },
+      {
+        "text_states": [
+          100,
+          150
+        ],
+        "step": 0.047445420436037625,
+        "two_steps": 0.05361131563781777,
+        "one_prompt_two_runs": 0.35059977460505193,
+        "two_prompts": 0.6202565220328783
+      }
+    ]
+  }
+}
