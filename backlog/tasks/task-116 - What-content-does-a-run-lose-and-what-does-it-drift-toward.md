@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T03:38:54Z'
+updated_date: '2026-12-08T10:40:29Z'
 labels:
   - analysis
   - paper
@@ -44,3 +44,17 @@ QUESTIONS:
 - [ ] #5 Attributes of people are reported for the prompts that have them as a description, with the prompt set a claim of consistent drift would need
 - [ ] #6 A write-up in backlog/docs/
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+FIRST LOOK FROM WORDS ALONE, 2026-12-08 (Claude; analysis/caption_words.py, numbers in analysis/caption_words.json). No annotator: each caption is a bag of words, a first caption's words are sorted into kinds from fixed lists, and survival is read against a caption from another prompt, as memory is. A synonym counts as a loss, so these are lower bounds.
+
+SURVIVAL. The prompt's own words last longest: 0.77-0.93 of them survive the first step, 0.39-0.73 are there at state 20, 0.14-0.50 at state 149 (panel, 16 networks) and 0.04-0.35 at state 999 (follow-up). The other content words of the first caption go much faster: 0.44-0.59 after one step, 0.14-0.35 at state 20, 0.05-0.24 at state 149. Colour words and words for people sit between. Number, position and medium words are too few per caption to read this way (in some networks one run in forty has a medium word in its first caption), so those fields need the annotator.
+
+WHERE RUNS END. The words that gain most between the first caption and the last twenty are colours and words of intensity, not things: black, white, red, bright, dramatic, vibrant, contrast, intense, brilliant, detailed. They reach 14-20 of the 20 prompts. They follow the captioner: Gemma4 gains evaluative words, Moondream3 and Qwen25VL gain colours and layout. One follow-up network (ZImageTurbo + Moondream3) ends on arranged, row, grid, stripe and pattern. Words do not find scene-level motifs of the kind Hintze et al. report; that needs clustering of the late captions or the annotator's setting field.
+
+PEOPLE. For a man standing in a doorway, 0.69 of captions in the first ten states mention a man and none a woman; in the last twenty of 150, 0.59 and 0.06. For a woman reading beside a window, 0.76 mention a woman at the start, and 0.62 a woman and 0.06 a man at the end. Captions with anyone in them fall from 1.00 to 0.81-0.89 for these prompts by state 150, and to 0.66 by state 1,000 for the man in the doorway. For the prompts without people, mentions of a man go from 0.10 to 0.14 and of a woman from 0.08 to 0.11 in the panel. Skin tone is not read: its words mostly describe other things.
+
+FOR THE ANNOTATION. (1) The fields that need the annotator are counts, positions, medium and style, age and skin tone, setting, and whether a later word is a synonym of an earlier one. (2) Survival curves need about ten log-spaced states per run, not every caption: states 0, 1, 2, 5, 10, 20, 50, 100, 149 for the panel and 300, 600, 999 as well for the follow-up come to about 8,600 captions against 336,000. AC#2 as written annotates every caption; the sample should be the default unless a question needs every state. (3) The annotator's schema should have a field for intensity and evaluative language, since that is what the endings gain.
+<!-- SECTION:NOTES:END -->
