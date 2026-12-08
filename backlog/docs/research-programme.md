@@ -104,9 +104,11 @@ same way (`drift-and-memory.md`, "What the long follow-up shows").
   falling. In the other four twins have stopped separating as far as the data
   can tell, and memory falls only as strangers converge. A level cannot be told
   from a slow fall in any of the six.
-- Runs from different prompts begin to converge under Qwen3Embed: the stranger
-  distance falls 5--8% in four of six networks. Under BGE-M3 it falls by over
-  3% in one, so this is not claimed until similarity is judged (TASK-118).
+- A few runs from different prompts arrive at a common place, and most stay
+  unrelated. The stranger distance falls 5--8% in four of six networks under
+  Qwen3Embed and by over 3% in one under BGE-M3. A model judge scores 8% of
+  pairs of runs of different prompts as sharing a subject or a setting at the
+  end, against under 1% at the start (`checks-on-the-distances.md`).
 - A run has not covered its prompt's region in 500 states: 42--65% of the way
   at a separation of 500, and still climbing. On the course of its own curve
   it would get to 90% at 1,800--11,000 states.
@@ -120,7 +122,7 @@ same way (`drift-and-memory.md`, "What the long follow-up shows").
 
 ### Checks on the description, and a first pass at a model
 
-Six cheap analyses of December 2026, each with its JSON beside the script.
+Seven cheap analyses of December 2026, each with its JSON beside the script.
 
 - **A second embedder agrees.** Under BGE-M3 memory falls, jitter is most of a
   step, and displacement is slow and ages, in every network of both
@@ -128,6 +130,10 @@ Six cheap analyses of December 2026, each with its JSON beside the script.
   0.93 and 0.97 for memory at the end). They agree only moderately on single
   pairs of captions (0.64), and disagree on whether prompts end closer
   together: 16 of 16 panel networks against 5 (`embedder_robustness.py`).
+- **A judge who reads the captions agrees with the embedders.** A language
+  model scored 556 pairs blind for how alike the scenes are. Both embedders
+  rank its scores at Spearman 0.92--0.97 within a captioner. People have yet
+  to score the 60 pairs set aside for them (`judged_similarity.py`).
 - **The image side moves the same way.** Compressed image size is subdiffusive
   and ages, and ranks the six follow-up networks as the captions do (0.94 for
   the ageing exponent). It does not confirm how much of a prompt is remembered
@@ -328,7 +334,7 @@ GPU-days estimated (`backlog/docs/long-horizon-design.md`).
 | TASK-101 Qwen3VL replacement      | closed                  | why the captioner side is four: the 512-token ceiling           |
 | TASK-117 a model of the curves    | open, first             | stationary forms fail; a confined waiting model is next to fit  |
 | TASK-116 content of the captions  | open, pilots done       | where runs go, set against Hintze's motifs; a sample is next    |
-| TASK-118 embedder and judgement   | open, embedder done     | holds under BGE-M3 but for convergence; judged similarity open  |
+| TASK-118 embedder and judgement   | open, people's scores   | holds under BGE-M3 and a model judge, but for convergence       |
 | TASK-112, 113 seed and length     | open, after 117         | a fixed seed does not quiet the loop; the seed arm is restated  |
 | TASK-114, 115 predictors          | open                    | what about a prompt predicts how much is kept over 150 states   |
 | TASK-111 text-only and history    | deferred                | the arms that move toward Kong et al.'s design                  |
