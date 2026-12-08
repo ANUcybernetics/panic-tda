@@ -1,0 +1,408 @@
+{
+  "source": "long_follow_up.json",
+  "export": "01a10613_parquet",
+  "panel_max_lag": 70,
+  "displacement_form": {
+    "Flux2Klein + Gemma4": {
+      "max_lag": 500,
+      "observed_at_max_lag": 0.2782205197823101,
+      "fitted_to_all_lags": {
+        "one_timescale": {
+          "parameters": {
+            "offset": 0.06551612887213329,
+            "plateau_above_offset": 0.267915700314127,
+            "tau": 335.2815270239991
+          },
+          "rms_residual": 0.004531339160965618,
+          "worst_residual": 0.015480557670852609
+        },
+        "two_timescales": {
+          "parameters": {
+            "offset": 0.05210679003692155,
+            "amplitude_fast": 0.026127938113971013,
+            "tau_fast": 12.582155508559437,
+            "amplitude_slow": 0.3256183966539392,
+            "tau_slow": 520.9216320308025
+          },
+          "rms_residual": 0.0010025816495423383,
+          "worst_residual": 0.003894023363075559
+        },
+        "power_law": {
+          "parameters": {
+            "offset": 0.05110348516534715,
+            "amplitude": 0.005169539666058695,
+            "exponent": 0.6105115985294136
+          },
+          "rms_residual": 0.0013834646474280364,
+          "worst_residual": 0.005439567265213635
+        }
+      },
+      "fitted_to_panel_lags_and_projected": {
+        "one_timescale": {
+          "parameters": {
+            "offset": 0.05577880386049483,
+            "plateau_above_offset": 0.07775174337597225,
+            "tau": 44.15096247979165
+          },
+          "predicted": 0.13352960876720643,
+          "predicted_over_observed": 0.4799416264180833
+        },
+        "power_law": {
+          "parameters": {
+            "offset": 0.04372887850985137,
+            "amplitude": 0.009372459487773037,
+            "exponent": 0.49112207622666243
+          },
+          "predicted": 0.24205381508667567,
+          "predicted_over_observed": 0.8700070551089022
+        }
+      },
+      "displacement_at_lag_50": {
+        "first_hundred_states": 0.17977296745635782,
+        "last_hundred_states": 0.10185441932208694,
+        "last_over_first": 0.5665724984309078
+      }
+    },
+    "Flux2Klein + Moondream3": {
+      "max_lag": 500,
+      "observed_at_max_lag": 0.26616397345066073,
+      "fitted_to_all_lags": {
+        "one_timescale": {
+          "parameters": {
+            "offset": 0.04511330158325268,
+            "plateau_above_offset": 0.23207193069097248,
+            "tau": 218.3064932085997
+          },
+          "rms_residual": 0.006128445204722399,
+          "worst_residual": 0.019119133141841074
+        },
+        "two_timescales": {
+          "parameters": {
+            "offset": 0.028756453000323312,
+            "amplitude_fast": 0.03883275364183934,
+            "tau_fast": 15.396397682490877,
+            "amplitude_slow": 0.2632123597136198,
+            "tau_slow": 367.5816140137876
+          },
+          "rms_residual": 0.0012856557812377229,
+          "worst_residual": 0.004858785596639128
+        },
+        "power_law": {
+          "parameters": {
+            "offset": 0.016791682038577452,
+            "amplitude": 0.012591534605597648,
+            "exponent": 0.4808016759957211
+          },
+          "rms_residual": 0.0005908678893937891,
+          "worst_residual": 0.0023284237102280288
+        }
+      },
+      "fitted_to_panel_lags_and_projected": {
+        "one_timescale": {
+          "parameters": {
+            "offset": 0.03192767903848054,
+            "plateau_above_offset": 0.09273909738571283,
+            "tau": 37.8414361193505
+          },
+          "predicted": 0.12466660702271401,
+          "predicted_over_observed": 0.46838272440287143
+        },
+        "power_law": {
+          "parameters": {
+            "offset": 0.013319177634998704,
+            "amplitude": 0.015055336086908516,
+            "exponent": 0.44450455254672544
+          },
+          "predicted": 0.2517678501689822,
+          "predicted_over_observed": 0.9459125775173807
+        }
+      },
+      "displacement_at_lag_50": {
+        "first_hundred_states": 0.1796437563430866,
+        "last_hundred_states": 0.0852678837711269,
+        "last_over_first": 0.47464985984974
+      }
+    },
+    "SD35Medium + Gemma4": {
+      "max_lag": 500,
+      "observed_at_max_lag": 0.2485122054341648,
+      "fitted_to_all_lags": {
+        "one_timescale": {
+          "parameters": {
+            "offset": 0.0726649951580899,
+            "plateau_above_offset": 0.18845825104632424,
+            "tau": 242.9500579724959
+          },
+          "rms_residual": 0.005229674676574149,
+          "worst_residual": 0.01845012567106394
+        },
+        "two_timescales": {
+          "parameters": {
+            "offset": 0.056181544890779686,
+            "amplitude_fast": 0.03066579311877566,
+            "tau_fast": 10.790523553688645,
+            "amplitude_slow": 0.21851214816823478,
+            "tau_slow": 393.81830399116393
+          },
+          "rms_residual": 0.0014641061885152602,
+          "worst_residual": 0.004541100268060455
+        },
+        "power_law": {
+          "parameters": {
+            "offset": 0.05260545474242931,
+            "amplitude": 0.008378644524592055,
+            "exponent": 0.5046991319302135
+          },
+          "rms_residual": 0.0013354048513537903,
+          "worst_residual": 0.005995116242745457
+        }
+      },
+      "fitted_to_panel_lags_and_projected": {
+        "one_timescale": {
+          "parameters": {
+            "offset": 0.061049850620048286,
+            "plateau_above_offset": 0.06696542748372203,
+            "tau": 32.77467198209504
+          },
+          "predicted": 0.1280152622405344,
+          "predicted_over_observed": 0.5151266595412669
+        },
+        "power_law": {
+          "parameters": {
+            "offset": 0.03947772283368401,
+            "amplitude": 0.01766364590846973,
+            "exponent": 0.36349720752247455
+          },
+          "predicted": 0.2085795926959582,
+          "predicted_over_observed": 0.8393132736943761
+        }
+      },
+      "displacement_at_lag_50": {
+        "first_hundred_states": 0.24308592608704557,
+        "last_hundred_states": 0.09541976222787388,
+        "last_over_first": 0.39253511613710385
+      }
+    },
+    "SD35Medium + Moondream3": {
+      "max_lag": 500,
+      "observed_at_max_lag": 0.31586247308871573,
+      "fitted_to_all_lags": {
+        "one_timescale": {
+          "parameters": {
+            "offset": 0.07107592453102847,
+            "plateau_above_offset": 0.25070541148346365,
+            "tau": 204.28915594364932
+          },
+          "rms_residual": 0.008231268328994274,
+          "worst_residual": 0.02699208827747132
+        },
+        "two_timescales": {
+          "parameters": {
+            "offset": 0.04716876130293764,
+            "amplitude_fast": 0.05074339248860712,
+            "tau_fast": 12.872326626421978,
+            "amplitude_slow": 0.2858893053711989,
+            "tau_slow": 360.81170790510834
+          },
+          "rms_residual": 0.001894231476114024,
+          "worst_residual": 0.006444789534827217
+        },
+        "power_law": {
+          "parameters": {
+            "offset": 0.03353799569996186,
+            "amplitude": 0.017384559696580777,
+            "exponent": 0.447742433593875
+          },
+          "rms_residual": 0.0012969061682266685,
+          "worst_residual": 0.005614509243049487
+        }
+      },
+      "fitted_to_panel_lags_and_projected": {
+        "one_timescale": {
+          "parameters": {
+            "offset": 0.052671102128913426,
+            "plateau_above_offset": 0.103040671768012,
+            "tau": 31.47876690490466
+          },
+          "predicted": 0.15571176087138888,
+          "predicted_over_observed": 0.49297328469803503
+        },
+        "power_law": {
+          "parameters": {
+            "offset": 0.019114485090242102,
+            "amplitude": 0.027959023736566377,
+            "exponent": 0.36029728566362856
+          },
+          "predicted": 0.28150828532821026,
+          "predicted_over_observed": 0.8912368809609856
+        }
+      },
+      "displacement_at_lag_50": {
+        "first_hundred_states": 0.2150833147074566,
+        "last_hundred_states": 0.11937259296508991,
+        "last_over_first": 0.5550062919917955
+      }
+    },
+    "ZImageTurbo + Gemma4": {
+      "max_lag": 500,
+      "observed_at_max_lag": 0.20598508747879948,
+      "fitted_to_all_lags": {
+        "one_timescale": {
+          "parameters": {
+            "offset": 0.053296814753549214,
+            "plateau_above_offset": 0.19989876516774638,
+            "tau": 383.6024917236654
+          },
+          "rms_residual": 0.003213096680380982,
+          "worst_residual": 0.010203341908733975
+        },
+        "two_timescales": {
+          "parameters": {
+            "offset": 0.04640906256484929,
+            "amplitude_fast": 0.019563344327819646,
+            "tau_fast": 22.13852290783645,
+            "amplitude_slow": 0.3066381194922683,
+            "tau_slow": 833.08830956838
+          },
+          "rms_residual": 0.0011301588230680421,
+          "worst_residual": 0.0040270304028336215
+        },
+        "power_law": {
+          "parameters": {
+            "offset": 0.04475945368126979,
+            "amplitude": 0.002896029743298783,
+            "exponent": 0.6441087537735862
+          },
+          "rms_residual": 0.0010272659435579777,
+          "worst_residual": 0.0040415800789955075
+        }
+      },
+      "fitted_to_panel_lags_and_projected": {
+        "one_timescale": {
+          "parameters": {
+            "offset": 0.04702367674643142,
+            "plateau_above_offset": 0.05236400682963625,
+            "tau": 46.866691491495914
+          },
+          "predicted": 0.09938646532400898,
+          "predicted_over_observed": 0.4824934976627281
+        },
+        "power_law": {
+          "parameters": {
+            "offset": 0.03974584502316739,
+            "amplitude": 0.005592894751582235,
+            "exponent": 0.510135656322059
+          },
+          "predicted": 0.17293764291913327,
+          "predicted_over_observed": 0.8395638977357157
+        }
+      },
+      "displacement_at_lag_50": {
+        "first_hundred_states": 0.17800945018541187,
+        "last_hundred_states": 0.0670284671030785,
+        "last_over_first": 0.37654443083365907
+      }
+    },
+    "ZImageTurbo + Moondream3": {
+      "max_lag": 500,
+      "observed_at_max_lag": 0.17907014169224672,
+      "fitted_to_all_lags": {
+        "one_timescale": {
+          "parameters": {
+            "offset": 0.04425781606370004,
+            "plateau_above_offset": 0.14236702853728142,
+            "tau": 234.59170355241835
+          },
+          "rms_residual": 0.004281108426593819,
+          "worst_residual": 0.013243551165654482
+        },
+        "two_timescales": {
+          "parameters": {
+            "offset": 0.0340732201386185,
+            "amplitude_fast": 0.027418031467931682,
+            "tau_fast": 18.65284659020569,
+            "amplitude_slow": 0.18727847771855724,
+            "tau_slow": 519.8766258624383
+          },
+          "rms_residual": 0.0011088772107119118,
+          "worst_residual": 0.004244469843614866
+        },
+        "power_law": {
+          "parameters": {
+            "offset": 0.027821485903421633,
+            "amplitude": 0.006997942978581472,
+            "exponent": 0.491676836529624
+          },
+          "rms_residual": 0.0008614971269898089,
+          "worst_residual": 0.0031995840708101617
+        }
+      },
+      "fitted_to_panel_lags_and_projected": {
+        "one_timescale": {
+          "parameters": {
+            "offset": 0.0353120457667886,
+            "plateau_above_offset": 0.0544928593291207,
+            "tau": 35.442764515062436
+          },
+          "predicted": 0.08980486439182135,
+          "predicted_over_observed": 0.5015066361323467
+        },
+        "power_law": {
+          "parameters": {
+            "offset": 0.021970825184033302,
+            "amplitude": 0.010841848324354222,
+            "exponent": 0.4102613260854102
+          },
+          "predicted": 0.1607698261871583,
+          "predicted_over_observed": 0.8978036464809432
+        }
+      },
+      "displacement_at_lag_50": {
+        "first_hundred_states": 0.15863279329969343,
+        "last_hundred_states": 0.0585117378321182,
+        "last_over_first": 0.3688502018720443
+      }
+    }
+  },
+  "memory_by_horizon": {
+    "pairs": 30,
+    "spearman": 0.40867630700778645,
+    "spearman_p": 0.024946391895643877,
+    "pearson": 0.5659928820521597,
+    "spearman_within_network": {
+      "Flux2Klein + Gemma4": 0.09999999999999999,
+      "Flux2Klein + Moondream3": 0.7,
+      "SD35Medium + Gemma4": -0.19999999999999998,
+      "SD35Medium + Moondream3": -0.09999999999999999,
+      "ZImageTurbo + Gemma4": -0.3,
+      "ZImageTurbo + Moondream3": 0.9999999999999999
+    },
+    "by_prompt_over_networks": [
+      {
+        "prompt": "a city slowly turning into a forest",
+        "at_150": 0.25463648245478354,
+        "at_end": 0.24566838693533655
+      },
+      {
+        "prompt": "a man standing in a doorway",
+        "at_150": 0.3609958453388564,
+        "at_end": 0.2931336201544384
+      },
+      {
+        "prompt": "a red apple on a wooden table",
+        "at_150": 0.5018986312953521,
+        "at_end": 0.33446281929889454
+      },
+      {
+        "prompt": "a train station with travellers carrying colourful luggage",
+        "at_150": 0.35490778693684893,
+        "at_end": 0.09513618471043557
+      },
+      {
+        "prompt": "firefighters responding to a building fire",
+        "at_150": 0.451398320276055,
+        "at_end": 0.28091043336982735
+      }
+    ]
+  }
+}
