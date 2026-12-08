@@ -67,7 +67,7 @@ SAMPLE = {
     "01a10613": (*COMMON_STATES, 150, 250, 400, 650, 999),
 }
 BATCH = 8
-MAX_NEW_TOKENS = 400
+MAX_NEW_TOKENS = 600
 SEED = 0
 FOR_PEOPLE = {"JoyCaption": 35, "Gemma4": 35, "Moondream3": 15, "Qwen25VL": 15}
 KEYS = ("objects", "colours", "setting", "indoors", "medium", "people", "evaluative")
