@@ -433,6 +433,17 @@ the change be told from none. The panel saw this only in networks with
 Flux2Dev or JoyCaption. At 1,000 text states, then, runs from different
 prompts do begin to converge, slowly.
 
+That convergence is the one claim in this document that a second embedder does
+not support. With every caption re-embedded by BGE-M3
+(`analysis/embedder_robustness.py`, TASK-118), the stranger distance ends at
+0.96--1.05 of where it starts and falls by over 3% in one network of the six.
+Memory still falls after state 400 in all six, at 0.00--0.08 per doubling, so
+the fall is robust and its attribution to strangers converging in four
+networks is not. The other claims checked hold under both embedders: memory
+falls, seed noise is most of a step, displacement grows more slowly than a
+random walk's and slows with age, and the two embedders rank the networks and
+the prompts alike (Spearman 0.9 or more for memory).
+
 The red apple still remembers most, but below it the panel's order has not
 held. Averaged over the six networks, memory at the end is 0.33 for the red
 apple, 0.29 for the man in the doorway, 0.28 for the firefighters, 0.25 for
