@@ -186,7 +186,9 @@ def process_null(job: tuple) -> dict[str, dict[str, list[float]]]:
     out = {}
     for name, y in (("whole", x), ("late", x[late_from(len(x)) :])):
         null = Null(y, np.random.default_rng([SEED, index]))
-        draws = [diagram_features(rips(null.draw(), threads=1)) for _ in range(PROCESS_DRAWS)]
+        draws = [
+            diagram_features(rips(null.draw(), threads=1)) for _ in range(PROCESS_DRAWS)
+        ]
         out[name] = {k: [d[k] for d in draws] for k in draws[0]} | {
             "real": diagram_features(rips(y, threads=1))
         }
@@ -327,7 +329,8 @@ def added_value(table: pl.DataFrame, tda: list[str], rng) -> dict:
             rows = np.concatenate([index[p] for p in rng.choice(unique, len(unique))])
             gains.append(hits["both"][rows].mean() - hits["distances"][rows].mean())
             higher.append(
-                hits["distances_h0_h1_h2"][rows].mean() - hits["distances_h0"][rows].mean()
+                hits["distances_h0_h1_h2"][rows].mean()
+                - hits["distances_h0"][rows].mean()
             )
         out[label] = {k: float(v.mean()) for k, v in hits.items()} | {
             "gain": float(np.mean(gains)),
@@ -410,9 +413,7 @@ def main() -> None:
         row |= baseline_features(xs[i], twin, runs["output_text"][i].to_list())
         row |= real[i]
         draws = cloud_features[i * NULL_DRAWS : (i + 1) * NULL_DRAWS]
-        row |= {
-            f"null_{k}": float(np.mean([d[k] for d in draws])) for k in draws[0]
-        }
+        row |= {f"null_{k}": float(np.mean([d[k] for d in draws])) for k in draws[0]}
         rows.append(row)
     table = pl.DataFrame(rows)
     table.write_parquet(args.out.with_suffix(".parquet"))
@@ -431,8 +432,12 @@ def main() -> None:
             against_process[part][f] = {
                 "real": float(real.mean()),
                 "null": float(draws.mean()),
-                "share_of_runs_above_every_draw": float((real > draws.max(axis=1)).mean()),
-                "share_of_runs_below_every_draw": float((real < draws.min(axis=1)).mean()),
+                "share_of_runs_above_every_draw": float(
+                    (real > draws.max(axis=1)).mean()
+                ),
+                "share_of_runs_below_every_draw": float(
+                    (real < draws.min(axis=1)).mean()
+                ),
                 "share_expected_by_chance": 1 / (PROCESS_DRAWS + 1),
             }
 
@@ -462,35 +467,49 @@ def main() -> None:
     }
     args.out.write_text(json.dumps(result, indent=2) + "\n")
 
-    print(f"{result['runs']} runs of {result['states_per_run']} states "
-          f"(states {result['states']}), diagrams {result['diagrams']}")
+    print(
+        f"{result['runs']} runs of {result['states_per_run']} states "
+        f"(states {result['states']}), diagrams {result['diagrams']}"
+    )
     if stored_vs_recomputed:
-        print(f"stored vs recomputed diagrams, worst total-persistence gap: "
-              f"{result['stored_diagram_max_total_difference']:.2e}")
+        print(
+            f"stored vs recomputed diagrams, worst total-persistence gap: "
+            f"{result['stored_diagram_max_total_difference']:.2e}"
+        )
     print("\nredundancy: R^2 of each diagram feature from the distance numbers")
     for f, v in result["redundancy_r2"].items():
         print(f"  {f:18s} {v:6.3f}")
     print("\nadded value: held-out accuracy")
     for label, v in result["added_value"].items():
         lo, hi = v["gain_interval"]
-        print(f"  {label:10s} chance {v['chance']:.3f}  distances {v['distances']:.3f}"
-              f"  diagram {v['diagram']:.3f}"
-              f"  both {v['both']:.3f}  gain {v['gain']:+.3f} [{lo:+.3f}, {hi:+.3f}]")
+        print(
+            f"  {label:10s} chance {v['chance']:.3f}  distances {v['distances']:.3f}"
+            f"  diagram {v['diagram']:.3f}"
+            f"  both {v['both']:.3f}  gain {v['gain']:+.3f} [{lo:+.3f}, {hi:+.3f}]"
+        )
         lo, hi = v["gain_h1_h2_over_h0_interval"]
-        print(f"  {'':10s} distances+H0 {v['distances_h0']:.3f}  +H1,H2 "
-              f"{v['distances_h0_h1_h2']:.3f}  gain {v['gain_h1_h2_over_h0']:+.3f}"
-              f" [{lo:+.3f}, {hi:+.3f}]")
+        print(
+            f"  {'':10s} distances+H0 {v['distances_h0']:.3f}  +H1,H2 "
+            f"{v['distances_h0_h1_h2']:.3f}  gain {v['gain_h1_h2_over_h0']:+.3f}"
+            f" [{lo:+.3f}, {hi:+.3f}]"
+        )
     print("\nagainst a Gaussian cloud of the run's own shape")
     for f, v in null.items():
-        print(f"  {f:18s} real {v['real']:8.3f}  null {v['null']:8.3f}"
-              f"  runs above null {v['share_of_runs_above_null']:.2f}")
+        print(
+            f"  {f:18s} real {v['real']:8.3f}  null {v['null']:8.3f}"
+            f"  runs above null {v['share_of_runs_above_null']:.2f}"
+        )
     for part, rows_ in against_process.items():
-        print(f"\nagainst TASK-103's process, {part} run ({PROCESS_DRAWS} draws a run; "
-              f"chance {1 / (PROCESS_DRAWS + 1):.2f} each side)")
+        print(
+            f"\nagainst TASK-103's process, {part} run ({PROCESS_DRAWS} draws a run; "
+            f"chance {1 / (PROCESS_DRAWS + 1):.2f} each side)"
+        )
         for f, v in rows_.items():
-            print(f"  {f:18s} real {v['real']:8.3f}  null {v['null']:8.3f}"
-                  f"  above every draw {v['share_of_runs_above_every_draw']:.2f}"
-                  f"  below every draw {v['share_of_runs_below_every_draw']:.2f}")
+            print(
+                f"  {f:18s} real {v['real']:8.3f}  null {v['null']:8.3f}"
+                f"  above every draw {v['share_of_runs_above_every_draw']:.2f}"
+                f"  below every draw {v['share_of_runs_below_every_draw']:.2f}"
+            )
 
 
 if __name__ == "__main__":

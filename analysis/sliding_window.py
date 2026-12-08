@@ -161,7 +161,9 @@ class Null:
         self.k = min(
             directions(len(self.s)),
             key=lambda k: abs(
-                np.mean([twonn(self.draw(k, np.random.default_rng(j))) for j in range(2)])
+                np.mean(
+                    [twonn(self.draw(k, np.random.default_rng(j))) for j in range(2)]
+                )
                 - target
             ),
         )
@@ -210,7 +212,11 @@ def recurrence(x: np.ndarray, eps: float, away: float) -> tuple[float, float, fl
 
 def measures(x: np.ndarray, eps: float, away: float) -> dict[str, float]:
     rate, returned, depth = recurrence(x, eps, away)
-    out = {"recurrence_rate": rate, "return_after_excursion": returned, "return_depth": depth}
+    out = {
+        "recurrence_rate": rate,
+        "return_after_excursion": returned,
+        "return_depth": depth,
+    }
     for w in WINDOWS:
         out[f"sw_h1_max_L{w}"] = sliding_window_h1(x, w)
     return out
@@ -302,7 +308,9 @@ def main() -> None:
     for r in rows:
         r["collapsed"] = r["run_id"] in flat
 
-    names = ["recurrence_rate", "return_after_excursion", "return_depth"] + [f"sw_h1_max_L{w}" for w in WINDOWS]
+    names = ["recurrence_rate", "return_after_excursion", "return_depth"] + [
+        f"sw_h1_max_L{w}" for w in WINDOWS
+    ]
     clean = [r for r in rows if not (r["frozen"] or r["collapsed"])]
     networks = sorted({r["network"] for r in rows})
     states = keep.stop - keep.start
@@ -317,7 +325,9 @@ def main() -> None:
             "twonn_real": float(np.mean([r["twonn_real"] for r in rows])),
             "twonn_null": float(np.mean([r["twonn_null"] for r in rows])),
             "twonn_correlation": float(
-                np.corrcoef([r["twonn_real"] for r in rows], [r["twonn_null"] for r in rows])[0, 1]
+                np.corrcoef(
+                    [r["twonn_real"] for r in rows], [r["twonn_null"] for r in rows]
+                )[0, 1]
             ),
         },
         "excluded": {
@@ -335,31 +345,42 @@ def main() -> None:
             for g in sorted({r["generator"] for r in rows})
         },
         "by_network": {
-            n: summarise([r for r in clean if r["network"] == n], names) for n in networks
+            n: summarise([r for r in clean if r["network"] == n], names)
+            for n in networks
         },
         "runs": rows,
     }
     args.out.write_text(json.dumps(result, indent=1) + "\n")
 
     print(f"{len(rows)} runs of {states} states (states {result['states']})")
-    print(f"null local dimension: real {result['null_fit']['twonn_real']:.2f}, "
-          f"null {result['null_fit']['twonn_null']:.2f}, "
-          f"r = {result['null_fit']['twonn_correlation']:.2f}")
+    print(
+        f"null local dimension: real {result['null_fit']['twonn_real']:.2f}, "
+        f"null {result['null_fit']['twonn_null']:.2f}, "
+        f"r = {result['null_fit']['twonn_correlation']:.2f}"
+    )
     print(f"excluded: {result['excluded']}")
     for key in ("all_runs", "without_frozen_or_collapsed"):
         s = result[key]
-        print(f"\n{key} ({s['runs']} runs); share beating all {SURROGATES} draws, "
-              f"chance 0.05 (upper {s[names[0]]['chance_upper_95']:.3f})")
+        print(
+            f"\n{key} ({s['runs']} runs); share beating all {SURROGATES} draws, "
+            f"chance 0.05 (upper {s[names[0]]['chance_upper_95']:.3f})"
+        )
         for name in names:
             v = s[name]
-            print(f"  {name:18s} real {v['real_mean']:.4f}  null {v['null_mean']:.4f}"
-                  f"  share {v['share_beating_every_draw']:.3f}  mean p {v['mean_p']:.2f}")
+            print(
+                f"  {name:18s} real {v['real_mean']:.4f}  null {v['null_mean']:.4f}"
+                f"  share {v['share_beating_every_draw']:.3f}  mean p {v['mean_p']:.2f}"
+            )
     for key in ("by_captioner", "by_generator"):
         print(f"\n{key}: share beating all draws, without frozen or collapsed runs")
         for level, s in result[key].items():
-            print(f"  {level:12s} " + "  ".join(
-                f"{n.replace('sw_h1_max_', 'SW ')} {s[n]['share_beating_every_draw']:.2f}"
-                for n in names))
+            print(
+                f"  {level:12s} "
+                + "  ".join(
+                    f"{n.replace('sw_h1_max_', 'SW ')} {s[n]['share_beating_every_draw']:.2f}"
+                    for n in names
+                )
+            )
 
 
 if __name__ == "__main__":
