@@ -1,0 +1,539 @@
+{
+  "panel_export": "01a09e21_parquet",
+  "follow_up_export": "01a10613_parquet",
+  "text_states": [
+    130,
+    150
+  ],
+  "pair_noise": {
+    "by_network": {
+      "[\"Flux2Klein\",\"Gemma4\"]": {
+        "z1": 0.009506000450208173,
+        "z2": 0.026558772891654276
+      },
+      "[\"Flux2Klein\",\"Moondream3\"]": {
+        "z1": 0.00468051254326404,
+        "z2": 0.013192948542221639
+      },
+      "[\"SD35Medium\",\"Gemma4\"]": {
+        "z1": 0.00713939876597641,
+        "z2": 0.023804201576101296
+      },
+      "[\"SD35Medium\",\"Moondream3\"]": {
+        "z1": 0.005990146221680229,
+        "z2": 0.017627646086081687
+      },
+      "[\"ZImageTurbo\",\"Gemma4\"]": {
+        "z1": 0.011306646645130031,
+        "z2": 0.029974255060896664
+      },
+      "[\"ZImageTurbo\",\"Moondream3\"]": {
+        "z1": 0.0004969664533282716,
+        "z2": 0.011117295968482816
+      }
+    },
+    "z1": 0.0065199451799311916,
+    "z2": 0.020379186687573065
+  },
+  "variance_components": {
+    "networks": [
+      "Flux2Klein + Gemma4",
+      "Flux2Klein + Moondream3",
+      "SD35Medium + Gemma4",
+      "SD35Medium + Moondream3",
+      "ZImageTurbo + Gemma4",
+      "ZImageTurbo + Moondream3"
+    ],
+    "prompt": 0.002930437044523632,
+    "network": 0.001985123153634171,
+    "prompt_on_network": 0.0036204249823789877,
+    "one_pair": 0.020379186687573065
+  },
+  "panel_against_follow_up": {
+    "prompt_and_network_pairs": 30,
+    "measured_within_network": 0.5069325870210931,
+    "predicted": 0.3977420367868326
+  },
+  "budget_runs_per_network": 400,
+  "power": 0.8,
+  "designs": [
+    {
+      "prompts": 200,
+      "runs_per_prompt": 2,
+      "networks": 1,
+      "variance_of_a_prompts_mean": 0.020379186687573065,
+      "reliability_within_a_network": 0.24325474106481437,
+      "largest_r_squared_a_prompt_property_can_reach": 0.10881662620047311,
+      "share_of_prompt_effect_to_be_found": 0.3566291142482147,
+      "share_of_what_repeats_on_a_network_to_be_found": 0.1595330756863389,
+      "share_to_be_told_from_a_correlated_predictor": {
+        "0.3": 0.3923339304619017,
+        "0.5": 0.4717353999635409,
+        "0.7": 0.6773657150774796
+      }
+    },
+    {
+      "prompts": 200,
+      "runs_per_prompt": 2,
+      "networks": 2,
+      "variance_of_a_prompts_mean": 0.020379186687573065,
+      "reliability_within_a_network": 0.24325474106481437,
+      "largest_r_squared_a_prompt_property_can_reach": 0.1962752426852574,
+      "share_of_prompt_effect_to_be_found": 0.19771814563278428,
+      "share_of_what_repeats_on_a_network_to_be_found": 0.1595330756863389,
+      "share_to_be_told_from_a_correlated_predictor": {
+        "0.3": 0.2175131925593684,
+        "0.5": 0.26153402732345216,
+        "0.7": 0.37553718344804093
+      }
+    },
+    {
+      "prompts": 133,
+      "runs_per_prompt": 3,
+      "networks": 1,
+      "variance_of_a_prompts_mean": 0.01113969234914515,
+      "reliability_within_a_network": 0.3703028117520273,
+      "largest_r_squared_a_prompt_property_can_reach": 0.16564981414552585,
+      "share_of_prompt_effect_to_be_found": 0.3502957639356945,
+      "share_of_what_repeats_on_a_network_to_be_found": 0.1566999394829605,
+      "share_to_be_told_from_a_correlated_predictor": {
+        "0.3": 0.38557749079817427,
+        "0.5": 0.46154511043342694,
+        "0.7": 0.6551705852144275
+      }
+    },
+    {
+      "prompts": 133,
+      "runs_per_prompt": 3,
+      "networks": 2,
+      "variance_of_a_prompts_mean": 0.01113969234914515,
+      "reliability_within_a_network": 0.3703028117520273,
+      "largest_r_squared_a_prompt_property_can_reach": 0.2842188316513475,
+      "share_of_prompt_effect_to_be_found": 0.20416109606380364,
+      "share_of_what_repeats_on_a_network_to_be_found": 0.1566999394829605,
+      "share_to_be_told_from_a_correlated_predictor": {
+        "0.3": 0.22472416524379502,
+        "0.5": 0.26899998609825015,
+        "0.7": 0.3818497354444064
+      }
+    },
+    {
+      "prompts": 100,
+      "runs_per_prompt": 4,
+      "networks": 1,
+      "variance_of_a_prompts_mean": 0.0077431612345496385,
+      "reliability_within_a_network": 0.4582937852472096,
+      "largest_r_squared_a_prompt_property_can_reach": 0.20501135271175586,
+      "share_of_prompt_effect_to_be_found": 0.3743370987245802,
+      "share_of_what_repeats_on_a_network_to_be_found": 0.16745449632995552,
+      "share_to_be_told_from_a_correlated_predictor": {
+        "0.3": 0.4122595824511424,
+        "0.5": 0.49134903241066813,
+        "0.7": 0.689869955927493
+      }
+    },
+    {
+      "prompts": 100,
+      "runs_per_prompt": 4,
+      "networks": 2,
+      "variance_of_a_prompts_mean": 0.0077431612345496385,
+      "reliability_within_a_network": 0.4582937852472096,
+      "largest_r_squared_a_prompt_property_can_reach": 0.3402645995830638,
+      "share_of_prompt_effect_to_be_found": 0.22554022685215028,
+      "share_of_what_repeats_on_a_network_to_be_found": 0.16745449632995552,
+      "share_to_be_told_from_a_correlated_predictor": {
+        "0.3": 0.24838873855891738,
+        "0.5": 0.29604058109939574,
+        "0.7": 0.4156505643936939
+      }
+    },
+    {
+      "prompts": 80,
+      "runs_per_prompt": 5,
+      "networks": 1,
+      "variance_of_a_prompts_mean": 0.005949885776716022,
+      "reliability_within_a_network": 0.5240376119744065,
+      "largest_r_squared_a_prompt_property_can_reach": 0.23442093949574333,
+      "share_of_prompt_effect_to_be_found": 0.4069023634822059,
+      "share_of_what_repeats_on_a_network_to_be_found": 0.18202211473171076,
+      "share_to_be_told_from_a_correlated_predictor": {
+        "0.3": 0.44836086751855414,
+        "0.5": 0.532080641002897,
+        "0.7": 0.7390893038393144
+      }
+    },
+    {
+      "prompts": 80,
+      "runs_per_prompt": 5,
+      "networks": 2,
+      "variance_of_a_prompts_mean": 0.005949885776716022,
+      "reliability_within_a_network": 0.5240376119744065,
+      "largest_r_squared_a_prompt_property_can_reach": 0.3798071338477189,
+      "share_of_prompt_effect_to_be_found": 0.25114439890637147,
+      "share_of_what_repeats_on_a_network_to_be_found": 0.18202211473171076,
+      "share_to_be_told_from_a_correlated_predictor": {
+        "0.3": 0.27673302165769004,
+        "0.5": 0.32840574237714665,
+        "0.7": 0.4561736564082906
+      }
+    },
+    {
+      "prompts": 66,
+      "runs_per_prompt": 6,
+      "networks": 1,
+      "variance_of_a_prompts_mean": 0.0048359165418015064,
+      "reliability_within_a_network": 0.5753042431954609,
+      "largest_r_squared_a_prompt_property_can_reach": 0.2573543541610409,
+      "share_of_prompt_effect_to_be_found": 0.4465577631448379,
+      "share_of_what_repeats_on_a_network_to_be_found": 0.19976140640195714,
+      "share_to_be_told_from_a_correlated_predictor": {
+        "0.3": 0.49232838335360257,
+        "0.5": 0.581636828722595,
+        "0.7": 0.7990617052864614
+      }
+    },
+    {
+      "prompts": 66,
+      "runs_per_prompt": 6,
+      "networks": 2,
+      "variance_of_a_prompts_mean": 0.0048359165418015064,
+      "reliability_within_a_network": 0.5753042431954609,
+      "largest_r_squared_a_prompt_property_can_reach": 0.409358512672839,
+      "share_of_prompt_effect_to_be_found": 0.2807406739372884,
+      "share_of_what_repeats_on_a_network_to_be_found": 0.19976140640195714,
+      "share_to_be_told_from_a_correlated_predictor": {
+        "0.3": 0.3095156182433592,
+        "0.5": 0.3656617995673873,
+        "0.7": 0.5023518571926394
+      }
+    },
+    {
+      "prompts": 50,
+      "runs_per_prompt": 8,
+      "networks": 1,
+      "variance_of_a_prompts_mean": 0.0035220903159552627,
+      "reliability_within_a_network": 0.6503418068434959,
+      "largest_r_squared_a_prompt_property_can_reach": 0.2909213649364108,
+      "share_of_prompt_effect_to_be_found": 0.5156836530683142,
+      "share_of_what_repeats_on_a_network_to_be_found": 0.2306839121325803,
+      "share_to_be_told_from_a_correlated_predictor": {
+        "0.3": 0.5690994980378455,
+        "0.5": 0.6669505959150913,
+        "0.7": 0.8987466537817523
+      }
+    },
+    {
+      "prompts": 50,
+      "runs_per_prompt": 8,
+      "networks": 2,
+      "variance_of_a_prompts_mean": 0.0035220903159552627,
+      "reliability_within_a_network": 0.6503418068434959,
+      "largest_r_squared_a_prompt_property_can_reach": 0.4507189559927087,
+      "share_of_prompt_effect_to_be_found": 0.3328535226471714,
+      "share_of_what_repeats_on_a_network_to_be_found": 0.2306839121325803,
+      "share_to_be_told_from_a_correlated_predictor": {
+        "0.3": 0.3673313503958208,
+        "0.5": 0.43049038681193114,
+        "0.7": 0.5801056285159858
+      }
+    }
+  ],
+  "predictors": {
+    "prompts": 20,
+    "networks": 16,
+    "between_predictors": {
+      "tier with words": -0.45279235914720567,
+      "tier with concreteness": -0.8645264686738018,
+      "tier with start": 0.6376649130643643,
+      "words with concreteness": 0.4751350285680082,
+      "words with start": -0.37122402899804324,
+      "concreteness with start": -0.6195488721804511
+    },
+    "by_predictor": {
+      "tier": {
+        "twin_distance": {
+          "spearman_of_prompt_means": 0.6192707328798155,
+          "within_network_median": 0.39854057066522774,
+          "within_network_range": [
+            -0.042919753763947605,
+            0.7173730271974101
+          ],
+          "networks_with_the_same_sign_as_the_median": 13
+        },
+        "distance_to_others": {
+          "spearman_of_prompt_means": 0.2575185225836856,
+          "within_network_median": 0.19313889193776423,
+          "within_network_range": [
+            -0.46598589800857404,
+            0.5395626187467699
+          ],
+          "networks_with_the_same_sign_as_the_median": 11
+        }
+      },
+      "words": {
+        "twin_distance": {
+          "spearman_of_prompt_means": -0.1229481292621724,
+          "within_network_median": -0.08883993856363426,
+          "within_network_range": [
+            -0.5147957154267736,
+            0.6012560127788819
+          ],
+          "networks_with_the_same_sign_as_the_median": 10
+        },
+        "distance_to_others": {
+          "spearman_of_prompt_means": -0.541764982490734,
+          "within_network_median": -0.23241162499236462,
+          "within_network_range": [
+            -0.6115677913621608,
+            0.1864052282361969
+          ],
+          "networks_with_the_same_sign_as_the_median": 14
+        }
+      },
+      "concreteness": {
+        "twin_distance": {
+          "spearman_of_prompt_means": -0.5338345864661653,
+          "within_network_median": -0.3165413533834586,
+          "within_network_range": [
+            -0.6541353383458646,
+            0.15037593984962402
+          ],
+          "networks_with_the_same_sign_as_the_median": 12
+        },
+        "distance_to_others": {
+          "spearman_of_prompt_means": -0.2706766917293233,
+          "within_network_median": -0.16917293233082703,
+          "within_network_range": [
+            -0.4526315789473684,
+            0.3639097744360902
+          ],
+          "networks_with_the_same_sign_as_the_median": 12
+        }
+      },
+      "start": {
+        "twin_distance": {
+          "spearman_of_prompt_means": 0.1819548872180451,
+          "within_network_median": 0.09473684210526315,
+          "within_network_range": [
+            -0.1533834586466165,
+            0.7563909774436091
+          ],
+          "networks_with_the_same_sign_as_the_median": 13
+        },
+        "distance_to_others": {
+          "spearman_of_prompt_means": 0.613533834586466,
+          "within_network_median": 0.43533834586466164,
+          "within_network_range": [
+            -0.018045112781954885,
+            0.7022556390977444
+          ],
+          "networks_with_the_same_sign_as_the_median": 15
+        }
+      }
+    },
+    "by_tier": {
+      "objects": {
+        "twin_distance": 0.29959087644085636,
+        "distance_to_others": 0.5833444426782649
+      },
+      "scenes": {
+        "twin_distance": 0.3941029637870441,
+        "distance_to_others": 0.5663400101173148
+      },
+      "people": {
+        "twin_distance": 0.4016020853594471,
+        "distance_to_others": 0.5957425588258396
+      },
+      "events": {
+        "twin_distance": 0.39493908229246866,
+        "distance_to_others": 0.5948482815867521
+      },
+      "abstractions": {
+        "twin_distance": 0.47289772912470196,
+        "distance_to_others": 0.5863415908538612
+      }
+    },
+    "by_prompt": [
+      {
+        "prompt": "a bicycle leaning against a brick wall",
+        "tier": "objects",
+        "words": 7,
+        "concreteness": 4.5425,
+        "start": 0.6126841221213867,
+        "twin_distance": 0.2746889992232213,
+        "distance_to_others": 0.5879805184055265
+      },
+      {
+        "prompt": "a bookshelf filled with plants, books, and photographs",
+        "tier": "scenes",
+        "words": 8,
+        "concreteness": 4.502,
+        "start": 0.5897161627799639,
+        "twin_distance": 0.45413072067500865,
+        "distance_to_others": 0.5597988576182733
+      },
+      {
+        "prompt": "a bustling Tokyo street at night",
+        "tier": "events",
+        "words": 6,
+        "concreteness": 3.8266666666666667,
+        "start": 0.6608629074281913,
+        "twin_distance": 0.41765803256419465,
+        "distance_to_others": 0.585927814804205
+      },
+      {
+        "prompt": "a cat sitting on a windowsill",
+        "tier": "objects",
+        "words": 6,
+        "concreteness": 4.44,
+        "start": 0.6392349148804862,
+        "twin_distance": 0.3469476100110733,
+        "distance_to_others": 0.6009154759800706
+      },
+      {
+        "prompt": "a city slowly turning into a forest",
+        "tier": "abstractions",
+        "words": 7,
+        "concreteness": 3.96,
+        "start": 0.6661529986000168,
+        "twin_distance": 0.5143326228325303,
+        "distance_to_others": 0.5837613742017462
+      },
+      {
+        "prompt": "a family dinner in a small kitchen",
+        "tier": "people",
+        "words": 7,
+        "concreteness": 4.23,
+        "start": 0.6405847666684692,
+        "twin_distance": 0.3744970014652871,
+        "distance_to_others": 0.593733171252239
+      },
+      {
+        "prompt": "a festival procession moving through a narrow street",
+        "tier": "events",
+        "words": 8,
+        "concreteness": 3.8299999999999996,
+        "start": 0.6357739804837643,
+        "twin_distance": 0.44136848138950163,
+        "distance_to_others": 0.5797453357793516
+      },
+      {
+        "prompt": "a glass bottle beside a candle",
+        "tier": "objects",
+        "words": 6,
+        "concreteness": 4.863333333333333,
+        "start": 0.5620125433983512,
+        "twin_distance": 0.34564454123146504,
+        "distance_to_others": 0.5684543182493107
+      },
+      {
+        "prompt": "a library with impossible architecture",
+        "tier": "abstractions",
+        "words": 5,
+        "concreteness": 3.35,
+        "start": 0.6493428065175466,
+        "twin_distance": 0.43942060579225006,
+        "distance_to_others": 0.5777763298421513
+      },
+      {
+        "prompt": "a machine dreaming of a forest",
+        "tier": "abstractions",
+        "words": 6,
+        "concreteness": 3.8699999999999997,
+        "start": 0.6371006019934309,
+        "twin_distance": 0.4239700107734753,
+        "distance_to_others": 0.5987284976125367
+      },
+      {
+        "prompt": "a man standing in a doorway",
+        "tier": "people",
+        "words": 6,
+        "concreteness": 4.526666666666666,
+        "start": 0.6066465338723603,
+        "twin_distance": 0.4556890246922113,
+        "distance_to_others": 0.5891323070153591
+      },
+      {
+        "prompt": "a market stall displaying fruit, flowers, and handmade crafts",
+        "tier": "scenes",
+        "words": 9,
+        "concreteness": 4.352857142857142,
+        "start": 0.6146701351384967,
+        "twin_distance": 0.4471253558272978,
+        "distance_to_others": 0.5550545679099068
+      },
+      {
+        "prompt": "a picnic basket under a tree beside a river",
+        "tier": "scenes",
+        "words": 9,
+        "concreteness": 4.93,
+        "start": 0.5834916696362885,
+        "twin_distance": 0.3186056730500372,
+        "distance_to_others": 0.565598154479096
+      },
+      {
+        "prompt": "a red apple on a wooden table",
+        "tier": "objects",
+        "words": 7,
+        "concreteness": 4.6875,
+        "start": 0.580004425567112,
+        "twin_distance": 0.2310823552976658,
+        "distance_to_others": 0.5760274580781519
+      },
+      {
+        "prompt": "a storm approaching a fishing village",
+        "tier": "events",
+        "words": 6,
+        "concreteness": 4.13,
+        "start": 0.676479155036648,
+        "twin_distance": 0.41651159249842284,
+        "distance_to_others": 0.6007687997306821
+      },
+      {
+        "prompt": "a train station with travellers carrying colourful luggage",
+        "tier": "scenes",
+        "words": 8,
+        "concreteness": 4.243333333333333,
+        "start": 0.6044110731531792,
+        "twin_distance": 0.3565501055958329,
+        "distance_to_others": 0.5849084604619834
+      },
+      {
+        "prompt": "a woman reading beside a window",
+        "tier": "people",
+        "words": 6,
+        "concreteness": 4.343333333333334,
+        "start": 0.6439789202850968,
+        "twin_distance": 0.3871744351335155,
+        "distance_to_others": 0.601765521868031
+      },
+      {
+        "prompt": "firefighters responding to a building fire",
+        "tier": "events",
+        "words": 6,
+        "concreteness": 4.2075,
+        "start": 0.6777136159690528,
+        "twin_distance": 0.3042182227177556,
+        "distance_to_others": 0.6129511760327699
+      },
+      {
+        "prompt": "the feeling of nostalgia",
+        "tier": "abstractions",
+        "words": 4,
+        "concreteness": 1.755,
+        "start": 0.6102977093175888,
+        "twin_distance": 0.513867677100552,
+        "distance_to_others": 0.5851001617590108
+      },
+      {
+        "prompt": "two friends talking at a cafe",
+        "tier": "people",
+        "words": 6,
+        "concreteness": 3.9166666666666665,
+        "start": 0.6306202634403226,
+        "twin_distance": 0.38904788014677416,
+        "distance_to_others": 0.5983392351677295
+      }
+    ]
+  }
+}
