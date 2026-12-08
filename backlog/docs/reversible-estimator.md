@@ -35,14 +35,13 @@ transition matrix.
 
 ## Verdict
 
-**The escape-time guard already covers this, and that is worth saying first.**
-Every pair whose reversible estimate is badly biased is also a pair the
-crossing guard marks unresolved. The mechanism is not luck: a directed cycle
-starves the against-the-flow direction of crossings, and the crossing count is
-exactly what the guard measures. At the strongest asymmetry the 1->0 estimate
-is 2.3 times the true value --- and rests on a median of zero observed
-crossings, so the pipeline refuses to report it. Every pair that passes the
-guard is within 6% of exact under either estimator.
+**The escape-time guard already covers this.** Every pair whose reversible
+estimate is badly biased is also a pair the crossing guard marks unresolved. A
+directed cycle starves the against-the-flow direction of crossings, and the
+crossing count is exactly what the guard measures. At the strongest asymmetry
+the 1->0 estimate is 2.3 times the true value --- and rests on a median of zero
+observed crossings, so the pipeline does not report it. Every pair that passes
+the guard is within 6% of exact under either estimator.
 
 | flux asym | pair | exact | `rev=True` | `rev=False` | crossings | guard      |
 | --------- | ---- | ----- | ---------- | ----------- | --------- | ---------- |
@@ -55,8 +54,8 @@ guard is within 6% of exact under either estimator.
 | 0.96      | 0->1 | 104   | 110 (1.06) | 95 (0.92)   | 27        | resolved   |
 | 0.96      | 1->0 | 202   | 469 (2.32) | 181 (0.90)  | 0         | unresolved |
 
-**The stationary distribution is not guarded, and that is where the assumption
-bites.** There is no crossing threshold on it, so it is reported whatever the
+**The stationary distribution is not guarded, and that is where the error
+appears.** There is no crossing threshold on it, so it is reported whatever the
 flux asymmetry. Under `reversible=True` the error grows monotonically with
 asymmetry; under `reversible=False` it stays at the sampling floor.
 
@@ -93,8 +92,8 @@ implied by the other two; it is imposed by a keyword argument.
 - **Fit the stationary distribution over metastable sets both ways** and report
   the pair where they disagree, at least for TASK-90's data. That vector is
   RQ2's object --- "whose prior does the stationary distribution sample
-  from?" is a question about that vector, so a systematic distortion of it is
-  not a methodological footnote.
+  from?" is a question about that vector, so a systematic distortion of it
+  bears directly on RQ2.
 - **Leave the escape-time guard alone.** It handles the escape times, for a
   reason that generalises past this chain.
 - **Consider whether irreversibility is a result rather than a nuisance.** A
@@ -107,7 +106,7 @@ implied by the other two; it is imposed by a keyword argument.
 Checked 2026-09-23: `reversible=False` is not reachable through the pipeline's
 existing coarse-graining path. PCCA+ is how `msm_pipeline.py` defines the
 metastable sets (line 265) and where the coarse stationary vector is read from
-(line 603), and deeptime refuses it on a non-reversible model --- `ValueError:
+(line 603), and deeptime raises on a non-reversible model --- `ValueError:
 Cannot compute PCCA+ for non-reversible matrices`. `reversible_estimator.py`
 sidesteps this because its wells are known by construction, so it sums the
 microstate stationary vector over the true partition; the pipeline has no such
@@ -117,7 +116,7 @@ So fitting both ways means keeping the reversible fit to build the partition,
 then estimating a second transition matrix with `reversible=False` on the same
 microstates and summing its stationary vector over the frozen sets. The pooled
 partition makes this cheap: the sets are already fitted once across every cell,
-so the second fit changes the matrix and not the ruler.
+so the second fit reuses them.
 
 ## Limits
 

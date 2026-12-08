@@ -100,8 +100,7 @@ and networks (14--74% over 45 network cells) rather than concentrated in any.
 
 ## Where outlier time goes
 
-The temporal structure is the decisive part. Every maximal outlier stretch
-within a run, classified by what surrounds it:
+Every maximal outlier stretch within a run, classified by what surrounds it:
 
 | kind      | meaning                                | stretches | share of outlier steps | median length |
 | --------- | -------------------------------------- | --------- | ---------------------- | ------------- |
@@ -126,8 +125,8 @@ or more runs, and only 4.5% in single-run components. Outliers do lean towards
 their own run more than clustered points (73% of neighbours from the same run
 against 56%), which is dwell, not isolation. So the picture is a large,
 connected region of ordinary density, visited by thousands of runs, that many
-runs settle into, which EVoC declines to partition and the labelled clusters
-sit apart from.
+runs settle into, which EVoC does not partition and the labelled clusters sit
+apart from.
 
 ## What an EVoC outlier actually is
 

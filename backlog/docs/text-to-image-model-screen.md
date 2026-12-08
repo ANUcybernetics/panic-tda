@@ -25,8 +25,8 @@ download.
    tokens (TASK-87, decision-01). A shorter ceiling truncates the verbose
    captioners and reintroduces the per-model asymmetry TASK-82 removed.
 3. **No prompt-modifying default.** Read the `__call__` signature for anything
-   matching instruction, template, system_prompt, rewrite or enhance. This is
-   the screen that matters most and is the least visible: **five of the fifteen
+   matching instruction, template, system_prompt, rewrite or enhance. This
+   screen matters most and is the least visible: **five of the fifteen
    candidates rewrite or augment the prompt by default.** GLM-Image's glyph
    branch was not a one-off.
 4. **Architecturally distinct from what the panel already has.** The panel's
@@ -72,5 +72,6 @@ Its weaknesses are age --- March 2025, the oldest model in the panel --- and
 that its distinctness is the encoder rather than the sampler, where SANA's
 linear attention and 32x deep-compression autoencoder would have been more novel
 had its context been usable. Speed is the open risk: 50 default steps on a 6B
-transformer is unmeasured, and at 20-25 s/image it would add roughly 20 GPU-days
-rather than the 6 a fast generator costs. TASK-83's step-count method applies.
+transformer has not been measured, and at 20-25 s/image it would add roughly 20
+GPU-days rather than the 6 a fast generator costs. TASK-83's step-count method
+applies.

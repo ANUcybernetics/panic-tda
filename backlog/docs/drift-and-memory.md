@@ -414,7 +414,7 @@ It is said to show a level if the interval includes zero and the rate is
 slower than the network's own over states 150--400. Otherwise the follow-up
 cannot yet tell the two apart.
 
-| Network | Memory at 150 | Memory at the end (95% interval) | Per doubling, states 400--1,000 | Verdict | Twins per doubling, 400--1,000 | Strangers, end over start |
+| Network | Memory at 150 | Memory at the end (95% interval) | Per doubling, states 400--1,000 | Result | Twins per doubling, 400--1,000 | Strangers, end over start |
 | --- | --- | --- | --- | --- | --- | --- |
 | Flux2Klein + Gemma4 | 0.41 | 0.23 (0.14--0.32) | -0.090 (-0.169 to -0.010) | keeps falling | +0.070 | 0.98 (0.93--1.03) |
 | Flux2Klein + Moondream3 | 0.37 | 0.26 (0.18--0.34) | -0.020 (-0.068 to 0.028) | cannot yet be told | +0.003 | 0.93 (0.89--0.97) |
@@ -453,7 +453,7 @@ falls, jitter is most of a step, displacement grows more slowly than a
 random walk's and slows with age, and the two embedders rank the networks and
 the prompts alike (Spearman 0.9 or more for memory at the end of a run).
 
-A judge who reads the captions sides with a small convergence, and says what
+A judge who reads the captions also finds a small convergence, and shows what
 kind it is (`analysis/judged_similarity.py`). A language model scored 170 pairs
 of runs of different prompts, blind, once at text state 5 and once five states
 from the end, for how alike the scenes described are on a scale of 0 to 100.

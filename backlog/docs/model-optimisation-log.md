@@ -6,8 +6,8 @@ lever per iteration: read this log, pick the next untried lever, implement in
 isolation, benchmark, gate on quality parity, keep or revert, append the result.
 
 A negative result is a valid outcome — if a lever yields no speedup (or fails
-the quality gate), record it and move on. The goal is an honest accounting of
-the headroom, not a win at any cost.
+the quality gate), record it and move on. The goal is an accounting of the
+headroom.
 
 ## Machine
 
@@ -104,14 +104,14 @@ priority). The two slow models (Flux2Dev, GLMImage) dominate the panel's cost.
 - **Quality parity:**
   - Flux2Dev: mean-abs pixel delta batch4-vs-serial = **2.6** (max 4.3). Below
     the ≲2–3 threshold — the pipeline threads per-sample generators, so batched
-    ≈ serial. Proven equivalent.
+    ≈ serial.
   - GLMImage: mean-abs delta = **68.7** (max 84.3) — large. Investigated by
     dumping seed-matched serial vs batched images (`--dump`): both are
     high-quality, prompt-faithful depictions (red-apple, bicycle prompts
     checked). GLMImage's pipeline does **not** thread per-sample generators, so
     batched generation draws different (equally valid) noise — a different
     image, not a degraded one. Irrelevant in production, which uses
-    `generator=None` (random) regardless. Verdict: benign; KEEP.
+    `generator=None` (random) regardless. Conclusion: benign; KEEP.
 - **Gate:** non-GPU suite 88 tests / 0 failures; GPU batch-invoke smoke for the
   affected T2I models (`real_models_test.exs:220 --include gpu`) — [see commit].
 - **Decision + rationale:** KEEP both at `max_batch=4`. Cuts the two dominant
@@ -156,8 +156,8 @@ priority). The two slow models (Flux2Dev, GLMImage) dominate the panel's cost.
   7.5 s/it a serial fallback would show).
 - **Memory / stability:** GPU peak **5.6 GB / 48 GB** (Flux2Dev sequential CPU
   offload keeps the footprint tiny), 90–97% util. No CUDA OOM, no tracebacks, no
-  `attempt … failed, retrying`. Clean.
-- **Verdict:** lever A validated in production for Flux2Dev at batch=4 — on
+  `attempt … failed, retrying`.
+- **Conclusion:** lever A validated in production for Flux2Dev at batch=4 — on
   projection, comfortable memory headroom. GLMImage validation to follow when
   network group 11 begins.
 
@@ -187,7 +187,7 @@ priority). The two slow models (Flux2Dev, GLMImage) dominate the panel's cost.
 - **Bonus datapoint:** the Flux2Klein tier (already batch-capable pre-TASK-74)
   completed all 10,000 T2I invocations at 328 s per 80-image step =
   **4.10 s/item**, matching its 4.1 s projection.
-- **Verdict:** lever A fully validated in production — both formerly-serial
+- **Conclusion:** lever A fully validated in production — both formerly-serial
   models (Flux2Dev, GLMImage) batch at 4 on the real swap/offload schedule, on
   projection, with large memory headroom. Closes the TASK-74 validation loop.
 
@@ -201,9 +201,9 @@ priority). The two slow models (Flux2Dev, GLMImage) dominate the panel's cost.
   counts each at a fixed seed, four prompts (two short, two natural-length
   pilot captions), highest count as reference.
 
-The metric that matters for a recursive loop is not pixel fidelity but whether
-the captioner reads the same content, since only the caption propagates to the
-next step. Its scale had to be established first: Gemma3n is deterministic, so
+The metric for a recursive loop is whether the captioner reads the same
+content, not pixel fidelity, since only the caption propagates to the next
+step. Its scale had to be established first: Gemma3n is deterministic, so
 the same image gives byte-identical captions and cosine 1.000, while images
 from different prompts sit near 0.876.
 
@@ -237,7 +237,7 @@ captions) against a 25-step reference:
 
 Still flat, still non-monotone with three times the prompts. On the
 0.876–1.000 scale that is 92.6% / 93.7% / 93.4% — about one percentage point,
-with the ordering scrambled, so the metric genuinely cannot separate 8 from 15.
+with the ordering scrambled, so the metric cannot separate 8 from 15.
 
 - **Decision + rationale:** Flux2Dev 15 → 12; SD35Medium stays at 20; GLMImage
   stays at 25. The stated criterion (smallest count at which caption cosine has
@@ -278,13 +278,13 @@ with the ordering scrambled, so the metric genuinely cannot separate 8 from 15.
 
 - **Decision + rationale:** GLMImage 4 → 8, a 7.3% per-item gain; Flux2Dev stays
   at 4. The hypothesis in TASK-78 — another 10–20% for both models at batch=8 —
-  holds for GLMImage and is simply wrong for Flux2Dev, which is flat within
+  holds for GLMImage and is wrong for Flux2Dev, which is flat within
   measurement noise from 4 all the way to 16 and so is already compute-bound
   rather than launch-bound at 4. GLMImage at 16 exhausts the card (down to
-  ~15 MB free of 50.8 GB), so 8 is a genuine knee rather than an arbitrary stop.
-- **Quality parity:** the comparison that matters is batched-vs-batched, not
-  against an absolute threshold: GLMImage's parity is 70.69 at 8 against 70.61
-  at 4, i.e. unchanged from the value already accepted as benign in iteration 1.
+  ~15 MB free of 50.8 GB), so 8 is a knee, not an arbitrary stop.
+- **Quality parity:** the comparison is batched-vs-batched, not against an
+  absolute threshold: GLMImage's parity is 70.69 at 8 against 70.61 at 4, i.e.
+  unchanged from the value already accepted as benign in iteration 1.
   Flux2Dev sits at 4.2–4.7 across all three batch sizes.
 - **Caveat on the OOM:** batch=16 was measured in a process that had just run
   Flux2Dev, so some of the exhaustion may be fragmentation rather than a hard
@@ -342,8 +342,8 @@ with the ordering scrambled, so the metric genuinely cannot separate 8 from 15.
   39.5 GiB peak): 41.5 s/item against 43.6 for sequential offload in the same
   process without the flag. 5% for a hand-tuned memory budget that would have
   to coexist with a resident captioner. Rejected.
-- Together these say Flux2Dev is compute-bound at batch 4 once the allocator
-  flag is gone; weight streaming is not where the time is.
+- Together these show that Flux2Dev is compute-bound at batch 4 once the
+  allocator flag is gone, and that weight streaming is not where the time is.
 
 ### 5. Captioner batch cap 8 → 40 — KEEP
 

@@ -119,7 +119,7 @@ Three more captions repeat a phrase many times before ending on their own. In
 every case the run is back to an ordinary caption one or two captions later.
 
 When the run finished, `mix experiment.status` reported 13.1% of Gemma4
-captions as truncated. That figure was wrong. Its check wanted a caption to end
+captions as truncated. That figure was wrong. Its check required a caption to end
 in terminal punctuation, and Gemma4's end in `.**`, the markdown bold closing
 after the full stop. The check now allows closing marks after the punctuation
 and agrees with this audit: one Gemma4 caption in 24,000 lacks terminal
@@ -204,7 +204,7 @@ cells: Flux2Klein with Qwen25VL and Flux2Klein with JoyCaption. In those cells
 the two models are evidently tight on memory together at a batch of 40. A
 batch from each is among those that regenerate.
 
-## What the loop does that is worth knowing
+## Dynamics the analysis will meet
 
 Two things the audit measured are dynamics, recorded here because the analysis
 will meet them:

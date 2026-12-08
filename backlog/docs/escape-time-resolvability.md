@@ -53,11 +53,11 @@ budget that return time is recovered to within a factor of two and the
 excursion rate is not; at four times the budget the return time is nailed and
 the excursion rate is still a lower bound.
 
-**The pipeline's silent failure is real and is now guarded.** On the 25-state
+**The pipeline's silent failure is now guarded.** On the 25-state
 `balanced_panel_5x5` trajectories it returned escape times of 79--382 text
 states, dwell verdicts from single residences, and implied timescales over a
 3-of-12-microstate connected set, all with the same confidence as a good fit.
-The guards below make it say so.
+The guards below flag these cases.
 
 ## What the panel can and cannot deliver per cell
 
@@ -163,8 +163,8 @@ descriptive statistic TASK-76 AC#3 asks for and not as a state definition: 517
 repeats in 48,000 consecutive pairs, a rate of 1.08%, at a median caption
 length of 87 words. Consistent with the length dependence in
 `research-programme.md` and with the 1.7% of the one old network whose
-kinetics converged: verbose captioners do not repeat, and loops that do not
-repeat mix.
+kinetics converged: verbose captioners repeat rarely, and a low repetition rate
+went with mixing there.
 
 ## Caveats on the prior
 

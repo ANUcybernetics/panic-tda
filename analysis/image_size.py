@@ -19,7 +19,7 @@ network's runs) and asks three things of its logarithm:
   removed. As in `drift_memory.py`, `2 g(1) - g(2)` is the part a step gives
   back at the next, the jitter. The autocorrelation after removing each
   run's mean is reported beside it.
-- whether it tells us anything the captions do not: whether a step in size
+- whether it shows anything the captions do not: whether a step in size
   comes with a step between caption embeddings, image by image and between
   blocks of images, and how much of the size a linear reading of the caption
   embedding predicts for runs it has not seen.

@@ -284,8 +284,8 @@ The first 150 states of these very runs sit at chance. So this is the horizon,
 not the network set: the effect needs more than 150 steps to appear. What the
 bars are made of is taken up in "What the loops are made of" below.
 
-The two measures come apart, which is worth noticing. Recurrence is a
-**captioner** property and sliding-window H1 is not:
+The two measures come apart. Recurrence is a **captioner** property and
+sliding-window H1 is not:
 
 | | Recurrence rate | Return after excursion | Sliding-window H1, window 10 |
 | --- | --- | --- | --- |
@@ -303,7 +303,7 @@ So a near-verbatim return to an earlier caption is something a captioner does,
 while going round a loop is something the longer runs do more generally.
 
 **How far to trust these.** The null's candidate direction counts now run to
-255, and 55 of the 230 runs want the top of that ladder: their local dimension
+255, and 55 of the 230 runs need the top of that ladder: their local dimension
 is 14.6 and the null reaches 12.8. The ceiling binds for about a quarter of
 runs, a little worse than the panel's 95 of 637. It is conservative in both
 directions. A null that is locally lower dimensional packs its points closer
@@ -373,7 +373,7 @@ And the openings those letters stand for, for the first of them:
 Seven ways of opening the same sentence about the same photograph. The other
 two are the same: seven ways of saying "a dramatic, atmospheric, low-light
 photograph", seven ways of saying "a vibrant autumnal landscape". The count of
-distinct openings reads **phrasing, not subject**, which is why seven looks
+distinct openings measures **phrasing, not subject**, which is why seven looks
 like variety and the text does not.
 
 So a loop is a hole in the cloud of paraphrases a captioner produces for one
@@ -406,10 +406,10 @@ made of is not what TASK-77 asks for. The cycles are geometry in a captioner's
 paraphrase cloud, not trajectories going round anything, so they will not carry
 the interpretation a Results section would need to put on them.
 
-The distinction that survives is still worth stating: order-blind topology
-(Rips on the state set) says nothing the distances do not, at either length,
-while order-aware topology says nothing at 150 states and something at 1,000.
-The something just is not a cycle in any sense a reader would expect.
+Order-blind topology (Rips on the state set) says nothing the distances do not,
+at either length, while order-aware topology says nothing at 150 states and
+something at 1,000. That something is not a cycle in any sense a reader would
+expect.
 
 ## What this does and does not settle
 

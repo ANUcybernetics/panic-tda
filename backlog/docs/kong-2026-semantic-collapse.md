@@ -90,7 +90,7 @@ interaction can preserve. That is the run's own offset, and it is the reason
 the Markov state model here had nothing to count (TASK-76): each run keeps to
 its own region.
 
-**Averaging a block of turns hides the step.** Here four-fifths of the
+**Averaging a block of turns removes the step.** Here four-fifths of the
 distance between consecutive captions is jitter that the next step takes
 back. Averaging each 10-round block, as they do, removes most of it
 before anything is measured. Their loop has no diffusion seed, but sampling

@@ -63,8 +63,7 @@ to be ruled in or out for this data.
   captioners in `balanced_panel_5x5` arrived with the February 2026 port. Over
   128,000 SMC captions, BLIP2 runs to at most 17 words against a 50-token
   ceiling and Moondream (`length="short"`) is never cut. Decision-01 does not
-  affect this data; the captions are short because the models were, not
-  because they were clipped.
+  affect this data; the captioners wrote short captions.
 - **Deterministic captioners.** BLIP2 ran beam search without sampling (its
   `do_sample` was tied to a seed being present) and Moondream's caption API
   decodes at temperature zero. Decision-02 does not affect this data.

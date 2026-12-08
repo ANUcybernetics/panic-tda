@@ -66,8 +66,8 @@ against a ceiling around 118-120 words, consistent with a 128-token limit.
 1. **Naive truncation is already occurring**, at an inconsistent per-model
    threshold that was never chosen deliberately.
 2. **The truncated fragments drive the next image generation.** For four of the
-   five captioners this affects the majority of steps, so this shapes the actual
-   trajectories rather than merely the measurements.
+   five captioners this affects the majority of steps, so it shapes the
+   trajectories as well as the measurements.
 3. **Moondream is the only captioner producing complete sentences.** So the
    Moondream-versus-others difference is not only length but complete sentences
    versus mid-sentence fragments — a more serious confound than length alone,
@@ -99,8 +99,6 @@ the longest caption in the entire 2,000-caption pilot is 315 words, against a
 column mixes five text-to-image models, so the two median columns are not
 strictly comparable --- the cut-off share is the column to read across.
 
-Two findings matter beyond the numbers.
-
 Moondream's brevity was its `length="short"` mode and nothing else. Run at
 `short` on pilot images it reproduces the panel median of 24 words exactly, so
 none of its shortness was ever truncation. At `normal` it is 3.4 times longer
@@ -124,8 +122,8 @@ identity stop being one variable.
 Loading T5 (decision-01) costs 6.5 s/image at batch 4 and 25.5 GB peak on the 48
 GB card, against roughly 6.5 s/item previously --- no measurable slowdown.
 
-The check that matters is whether the caption survives the encoder. Warnings are
-useless as evidence here, because `panic_models.setup()` calls
+The check is whether the caption survives the encoder. Warnings are useless as
+evidence here, because `panic_models.setup()` calls
 `diffusers.logging.set_verbosity_error()`, so diffusers' truncation warnings
 never fire and their absence proves nothing. Token counts are the evidence
 instead. The four longest pilot captions (315, 302, 276 and 262 words) come to
@@ -194,8 +192,8 @@ What it costs. Nothing at present. The v2 lineup's captions run 382--430 T5
 tokens, so no caption is being truncated by any encoder. Raising the ceiling
 would change the images without adding any text.
 
-That last point is not obvious, and matters on its own: **`max_sequence_length`
-is not a neutral knob.** With identical, untruncated prompts at a fixed seed,
+That last point matters on its own: **`max_sequence_length` changes the images
+even when it cuts nothing.** With identical, untruncated prompts at a fixed seed,
 moving it from 512 to 1024 still moved caption cosine to 0.896--0.988 (mean
 0.943), because it sets the padding length and so changes the shape of the
 conditioning tensor. It must therefore be fixed before a run and held.
@@ -218,7 +216,7 @@ captioners are eligible, not as a parameter to tune. Uniformity matters more
 than the value --- raising it on the four models that allow it while SD35Medium
 stayed at 512 would reintroduce exactly the per-model truncation asymmetry that
 made `balanced_panel_5x5` hard to interpret. Revisit only if a wanted captioner
-genuinely exceeds it, and price that as replacing SD35Medium.
+exceeds it, and price that as replacing SD35Medium.
 
 ## Did the truncation change the dynamics?
 
@@ -259,7 +257,7 @@ analysis entirely.
 So the answer is that truncation changed the dynamics, not merely the captions.
 A mid-sentence fragment is a noisier input than a complete description, and the
 loop driven by fragments takes visibly larger and less repeatable steps. That
-the FTLE is nonetheless unchanged is consistent rather than contradictory:
+the FTLE is nonetheless unchanged is consistent with this:
 divergence between paired runs measures the rate at which nearby trajectories
 separate, which a roughly uniform change in step size need not affect.
 
@@ -352,7 +350,7 @@ matched-family contrast that put Qwen25VL in the panel is lost with Qwen3VL,
 and the captioner factor has four levels: Moondream3, Qwen25VL, Gemma4 and
 JoyCaption, all of which stay under 512 on every image measured so far.
 
-## Why this matters
+## Implications for the analysis
 
 1. **Model identity and caption length cannot be separated statistically.** At
    eta-squared 0.915 they are effectively one variable, so including both in a

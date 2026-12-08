@@ -18,7 +18,7 @@ All 40,000 images are 1024 by 1024 and were encoded the same way: libvips
 Sizes run from 1.2 kB to 375 kB with a median of 46 kB. Because the spread is
 multiplicative, everything below is about the logarithm of the byte length.
 
-## Whose it is
+## Where the variance sits
 
 Over the whole run the variance splits almost evenly three ways: 37% between
 prompts, 30% between the runs of one prompt, 33% within a run. The typical image
@@ -45,17 +45,15 @@ the within-run variance. With each run's mean removed, the autocorrelation is
 0.86 at one image, 0.69 at ten, 0.31 at a hundred and gone by two hundred.
 
 The first look at this cell, at 330 images per run, found a doorway run sitting
-in a white corridor at under 15 kB and called it settled. It was not: over the
-full run 60% of its images are that small, but its last quarter is back at a
-typical 30 kB. A run that looks absorbed at one horizon can leave at a longer
-one.
+in a white corridor at under 15 kB and called it settled. Over the full run 60%
+of its images are that small, but its last quarter is back at a typical 30 kB.
 
 ## What it shares with the captions
 
-Image by image, the two share nothing. Within a run, the size of the step in byte length has
-a rank correlation of 0.03 with the distance between the two captions (median
-over runs, range -0.10 to 0.20). The largest 5% of caption steps come with
-size steps of ordinary size, and the reverse holds too.
+Image by image, the two are uncorrelated. Within a run, the size of the step in
+byte length has a rank correlation of 0.03 with the distance between the two
+captions (median over runs, range -0.10 to 0.20). The largest 5% of caption
+steps come with size steps of ordinary size, and the reverse holds too.
 
 Over longer stretches the two agree. Averaged in blocks of 25 images, the step
 in size between neighbouring blocks has a rank correlation of 0.45 with the
@@ -77,8 +75,8 @@ matches the captions' picture without using the captioner. About half of it is
 predictable from the caption, so it is a partial cross-check and not an
 independent coordinate.
 
-Three cautions apply. This is one cell with five prompts, so the shares
-above carry no intervals. The comparison across generators has to wait for the
-SD35Medium and ZImageTurbo cells, the first of which is due about 11 October
-2026; each generator's house style will shift the level. And size measures
-texture, so two images of different things can weigh the same.
+This is one cell with five prompts, so the shares above carry no intervals. The
+comparison across generators has to wait for the SD35Medium and ZImageTurbo
+cells, the first of which is due about 11 October 2026; each generator's house
+style will shift the level. And size measures texture, so two images of
+different things can weigh the same.

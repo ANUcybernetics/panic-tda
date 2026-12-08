@@ -59,8 +59,8 @@ Two research questions:
 `~/projects/research-papers/typst/semantic-dynamics-2026/` --- `body.typ` is a
 structural skeleton with per-section notes, intended claims, and DECISION
 markers for open design choices. **That file is the plan.** This repo is the
-instrument and the data; the paper follows the repo, not the other way round.
-Its research questions and section notes are this map's.
+instrument and the data, and the paper follows the repo. Its research questions
+and section notes are this map's.
 
 The superseded SMC 2025 version is `typst/semantic-topologies-2025`.
 
@@ -220,7 +220,7 @@ procedure's, not the data's. Length and captioner explain nothing. Three
 quarters of outlier time is runs that end in the outlier region or never leave
 it (median 19-step tails); genuine transits between clusters are a tenth. The
 outlier region is one connected, ordinarily dense place that thousands of runs
-settle into and EVoC declines to partition. Consequence: no analysis rests on
+settle into and EVoC does not partition. Consequence: no analysis rests on
 EVoC's labels.
 
 ## What the literature adds
@@ -263,7 +263,7 @@ confirmed the rest. Citations are in the paper skeleton's Related work notes.
   spread, and distilled generators may be the _least_ seed-noisy (distillation
   flattens seed sensitivity), so the noise share is measured per model with no
   assumed direction. In the panel the jitter differs more by captioner than by
-  generator. Padding is a genuine perturbation in T2I text encoders (Toker et
+  generator. Padding is a perturbation in T2I text encoders (Toker et
   al. 2025), which is why `max_sequence_length` is frozen.
 
 Also worth carrying: an AR(1) fit to the embedding trajectory (Xu &
@@ -378,9 +378,9 @@ results matter, but none of it is a paper claim:
 - the captioner lineup was two generations old (TASK-87)
 - batching headroom (TASK-74/78), step-level CUDA retry (TASK-79)
 - NomicVision silently wrote zero vectors (TASK-86); image embedding is now
-  removed entirely, since every second state in an alternating network is
+  removed, since every second state in an alternating network is
   already text
-- FTLE removed outright (TASK-73): bounded distances on the unit sphere mean the
+- FTLE removed (TASK-73): bounded distances on the unit sphere mean the
   fits never worked
 
 The instrument was in a known state for the long-horizon run. The audit after
