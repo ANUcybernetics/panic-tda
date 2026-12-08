@@ -22,7 +22,9 @@ not the one the data supports. The panel is described in plainer terms. A
 caption's embedding is where its prompt sits in this network, plus the run's
 own offset from there, plus the noise of the last seed. Each part has a size
 and a persistence, and all of them are read off distances between embeddings
-(`drift-and-memory.md`).
+(`drift-and-memory.md`). In standard terms it is a nested variance-components
+model: memory is an intraclass correlation and displacement a variogram
+(`glossary.md`, "Distance statistics").
 
 The captioner adds no randomness of its own: all five decode greedily
 (decision-02), so the chain is a deterministic captioner composed with a

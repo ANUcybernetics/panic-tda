@@ -30,6 +30,13 @@ squared Euclidean distance and adds the way a variance does. Every quantity
 below is a mean cosine distance or the difference of two. Nothing is clustered
 or partitioned, and there is no lag to choose.
 
+In standard terms this is a nested variance-components model with three levels:
+prompt, run within prompt, and seed draw within run. Its parts are estimated
+from pairwise distances, as a distance-based analysis of variance estimates them
+(Anderson 2001). The short names used below are this repository's.
+`glossary.md`, "Distance statistics", maps each to its standard name and gives
+the references.
+
 ![Distances between captions, averaged over the sixteen networks](../../analysis/drift_memory/picture.png)
 
 The left panel shows all three parts. Two captions from runs of different
@@ -38,13 +45,15 @@ runs of one prompt (twins) start 0.21 apart, and by the end they are 0.39
 apart. Underneath both is the 0.034 that a single seed draw contributes. So at
 the end of a run:
 
-| Part | Size | Read off |
-| --- | --- | --- |
-| seed noise | 0.034 | the part of a step the next step takes back |
-| a run's own offset | 0.36 | twin distance less the noise |
-| what the prompt fixes | 0.19 | stranger distance less twin distance |
+| Part | Standard name | Size | Read off |
+| --- | --- | --- | --- |
+| seed noise | nugget of the variogram | 0.034 | the part of a step the next step takes back |
+| a run's own offset | between-run variance component | 0.36 | twin distance less the noise |
+| what the prompt fixes | between-prompt variance component | 0.19 | stranger distance less twin distance |
 
-Memory is the last row as a share of the last two. It is 1 while a prompt's two
+Memory is the last row as a share of the last two. That is the intraclass
+correlation of runs within prompts, in its distance-based form (Xu, Reiss &
+Cribben 2021), once the seed noise is taken out. It is 1 while a prompt's two
 runs coincide and 0 once they are as far apart as strangers. Over the first ten
 text states it is 0.71, and over the last twenty 0.35.
 
@@ -55,18 +64,21 @@ are 0.18 apart, still short of the 0.39 to the twin.
 ### Definitions
 
 `D(k)` is the mean distance between two states of one run that are `k` text
-states apart, taken from state 75 on. Twin and stranger distances are between
-runs at the same text state, in bins of ten states.
+states apart, taken from state 75 on. It is the run's semivariogram, which is
+half its time-averaged mean squared displacement. Twin and stranger distances
+are between runs at the same text state, in bins of ten states.
 
-| Quantity | How it is computed |
-| --- | --- |
-| noise | `2 D(1) - D(2)` |
-| what accumulates in a step | `D(1)` less the noise |
-| a run's own offset | twin distance less the noise |
-| what the prompt fixes | stranger distance less twin distance |
-| memory | what the prompt fixes, over stranger distance less the noise |
-| accumulated displacement | `D(k)` less the noise |
-| shared movement | distance from one twin early to the other twin late, less the mean of the twin distances at the two times |
+| Quantity | Standard name | How it is computed |
+| --- | --- | --- |
+| twin distance | within-prompt mean squared distance | mean distance between two runs of one prompt |
+| stranger distance | between-prompt mean squared distance | mean distance between runs of different prompts |
+| noise | nugget | `2 D(1) - D(2)`: the line through lags 1 and 2, carried back to lag 0 |
+| what accumulates in a step | semivariogram less the nugget, at lag 1 | `D(1)` less the noise |
+| a run's own offset | between-run variance component | twin distance less the noise |
+| what the prompt fixes | between-prompt variance component | stranger distance less twin distance |
+| memory | intraclass correlation (dbICC) with the nugget removed | what the prompt fixes, over stranger distance less the noise |
+| accumulated displacement | semivariogram less the nugget | `D(k)` less the noise |
+| shared movement | cross-variogram between twins | distance from one twin early to the other twin late, less the mean of the twin distances at the two times |
 
 Intervals resample the twenty prompts, with the same resample applied to every
 network.

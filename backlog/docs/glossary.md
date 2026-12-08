@@ -29,6 +29,71 @@ oriented; additions welcome.
 | Cell | One combination of models in a factorial experiment — a single text-to-image model paired with a single image-to-text model — together with every run it contributes, across all prompts and all repeats. The long-horizon panel's "16 cells" are its 4 generators crossed with its 4 captioners, each holding 20 prompts × 2 runs = 40 trajectories. A cell is a *network* plus its runs within one experiment, and it is the unit in three separate senses: cells execute sequentially on the GPU, a cell is embedded and given its persistence diagrams as soon as it finishes, and the analysis fits one transition matrix per cell. |
 | Panel | A factorial experiment: every text-to-image model crossed with every image-to-text model, run over the same prompts with the same number of repeats, so that model choice can be treated as an experimental factor. Named by its shape and size — `balanced_panel_5x5`, the 4x4 long-horizon panel. |
 
+## Distance statistics
+
+The quantities `drift-and-memory.md` reads off distances between caption
+embeddings: the name used in this repository, and the name the statistics
+literature gives the same thing.
+
+The embeddings are unit vectors, so the cosine distance between two of them is
+half their squared Euclidean distance. A mean cosine distance between two draws
+is then the variance the two do not share, summed over dimensions (the trace of
+a covariance matrix), and mean distances partition the way sums of squares do
+in an analysis of variance (Anderson 2001). The description is a nested
+variance-components model with three levels: prompt, run within prompt, and
+seed draw within run.
+
+| Term here | Standard name | Meaning |
+|---|---|---|
+| Twin distance | Within-group mean squared distance; ensemble spread | Mean cosine distance between two runs of one prompt at the same text state. It estimates the variance among the runs of a prompt, seed noise included. |
+| Stranger distance | Between-group mean squared distance | Mean cosine distance between runs of different prompts at the same text state. It estimates the total variance: between prompts, between runs, and seed noise. |
+| Seed noise | Nugget of the variogram | The variance one diffusion seed draw adds to a caption, which the next step does not carry forward. It is the variogram's intercept at zero lag, read off a straight line through lags 1 and 2: `2 D(1) - D(2)`. Geostatistics attributes a nugget to measurement error or to variation finer than the sampling interval. |
+| A run's own offset | Between-run variance component, within prompt | Twin distance less the nugget: how far a run's history has taken it from the other runs of its prompt. |
+| What the prompt fixes; prompt gap | Between-prompt variance component | Stranger distance less twin distance: the variance of the prompts' centres. With `k` runs per prompt it is the analysis-of-variance estimate `(MSB - MSW) / k`, from the mean squares between and within prompts. |
+| Memory | Intraclass correlation, distance-based (dbICC), with the nugget removed, tracked over text states | The prompt's share of the variance that is not seed noise: between-prompt over between-prompt plus between-run. `1 - twin / stranger` is the one-way ICC(1,1) of Shrout & Fleiss (1979) with traces in place of scalar variances, which Xu, Reiss & Cribben (2021) call the dbICC and Shou et al. (2013) the I2C2. Memory takes the nugget out of both distances first, so it is the intraclass correlation of where runs sit, not of single noisy captions. Like any intraclass correlation it belongs to the population sampled: a prompt's memory depends on which other prompts are in the set. Climate science partitions an ensemble of model runs the same way, into variance of the ensemble means and spread about them, and calls the comparison potential predictability (Yang, Anderson & Stern 1998). |
+| Forgetting a prompt | Loss of dependence on the initial condition | Memory reaching 0: the runs of one prompt as far apart as runs of different prompts. The Gelman-Rubin diagnostic asks the same of Markov chains started from dispersed points, by comparing the variance between chains with the variance within them (Gelman & Rubin 1992). Its within-chain variance is taken over time. Here it comes from replicate runs at one text state, which does not assume a run has explored its region. |
+| Displacement, `D(k)` | Semivariogram at lag `k`; half the time-averaged mean squared displacement | Mean cosine distance between two states of one run `k` text states apart (Matheron 1963; Michalet 2010 for the time average over lags). |
+| Accumulated displacement | Semivariogram less the nugget | `D(k)` less the seed noise. At lag 1 it is "what accumulates in a step". |
+| Reached | Semivariogram as a share of its sill | Accumulated displacement over the level it has when a run's past says no more about where it is than another run of its prompt does. In the panel that level is the run's own offset. In the follow-up it is the distance from one run to another run of its prompt `k` states later, less the nugget, which is a pseudo cross-variogram between the two runs (Myers 1991). |
+| Shared movement | Cross-variogram between two runs of a prompt | Half the mean inner product of the two runs' displacements over the same interval. As a share of accumulated displacement it is the correlation between the two displacement vectors. |
+| Slowing as a run ages | Ageing | Displacement over a fixed lag depends on how old the run is, so the process is not stationary. This is why `D(k)` is taken from a stated text state on: averaged over a whole run it would mix the fast early part with the slow late part. Ageing is what trap models were built to describe (Bouchaud 1992). |
+| Displacement growing more slowly than a random walk's | Subdiffusion | Mean squared displacement growing as `k^h` with `h < 1`, where a random walk gives `h = 1` (Metzler & Klafter 2000). The follow-up gives 0.45--0.64 (`analysis/follow_up_premises.py`). |
+
+References for this section. Bibliographic details were checked against the
+publisher, PubMed or Project Euclid record on 2026-12-08. The dbICC, its
+reduction to the I2C2 and the ensemble variances were read in the papers
+themselves; the variogram, nugget and mean squared displacement definitions
+were read in secondary sources; the cross-variogram reading of shared movement
+is derived from its definition here and has not been checked against a text.
+
+- Anderson, M. J. (2001). A new method for non-parametric multivariate analysis
+  of variance. _Austral Ecology_ 26(1), 32--46.
+- Bouchaud, J.-P. (1992). Weak ergodicity breaking and aging in disordered
+  systems. _Journal de Physique I_ 2, 1705--1713.
+- Gelman, A. & Rubin, D. B. (1992). Inference from iterative simulation using
+  multiple sequences. _Statistical Science_ 7(4), 457--472.
+- Matheron, G. (1963). Principles of geostatistics. _Economic Geology_ 58(8),
+  1246--1266.
+- Metzler, R. & Klafter, J. (2000). The random walk's guide to anomalous
+  diffusion: a fractional dynamics approach. _Physics Reports_ 339, 1--77.
+- Michalet, X. (2010). Mean square displacement analysis of single-particle
+  trajectories with localization error: Brownian motion in an isotropic medium.
+  _Physical Review E_ 82, 041914.
+- Myers, D. E. (1991). Pseudo-cross variograms, positive-definiteness, and
+  cokriging. _Mathematical Geology_ 23(6), 805--816.
+- Shou, H., Eloyan, A., Lee, S., Zipunnikov, V. et al. (2013). Quantifying the
+  reliability of image replication studies: the image intraclass correlation
+  coefficient (I2C2). _Cognitive, Affective, & Behavioral Neuroscience_ 13(4),
+  714--724.
+- Shrout, P. E. & Fleiss, J. L. (1979). Intraclass correlations: uses in
+  assessing rater reliability. _Psychological Bulletin_ 86(2), 420--428.
+- Xu, M., Reiss, P. T. & Cribben, I. (2021). Generalized reliability based on
+  distances. _Biometrics_ 77(1), 258--270.
+- Yang, X.-Q., Anderson, J. L. & Stern, W. F. (1998). Reproducible forced modes
+  in AGCM ensemble integrations and potential predictability of atmospheric
+  seasonal variations in the extratropics. _Journal of Climate_ 11(11),
+  2942--2959.
+
 ## Analysis methods
 
 | Term | Meaning |
