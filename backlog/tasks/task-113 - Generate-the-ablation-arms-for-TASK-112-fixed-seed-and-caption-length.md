@@ -4,7 +4,7 @@ title: 'Generate the ablation arms for TASK-112: fixed seed and caption length'
 status: To Do
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T14:18:23Z'
+updated_date: '2026-12-08T20:59:13Z'
 labels:
   - experiment
   - gpu
@@ -45,4 +45,6 @@ Open choices, to settle with Sungyeon before GPU time: model pair; how many seed
 FIXED-SEED CHECK, 2026-12-09 (Claude; details in TASK-112's notes and analysis/fixed_seed_check.json). On Flux2Klein + Gemma4 a fixed seed makes the loop a deterministic map, repeatable across processes and batch mates. It does not make it quiet: step size and the part of a step given back at the next are within a fifth of the fresh-seed values, and one run of six reaches a cycle within 150 states. A six-run, 150-state pass took 2.3 hours on the GPU at 55 seconds a state for six runs, because the two models swap each step; the engine's batching will be faster.
 
 FOR THE DESIGN. Do not spend GPU-days on a fixed-seed arm sized as a noise ablation. Before sizing it: run the same check on a short-caption network (Flux2Klein + Moondream3) to see whether cycles arrive within a few hundred states, and decide with Sungyeon whether the arm is now about attractors of the deterministic loop. TASK-117's first pass also says runs of 150 states do not fix the ageing exponent, so any arm that is to be read through the model needs a longer horizon on fewer runs.
+
+AGREED WITH BEN 2026-12-09. The fixed-seed arm does not run as a noise ablation: a fixed seed keeps about four fifths of the jitter (analysis/fixed_seed_check.py). Before any arm is sized, two pilots run: the fixed-seed check repeated on a short-caption pair (Flux2Klein + Moondream3), and a test of where the jitter comes from (one caption redrawn at a new seed, against a slightly changed caption at the same seed). The caption-length arm, if it is to be read through TASK-117's model, needs longer runs on fewer prompts than 150 states. Still to settle with Sungyeon: whether the fixed-seed arm is restated as a question about attractors of the deterministic loop.
 <!-- SECTION:NOTES:END -->

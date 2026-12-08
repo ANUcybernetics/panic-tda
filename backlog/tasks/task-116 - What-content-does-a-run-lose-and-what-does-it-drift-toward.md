@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T14:22:14Z'
+updated_date: '2026-12-08T20:59:13Z'
 labels:
   - analysis
   - paper
@@ -67,4 +67,6 @@ What does not. 28% of replies list objects as bare names and so lose the counts,
 What the captions do not hold. Skin tone is stated in 0-9% of captions by captioner, so that part of AC#5 cannot be answered from captions by any annotator; it would need the images. Age is stated where anyone is present in all of JoyCaption's captions, two thirds of Gemma4's, 8% of Moondream3's and none of Qwen25VL's, so age can be followed in two captioners of four.
 
 FOR AC#1. Keep objects, colours, setting and the people fields for gender and age. Drop counts and relations or give each its own simpler question. Ask for medium only as a yes or no on words the caption uses. Use constrained JSON output or a retry so that long captions return the full structure. The hand-labelled sample should weight JoyCaption and Gemma4, where the annotator is weakest, and a larger annotator is worth trying on that sample before choosing.
+
+AGREED WITH BEN 2026-12-09. AC#2 is read as a log-spaced sample of text states (about 8,600 captions, 3.5 GPU-hours) in place of every caption (5.4 GPU-days), with a trimmed schema: objects as names, no counts, no relations, medium only where the caption states it, and a field for intensity language. Skin tone is dropped: captions state it in 0-9% of cases. Hand labels come before the annotator is chosen, weighted toward JoyCaption and Gemma4.
 <!-- SECTION:NOTES:END -->
