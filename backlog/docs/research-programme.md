@@ -60,8 +60,7 @@ Two research questions:
 structural skeleton with per-section notes, intended claims, and DECISION
 markers for open design choices. **That file is the plan.** This repo is the
 instrument and the data; the paper follows the repo, not the other way round.
-Its RQ1 still reads as metastable regions and escape times, and has yet to be
-brought into line with this map.
+Its research questions and section notes are this map's.
 
 The superseded SMC 2025 version is `typst/semantic-topologies-2025`.
 
@@ -105,8 +104,9 @@ same way (`drift-and-memory.md`, "What the long follow-up shows").
   falling. In the other four twins have stopped separating as far as the data
   can tell, and memory falls only as strangers converge. A level cannot be told
   from a slow fall in any of the six.
-- Runs from different prompts begin to converge: the stranger distance falls
-  5--8% in four of six networks.
+- Runs from different prompts begin to converge under Qwen3Embed: the stranger
+  distance falls 5--8% in four of six networks. Under BGE-M3 it falls by over
+  3% in one, so this is not claimed until similarity is judged (TASK-118).
 - A run has not covered its prompt's region in 500 states: 42--65% of the way
   at a separation of 500, and still climbing. On the course of its own curve
   it would get to 90% at 1,800--11,000 states.
@@ -117,6 +117,38 @@ same way (`drift-and-memory.md`, "What the long follow-up shows").
 - At 150 text states the follow-up agrees with the panel on memory, offset and
   displacement in every network. Step size disagrees in one Moondream3
   network, unexplained.
+
+### Checks on the description, and a first pass at a model
+
+Six cheap analyses of December 2026, each with its JSON beside the script.
+
+- **A second embedder agrees.** Under BGE-M3 memory falls, jitter is most of a
+  step, and displacement is slow and ages, in every network of both
+  experiments. The two embedders rank networks and prompts alike (Spearman
+  0.93 and 0.97 for memory at the end). They agree only moderately on single
+  pairs of captions (0.64), and disagree on whether prompts end closer
+  together: 16 of 16 panel networks against 5 (`embedder_robustness.py`).
+- **The image side moves the same way.** Compressed image size is subdiffusive
+  and ages, and ranks the six follow-up networks as the captions do (0.94 for
+  the ageing exponent). It does not confirm how much of a prompt is remembered
+  (`image_side.py`).
+- **Runs are confined, and stationary models fail.** From state 150 over the
+  next 800, a run moves 0.20--0.36 while the distance to its twin grows
+  0.01--0.12. Late in a run it sits within two jitters of where it was fifty
+  states earlier 33--75% of the time, against 1--17% near the start. One or
+  two timescales, or a power law, fitted to the panel overpredict the
+  follow-up's movement by 1.1--3.8 times. A confined walk with lengthening
+  waits is the candidate left (`minimal_model.py`, TASK-117).
+- **Jitter does not need a new seed.** With one seed held at every step the
+  loop is a deterministic map, and it keeps about four-fifths of its jitter.
+  One run of six reaches a cycle in 150 states. One network
+  (`fixed_seed_check.py`).
+- **Twin distance is mostly the single pair.** At the end of a run it splits
+  10% prompt, 7% network, 13% prompt-on-network and 70% the pair itself, which
+  sizes any test of what about a prompt predicts memory (`prompt_pilot.py`).
+- **Words fade and a style arrives.** Prompt words survive 0.14--0.50 at state
+  149 and 0.04--0.35 at 999. The words that gain are colours and intensity
+  words, particular to the captioner (`caption_words.py`).
 
 ### The Markov state model had nothing to count
 
@@ -294,10 +326,10 @@ GPU-days estimated (`backlog/docs/long-horizon-design.md`).
 | TASK-93 seed recording            | closed                  | attributable within-condition variation; RQ2 rests on it        |
 | TASK-94 GLMImage removed          | closed                  | why the text-to-image side is four                              |
 | TASK-101 Qwen3VL replacement      | closed                  | why the captioner side is four: the 512-token ceiling           |
-| TASK-117 a model of the curves    | open, first             | one timescale fails; its predictions size TASK-113's arms       |
-| TASK-116 content of the captions  | open, first             | where runs go, set against Hintze's motifs                      |
-| TASK-118 embedder and judgement   | open                    | whether the distance results depend on Qwen3Embed               |
-| TASK-112, 113 seed and length     | open, after 117         | which ingredient sets how fast a prompt is forgotten            |
+| TASK-117 a model of the curves    | open, first             | stationary forms fail; a confined waiting model is next to fit  |
+| TASK-116 content of the captions  | open, pilots done       | where runs go, set against Hintze's motifs; a sample is next    |
+| TASK-118 embedder and judgement   | open, embedder done     | holds under BGE-M3 but for convergence; judged similarity open  |
+| TASK-112, 113 seed and length     | open, after 117         | a fixed seed does not quiet the loop; the seed arm is restated  |
 | TASK-114, 115 predictors          | open                    | what about a prompt predicts how much is kept over 150 states   |
 | TASK-111 text-only and history    | deferred                | the arms that move toward Kong et al.'s design                  |
 
