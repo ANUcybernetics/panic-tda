@@ -1,23 +1,18 @@
 # PANIC-TDA project overview
 
-PANIC-TDA is an Elixir application for computing recursive text-to-image and
-image-to-text model trajectories and analysing them using
-[topological data analysis](https://en.wikipedia.org/wiki/Topological_data_analysis).
-It systematically explores how information flows through networks of generative
-AI models by feeding outputs recursively back as inputs, creating "trajectories"
-through semantic space.
+PANIC-TDA is an Elixir application that feeds the output of a text-to-image
+model to an image-to-text model and back, many times over, and records the
+trajectory. The research question and its current answers are in
+`backlog/docs/research-programme.md`.
 
-The project implements a two-stage computational pipeline:
+The pipeline has two stages:
 
 1. **Runs stage**: execute networks of genAI models where outputs become inputs
 2. **Embeddings stage**: embed text outputs into high-dimensional semantic space
 
-Two analyses are separate manual steps, not part of the pipeline:
-`mise exec -- mix cluster.recompute` runs global EVoC clustering over all raw
-embeddings for each embedding model, pooled across experiments, and
-`mise exec -- mix experiment.diagrams <id-prefix>` computes each run's
-persistence diagram (opt-in since TASK-77 found they add nothing to distance
-statistics; `backlog/docs/research-programme.md`, "Ruled out").
+`mise exec -- mix cluster.recompute` (global EVoC clustering) and
+`mise exec -- mix experiment.diagrams <id-prefix>` (persistence diagrams) are
+manual steps outside the pipeline. No current analysis uses either.
 
 For detailed design rationale, see @DESIGN.md.
 
@@ -25,7 +20,6 @@ For detailed design rationale, see @DESIGN.md.
 
 - run GPU smoke tests (all real model combinations) with
   `mise exec -- mix test --include gpu` --- takes ~70 min on an RTX 6000 Ada
-  (172 tests, mostly bottlenecked by T2I model invocations)
 - Python interop is via Snex --- the interpreter maintains persistent state
   across `pyeval` calls. The model registry (loading, invoking, embedding) lives
   in `priv/python/panic_models.py`; Elixir calls into it via short inline
@@ -34,7 +28,6 @@ For detailed design rationale, see @DESIGN.md.
   it, and commit both
 - check the Python with `uvx ruff check priv/python analysis` and
   `uvx ty check priv/python --python _build/dev/snex/projects/Elixir.PanicTda.Models.PythonInterpreter/venv`
-- the project uses a separate SQLite database
 
 ## Running experiments
 
@@ -92,32 +85,27 @@ alternating network is text, and a caption represents the image before it.
 
 ### Approximate model run times
 
-Measured on a single NVIDIA RTX 6000 Ada with NF4 quantisation where applicable.
-Times include model loading/swapping overhead. Values marked with † are medians
-from the `penguin_campfire` experiment (300 batches of 40 per model); embedding
-rows are warm-cache timings after cold load; other values are rough one-off
-estimates.
+Seconds per item when batched, on one NVIDIA RTX 6000 Ada.
 
-| Model             | Single invocation | Batch of 3 | Per-item (batch) |
-| ----------------- | ----------------- | ---------- | ---------------- |
-| **Text-to-image** |                   |            |                  |
-| SD35Medium        | ~9s               | ~9s        | ~6.5s †          |
-| ZImageTurbo       | ~8s               | ~18s       | ~6s              |
-| Flux2Klein        | ~20s              | ~20s       | ~4.1s †          |
-| Flux2Dev          | ~69s              | —          | ~43s ‡           |
-| **Image-to-text** |                   |            |                  |
-| Moondream3        | —                 | —          | ~2.4s ¶          |
-| Qwen25VL          | ~12s              | ~14s       | ~0.9s †          |
-| Qwen3VL           | —                 | —          | ~4.0s ¶          |
-| Gemma4            | —                 | —          | ~2.6s ¶          |
-| JoyCaption        | —                 | —          | ~2.2s ¶          |
+| Model             | Per item |
+| ----------------- | -------- |
+| **Text-to-image** |          |
+| SD35Medium        | ~6.5 †   |
+| ZImageTurbo       | ~6       |
+| Flux2Klein        | ~4.1 †   |
+| Flux2Dev          | ~43 ‡    |
+| **Image-to-text** |          |
+| Moondream3        | ~2.4 ¶   |
+| Qwen25VL          | ~0.9 †   |
+| Qwen3VL           | ~4.0 ¶   |
+| Gemma4            | ~2.6 ¶   |
+| JoyCaption        | ~2.2 ¶   |
 
-‡ is warm per-item time from `mix gpu.bench` at `batch=4`. ¶ is seconds per
-caption at natural length over a batch of four; the captioner batch cap is 40
-(`_I2T_MAX_BATCH`), and Moondream3 captions serially. Benchmark and quality
-gate: `mix gpu.bench`; history is in `backlog/docs/model-optimisation-log.md`,
-per-captioner lengths and timings in
-`backlog/docs/caption-length-by-i2t-model.md`.
+† is a median over 300 batches of 40. ‡ is warm time from `mix gpu.bench` at
+`batch=4`. ¶ is per caption at natural length over a batch of four; the
+captioner batch cap is 40 (`_I2T_MAX_BATCH`), and Moondream3 captions serially.
+ZImageTurbo's figure is a rough estimate. Benchmark and quality gate:
+`mix gpu.bench`; history is in `backlog/docs/model-optimisation-log.md`.
 
 ### Other experiment tasks
 
@@ -173,24 +161,15 @@ that need the GPU models run inside the Snex venv instead and carry no header.
 
 `backlog/docs/` and the paper skeleton
 (`~/projects/research-papers/typst/semantic-dynamics-2026/`) state only what is
-currently true. When a result changes, edit the note that owns it in place;
-never append a correction below the old claim.
+currently true. Edit the note that owns a result in place; never append a
+correction below the old claim. Each figure lives in one note, quoted from its
+script's JSON, and other notes link to it.
 
-When an analysis is ruled out:
+When an analysis is ruled out, record the finding and what it rested on in its
+backlog task, add a row to "Ruled out" in `backlog/docs/research-programme.md`,
+then delete its note, script and JSON and remove it from the paper skeleton.
 
-- record the finding in its backlog task, with what the finding rested on, so it
-  can be reopened if that changes
-- add one row to "Ruled out" in `backlog/docs/research-programme.md`: the
-  reason, the task and the last commit that held the note
-- delete the note, its script and its JSON, and remove it from the paper
-  skeleton
-
-Each figure belongs to one note and is quoted from the JSON beside its script.
-Other notes and the paper link to that note instead of restating the figure.
-Engineering records (`model-optimisation-log.md`, `ash-sql-cast-issue.md`) are
-exempt.
-
-Put durable project guidance in this file, not in agent memory.
+Durable project guidance goes in this file, not in agent memory.
 
 <!-- usage-rules-start -->
 <!-- ash-start -->
