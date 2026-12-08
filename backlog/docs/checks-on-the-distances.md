@@ -32,15 +32,15 @@ are in `glossary.md`.
 
 ## Which results hold
 
-| result                                                | second embedder                  | judged similarity               | image size               |
-| ----------------------------------------------------- | -------------------------------- | ------------------------------- | ------------------------ |
-| memory falls over a run                               | holds, 16 of 16 and 6 of 6       | not tested                      | memory positive, 6 of 6  |
-| jitter is most of a step                              | holds, 16 of 16                  | not tested                      | not tested               |
-| displacement grows more slowly than a random walk's   | holds, 6 of 6 (exponent 0.43)    | not tested                      | holds (exponent 0.34--0.63) |
-| movement slows with age                               | holds, 6 of 6                    | not tested                      | holds, ranks networks at 0.94 |
-| order of networks and of prompts by memory            | holds (Spearman 0.93 and 0.97)   | not tested                      | does not carry over (+0.31) |
-| distance means difference in what is described        | n/a                              | holds (0.92--0.97)              | n/a                      |
-| runs of different prompts end closer than they start  | 5 of 16 and 1 of 6 networks      | a few pairs do, most do not     | not tested               |
+| result                                               | second embedder                | judged similarity           | image size                    |
+| ---------------------------------------------------- | ------------------------------ | --------------------------- | ----------------------------- |
+| memory falls over a run                              | holds, 16 of 16 and 6 of 6     | not tested                  | memory positive, 6 of 6       |
+| jitter is most of a step                             | holds, 16 of 16                | not tested                  | not tested                    |
+| displacement grows more slowly than a random walk's  | holds, 6 of 6 (exponent 0.43)  | not tested                  | holds (exponent 0.34--0.63)   |
+| movement slows with age                              | holds, 6 of 6                  | not tested                  | holds, ranks networks at 0.94 |
+| order of networks and of prompts by memory           | holds (Spearman 0.93 and 0.97) | not tested                  | does not carry over (+0.31)   |
+| distance means difference in what is described       | n/a                            | holds (0.92--0.97)          | n/a                           |
+| runs of different prompts end closer than they start | 5 of 16 and 1 of 6 networks    | a few pairs do, most do not | not tested                    |
 
 ## A second embedder
 
