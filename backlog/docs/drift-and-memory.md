@@ -453,6 +453,20 @@ falls, jitter is most of a step, displacement grows more slowly than a
 random walk's and slows with age, and the two embedders rank the networks and
 the prompts alike (Spearman 0.9 or more for memory at the end of a run).
 
+A judge who reads the captions sides with a small convergence, and says what
+kind it is (`analysis/judged_similarity.py`). A language model scored 170 pairs
+of runs of different prompts, blind, once at text state 5 and once five states
+from the end, for how alike the scenes described are on a scale of 0 to 100.
+The mean rises from 7.7 to 10.8 (p = 0.0003), in the panel and in the follow-up
+alike, and the median does not move. What changes is a minority of pairs: under
+1% share a subject or a setting early, by the judge's anchors, and 8% do late.
+One pair of runs from different prompts ends at the same scene. So runs of
+different prompts do not drift together as a body. A few of them arrive at a
+common place. Both embedders' change in distance follows the judged change
+pair by pair (Spearman -0.58 and -0.52), and both rank the judged scene score
+at 0.94--0.95 across the full range of distances. The judge is one model, and
+sixty pairs are set aside for people to score.
+
 The red apple still remembers most, but below it the panel's order has not
 held. Averaged over the six networks, memory at the end is 0.33 for the red
 apple, 0.29 for the man in the doorway, 0.28 for the firefighters, 0.25 for
