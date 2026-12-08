@@ -4,7 +4,7 @@ title: Robustness of the distance results to the embedder and to human judgement
 status: To Do
 assignee: []
 created_date: '2026-12-08T03:39:11Z'
-updated_date: '2026-12-08T11:06:18Z'
+updated_date: '2026-12-08T20:41:53Z'
 labels:
   - analysis
   - paper
@@ -45,7 +45,7 @@ EMBEDDER AND IMAGE-SIDE CHECKS, 2026-12-08 (Claude). AC#2 (judged similarity) an
 
 SECOND EMBEDDER (analysis/second_embedder.py, analysis/embedder_robustness.py and their JSON). All 312,000 distinct captions of the panel and the follow-up re-embedded with BGE-M3: an XLM-RoBERTa encoder from another lab, first-token pooling, 1,024 dimensions, against Qwen3Embed's decoder, last-token pooling and 256. nomic-embed-text-v1.5 was tried first and its model code does not run on the pipeline's transformers. The numbers were recomputed with the functions that produced the originals.
 
-What holds. Panel, 16 networks: memory falls over the run, seed noise is most of a step, and a run has not covered its offset by lag 70, in 16 of 16 under both. Memory at the end is 0.39 under Qwen3Embed and 0.34 under BGE-M3 (medians), and the two rank the networks at Spearman 0.93 and the 20 prompts at 0.97. Follow-up, 6 networks: memory lower at 1,000 than at 150, still falling after 400, displacement still growing at lag 500, growing more slowly than a random walk's and slowing with age, in 6 of 6 under both. Lag exponent 0.50 against 0.43 and ageing exponent 0.45 against 0.38 (medians), each ranking the networks identically.
+What holds. Panel, 16 networks: memory falls over the run, jitter is most of a step, and a run has not covered its offset by lag 70, in 16 of 16 under both. Memory at the end is 0.39 under Qwen3Embed and 0.34 under BGE-M3 (medians), and the two rank the networks at Spearman 0.93 and the 20 prompts at 0.97. Follow-up, 6 networks: memory lower at 1,000 than at 150, still falling after 400, displacement still growing at lag 500, growing more slowly than a random walk's and slowing with age, in 6 of 6 under both. Lag exponent 0.50 against 0.43 and ageing exponent 0.45 against 0.38 (medians), each ranking the networks identically.
 
 What does not hold. Prompts ending closer together than they start: 16 of 16 panel networks under Qwen3Embed and 5 under BGE-M3. In the follow-up the stranger distance ends at 0.92-0.98 of its start under Qwen3Embed and 0.96-1.05 under BGE-M3; a fall of over 3% is seen in four networks under the first and one under the second. drift-and-memory.md attributes late memory loss in four networks to strangers converging, and that attribution is embedder-dependent (a paragraph there now says so). Any claim of homogenisation across prompts needs more than one embedder behind it.
 

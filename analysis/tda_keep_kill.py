@@ -12,7 +12,7 @@
 
 The pipeline gives every run one Vietoris-Rips diagram, to dimension 2, over
 its caption embeddings (`lib/panic_tda/models/tda.ex`). TASK-103 describes the
-same runs with plain distances: step size, seed noise, how far a run spreads
+same runs with plain distances: step size, jitter, how far a run spreads
 and moves, and how far it sits from its twin. TDA earns a place in the paper
 only if the diagram carries something those numbers do not. Three tests:
 

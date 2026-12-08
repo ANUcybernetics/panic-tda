@@ -11,14 +11,15 @@
 
 A run's caption embedding at a text state is read as three things added
 together: where its prompt sits in this network, the run's own offset from
-there, and fresh noise from that step's diffusion seed. Each has a size and a
+there, and jitter that the next step does not keep. Each has a size and a
 persistence, and all of them come straight off distances between embeddings.
 Nothing is clustered and there is no partition or lag to choose. The embeddings
 are unit vectors, so cosine distance is half the squared Euclidean distance and
 adds like a variance: every number here is a mean distance or a difference of
 two.
 
-- noise: the part of a step the next step takes back. For a slow part moving
+- jitter (`noise` in the code and the JSON): the part of a step the next step
+  takes back. For a slow part moving
   by independent increments under fresh noise, `D(1) = w/2 + s` and
   `D(2) = w + s`, so the noise is `s = 2 D(1) - D(2)`. `seed_resample.py`
   checks that reading against a direct measurement.
@@ -761,7 +762,7 @@ def figure_picture(cells_out: dict[str, dict]) -> None:
             va="center",
             ha="right",
         )
-    left.text(2, noise + 0.008, "seed noise in one step", color=SECONDARY, fontsize=8)
+    left.text(2, noise + 0.008, "jitter in one step", color=SECONDARY, fontsize=8)
 
     lags = np.arange(1, len(curve) + 1)
     styled(right).plot(lags, curve, color=AQUA, linewidth=2)
@@ -792,7 +793,7 @@ def figure_picture(cells_out: dict[str, dict]) -> None:
     right.text(
         74,
         noise - 0.008,
-        "seed noise",
+        "jitter",
         color=SECONDARY,
         fontsize=8,
         ha="right",
@@ -896,7 +897,7 @@ def figure_displacement(cells_out: dict[str, dict]) -> None:
             ax.text(
                 73,
                 cell["noise"] - 0.012,
-                "seed noise",
+                "jitter",
                 color=SECONDARY,
                 fontsize=7.5,
                 ha="right",

@@ -513,7 +513,7 @@ def figure(curves: dict[str, np.ndarray], projection: dict) -> None:
     ax.text(
         horizon,
         projection["noise_end"] + 0.008,
-        "seed noise in one step",
+        "jitter in one step",
         color=dm.SECONDARY,
         fontsize=8,
         ha="right",

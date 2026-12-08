@@ -198,9 +198,7 @@ def figure(results: dict[str, dict]) -> None:
         color=SECONDARY,
         fontsize=7.5,
     )
-    axes[0].text(
-        40, first["noise"] + 0.015, "seed noise", color=SECONDARY, fontsize=7.5
-    )
+    axes[0].text(40, first["noise"] + 0.015, "jitter", color=SECONDARY, fontsize=7.5)
     fig.suptitle(
         "Distance between two states of one run, in the 5,000-invocation runs of April 2025",
         x=0.01,

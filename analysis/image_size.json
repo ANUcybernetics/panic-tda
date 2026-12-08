@@ -86,8 +86,8 @@
       "200": 0.14303333857409006,
       "500": 0.19742009487331985
     },
-    "seed_noise": 0.015354967252060713,
-    "seed_noise_share_of_within_run_variance": 0.09664240960036964,
+    "jitter": 0.015354967252060713,
+    "jitter_share_of_within_run_variance": 0.09664240960036964,
     "autocorrelation_run_mean_removed": {
       "1": 0.8622354257559126,
       "2": 0.8213337618672033,

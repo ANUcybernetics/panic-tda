@@ -17,7 +17,7 @@ network's runs) and asks three things of its logarithm:
 - how it moves within a run: half the mean squared difference between two
   images of a run against their separation (a variogram), which needs no mean
   removed. As in `drift_memory.py`, `2 g(1) - g(2)` is the part a step gives
-  back at the next, the seed's noise. The autocorrelation after removing each
+  back at the next, the jitter. The autocorrelation after removing each
   run's mean is reported beside it.
 - whether it tells us anything the captions do not: whether a step in size
   comes with a step between caption embeddings, image by image and between
@@ -59,7 +59,7 @@ ENCODER = {
 EMBEDDING_MODEL = "Qwen3Embed"
 LAGS = [1, 2, 5, 10, 20, 50, 100, 200, 500]
 QUARTERS = 4
-# A block of images long enough to average the seed's noise out of both size
+# A block of images long enough to average the jitter out of both size
 # and caption, short enough to leave forty of them in a 1000-image run.
 BLOCK = 25
 # An image this small has little in it. The first look took the figure from
@@ -294,8 +294,8 @@ def analyse(data: dict) -> dict:
         "within_run": {
             "variance": within_run_variance,
             "variogram": {str(lag): g[lag] for lag in LAGS},
-            "seed_noise": noise,
-            "seed_noise_share_of_within_run_variance": noise / within_run_variance,
+            "jitter": noise,
+            "jitter_share_of_within_run_variance": noise / within_run_variance,
             "autocorrelation_run_mean_removed": {
                 str(lag): autocorrelation(y, lag) for lag in LAGS
             },
@@ -321,9 +321,9 @@ def print_summary(result: dict) -> None:
         )
     within = result["within_run"]
     print(
-        f"within a run: variance {within['variance']:.3f}, seed noise "
-        f"{within['seed_noise']:.3f} "
-        f"({within['seed_noise_share_of_within_run_variance']:.0%})"
+        f"within a run: variance {within['variance']:.3f}, jitter "
+        f"{within['jitter']:.3f} "
+        f"({within['jitter_share_of_within_run_variance']:.0%})"
     )
     print("  lag   variogram  autocorrelation")
     for lag in LAGS:

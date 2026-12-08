@@ -31,7 +31,7 @@ Recurrence in time can only show up in measures that use it. Three, per run:
 
 THE NULL is TASK-103's description and nothing else: a Gaussian process with
 the run's own displacement curve (the mean distance between two states against
-their separation in time), so its seed noise and slow wander are the run's,
+their separation in time), so its jitter and slow wander are the run's,
 placed around the run's own centre and in the run's main directions, with the
 number of directions chosen so its local intrinsic dimension (TwoNN) matches
 the run's. Such a process returns only as often as chance and its drift allow.

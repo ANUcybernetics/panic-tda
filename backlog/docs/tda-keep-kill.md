@@ -16,7 +16,7 @@ cycle in the captions.
 TASK-77 asks whether topological data analysis (TDA) earns a place in the
 paper. Since the Markov state model was abandoned (TASK-76), the baseline TDA
 has to beat is TASK-103's description: a caption is where its prompt sits, plus
-the run's own offset, plus seed noise, all read off distances between
+the run's own offset, plus jitter, all read off distances between
 embeddings (`drift-and-memory.md`).
 
 ## In short
@@ -64,7 +64,7 @@ needs a different measure (below).
 Each run gets fifteen diagram features: for H0, H1 and H2 each, the number of
 bars, their total and longest lifetime, and persistence entropy raw and
 normalised. Each run also gets twelve distance numbers in TASK-103's
-vocabulary: step size, seed noise, spread over the whole run and over its second
+vocabulary: step size, jitter, spread over the whole run and over its second
 half, displacement from start to end, distance to its twin late in the run,
 share of distinct captions, share of steps repeating the last caption, mean
 distance to the nearest other state over the whole run and late, participation
@@ -124,7 +124,7 @@ A null for this has to reproduce TASK-103's description and add nothing to it.
 
 - the run's own displacement curve (mean distance between two states against
   their separation in time), measured to a separation of 110 and extended
-  beyond by a power law fitted from 30. That curve carries the seed noise and
+  beyond by a power law fitted from 30. That curve carries the jitter and
   the wander.
 - the run's centre and main directions, with the number of directions chosen
   so that the null's local intrinsic dimension (TwoNN) matches the run's.

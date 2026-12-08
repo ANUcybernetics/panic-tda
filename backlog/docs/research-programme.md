@@ -20,11 +20,11 @@ point" is the wrong word for it. The vocabulary that usually comes with a
 Markov chain (a stationary distribution, metastable regions, escape times) is
 not the one the data supports. The panel is described in plainer terms. A
 caption's embedding is where its prompt sits in this network, plus the run's
-own offset from there, plus the noise of the last seed. Each part has a size
-and a persistence, and all of them are read off distances between embeddings
-(`drift-and-memory.md`). In standard terms it is a nested variance-components
-model: memory is an intraclass correlation and displacement a variogram
-(`glossary.md`, "Distance statistics").
+own offset from there, plus jitter that the next step does not keep. Each part
+has a size and a persistence, and all of them are read off distances between
+embeddings (`drift-and-memory.md`). In standard terms it is a nested
+variance-components model: memory is an intraclass correlation and displacement
+a variogram (`glossary.md`, "Distance statistics").
 
 The captioner adds no randomness of its own: all five decode greedily
 (decision-02), so the chain is a deterministic captioner composed with a
@@ -48,10 +48,10 @@ Two research questions:
   against the generator's 0.2%. Which half of the loop sets what in a
   current-generation panel? There are two answers to give. One is for where a
   caption ends up: how far it moves when the generator, the captioner or the
-  prompt is swapped. The other is for how it moves: the noise in a step, what a
+  prompt is swapped. The other is for how it moves: the jitter in a step, what a
   step keeps, and memory. The Hintze-matched decomposition over step-to-step
   drift is reported as one comparability table, since that response is mostly
-  seed noise (TASK-89, TASK-103). With four levels per factor either answer
+  jitter (TASK-89, TASK-103). With four levels per factor either answer
   describes this panel rather than the model class.
 
 ## Where the science is written
@@ -67,17 +67,17 @@ The superseded SMC 2025 version is `typst/semantic-topologies-2025`.
 
 ## What the data says
 
-### The panel: prompt, offset and noise
+### The panel: prompt, offset and jitter
 
 TASK-90's panel is 16 networks, 20 prompts, two runs per prompt and 150 text
 states per run, and `panel-audit.md` is the check that its data is sound.
 TASK-103 reads it off distances between embeddings, with no clustering.
 `drift-and-memory.md` has the tables and figures.
 
-- Four-fifths or more of the distance between consecutive captions is seed
-  noise that the next step takes back, in every network.
+- Four-fifths or more of the distance between consecutive captions is jitter
+  that the next step takes back, in every network.
 - A run's own offset is the largest part. The two runs of a prompt are 0.36
-  apart by the end, noise removed, and have nearly stopped separating.
+  apart by the end, jitter removed, and have nearly stopped separating.
 - The prompt still fixes a third of where a run sits. Memory, the prompt's
   share, falls from 0.71 to 0.35 and has almost stopped falling. It is 0.64 for
   a red apple and 0.12 for a city turning into a forest.
@@ -86,7 +86,7 @@ TASK-103 reads it off distances between embeddings, with no clustering.
   with Flux2Dev or JoyCaption.
 - Within a run, displacement is still growing at the longest separation the run
   allows, and is 23--59% of the way to the distance between twins.
-- The captioner sets the noise and the generator sets how much of a step is
+- The captioner sets the jitter and the generator sets how much of a step is
   kept. For where a caption ends up, swapping either moves it 0.07 once the
   captioner's way of writing is removed, against 0.19 for swapping the prompt.
 - Seven of the 640 runs spend a third or more of their length on images with
@@ -139,7 +139,7 @@ regime.
 The panel agrees about the step and corrects the reading. Its step size changes
 little after the first 25 text states (0.046 falling to 0.041). Two states of
 one run still get further apart with separation, as far as a 150-state run can
-show, and movement keeps slowing as a run ages. A steady step is what seed noise
+show, and movement keeps slowing as a run ages. A steady step is what jitter
 looks like, and says little about whether the slow part has settled.
 
 Every number from the old runs was recomputed on 2026-09-05 after TASK-96 found
@@ -209,8 +209,8 @@ confirmed the rest. Citations are in the paper skeleton's Related work notes.
   distance from origin, which keeps growing under a stationary chain on a large
   state space. Step-to-step distance plateaus early, and Vats, Crandall & Goree
   (2026) report the same local-before-cumulative pattern, but a step is
-  four-fifths seed noise and says little about the slow part. The curve to
-  report is displacement against separation, with the noise removed.
+  four-fifths jitter and says little about the slow part. The curve to
+  report is displacement against separation, with the jitter removed.
 - **A text-only loop collapses, by its authors' measure.** Kong et al.
   (arXiv:2605.17193, 2026) run three LLM agents for up to 1,000 rounds with
   frozen weights. They report semantic collapse that thirteen interventions do
@@ -224,13 +224,13 @@ confirmed the rest. Citations are in the paper skeleton's Related work notes.
   the Bland--Altman minimal detectable change computed from the seed-resample
   spread, and distilled generators may be the _least_ seed-noisy (distillation
   flattens seed sensitivity), so the noise share is measured per model with no
-  assumed direction. In the panel the noise differs more by captioner than by
+  assumed direction. In the panel the jitter differs more by captioner than by
   generator. Padding is a genuine perturbation in T2I text encoders (Toker et
   al. 2025), which is why `max_sequence_length` is frozen.
 
 Also worth carrying: an AR(1) fit to the embedding trajectory (Xu &
 Griffiths 2010) gives a clustering-free attractor-strength statistic, of which
-TASK-103's noise estimate is a two-lag relative, and compression pressure under
+TASK-103's jitter estimate is a two-lag relative, and compression pressure under
 a transmission bottleneck (Kirby et al. 2015) is the mechanism behind short
 captions repeating and long ones not.
 
@@ -238,7 +238,7 @@ captions repeating and long ones not.
 
 The paper does not claim a fixed 1000-iteration horizon. The panel ran 300
 invocations, which is 150 text states, and that settles some things and leaves
-others open. It is long enough to see the noise, the early movement that twins
+others open. It is long enough to see the jitter, the early movement that twins
 share, the twins separating, and memory falling to a level. It is too short to
 see whether memory stays at that level. At the rate of the last fifty states
 the twins would reach the stranger distance after about another 570 text
@@ -280,7 +280,7 @@ GPU-days estimated (`backlog/docs/long-horizon-design.md`).
 | task                              | kind                    | serves                                                          |
 | --------------------------------- | ----------------------- | --------------------------------------------------------------- |
 | TASK-90                           | closed                  | the dataset both RQs need: 640 runs of 300 invocations          |
-| TASK-103 noise, offset and memory | **primary description** | Results I, and both RQs as now stated                           |
+| TASK-103 jitter, offset, memory   | **primary description** | Results I, and both RQs as now stated                           |
 | TASK-104 the long follow-up       | closed                  | six networks, five prompts by eight runs, 1,000 text states     |
 | TASK-105 reading the follow-up    | **primary description** | memory falls slowly; no prompt forgotten, no region covered     |
 | TASK-76 Markov state model        | abandoned               | the panel has no states that runs both share and cross          |
@@ -372,7 +372,7 @@ doing.
   (TASK-93).
 - **At least two runs per prompt, in every network.** The twin is what
   separates a run's own offset from where its prompt sits, and everything in
-  TASK-103 that is not noise rests on it. More runs per prompt would give each
+  TASK-103 that is not jitter rests on it. More runs per prompt would give each
   prompt's centre directly.
 - **Nothing in the primary analysis is clustered.** `mix cluster.recompute` is
   destructive and global: it relabels every experiment. If a figure ever needs

@@ -11,7 +11,7 @@
 """What a minimal model of the loop has to reproduce (TASK-117, first pass)
 
 `drift-and-memory.md` describes a caption as its prompt's centre, plus the
-run's own offset, plus seed noise. TASK-117 asks for the smallest stochastic
+run's own offset, plus jitter. TASK-117 asks for the smallest stochastic
 model of how the offset moves. This measures, on the panel (01a09e21) and the
 long follow-up (01a10613), the facts such a model is fitted to, and scores four
 candidate forms for the one function they all have to supply.
@@ -19,7 +19,7 @@ candidate forms for the one function they all have to supply.
 That function is the two-time semivariogram of a run, less the nugget:
 
     G(t0, k) = mean cosine distance between states t0 and t0 + k of one run,
-               less the seed noise
+               less the jitter
 
 taken over start ages `t0` in a window and over prompts and runs. A stationary
 process gives a `G` that depends on the lag `k` alone.

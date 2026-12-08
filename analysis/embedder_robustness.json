@@ -219,7 +219,7 @@
         "second": 16,
         "networks_where_they_agree": 16
       },
-      "seed noise is most of a step": {
+      "jitter is most of a step": {
         "first": 16,
         "second": 16,
         "networks_where_they_agree": 16

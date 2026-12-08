@@ -11,7 +11,7 @@ was launched the same day as experiment `01a10613`.
 ## What the panel left open
 
 TASK-103 read the panel (experiment `01a09e21`) as a prompt's position, a run's
-own offset from it, and seed noise. On the twelve cells without Flux2Dev, the
+own offset from it, and jitter. On the twelve cells without Flux2Dev, the
 two runs of a prompt end 0.39 apart and runs of different prompts 0.59. Memory
 is the share of that gap still open. It has fallen from 0.71 to 0.36.
 
@@ -103,7 +103,7 @@ separately, as `panel-audit.md` counted them.
 
 Moondream3 and Gemma4 are the captioners furthest apart on what the panel
 measured. Moondream3 writes the shortest captions, a median of 50 words, with
-the least seed noise (0.027). Gemma4 writes the longest, 214 words, with the
+the least jitter (0.027). Gemma4 writes the longest, 214 words, with the
 most (0.046).
 
 Each also does something the panel could only count as rare. Moondream3 runs

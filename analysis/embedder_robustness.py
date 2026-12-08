@@ -72,7 +72,7 @@ PANEL_CLAIMS = {
     "memory falls over the run": lambda s: s["memory_end"] < s["memory_start"],
     "prompts end closer together than they start": lambda s: s["stranger_change"] < 1,
     "a run has not covered its offset by lag 70": lambda s: s["reached"] < 1,
-    "seed noise is most of a step": lambda s: s["noise_share"] > 0.5,
+    "jitter is most of a step": lambda s: s["noise_share"] > 0.5,
 }
 FOLLOW_CLAIMS = {
     "memory is lower at 1,000 than at 150": lambda s: s["memory_end"] < s["memory_150"],

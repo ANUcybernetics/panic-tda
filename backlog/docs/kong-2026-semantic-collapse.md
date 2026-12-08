@@ -91,8 +91,8 @@ the Markov state model here had nothing to count (TASK-76): each run keeps to
 its own region.
 
 **Averaging a block of turns hides the step.** Here four-fifths of the
-distance between consecutive captions is seed noise that the next step takes
-back. Averaging each 10-round block, as they do, removes most of that noise
+distance between consecutive captions is jitter that the next step takes
+back. Averaging each 10-round block, as they do, removes most of it
 before anything is measured. Their loop has no diffusion seed, but sampling
 temperature plays a similar part, and their temperature result suggests that
 token-level noise and semantic movement come apart there too.

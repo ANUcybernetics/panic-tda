@@ -1,4 +1,4 @@
-# How the loop moves: seed noise, a run's own offset, and what the prompt fixes
+# How the loop moves: jitter, a run's own offset, and what the prompt fixes
 
 Written 2026-10-04 for TASK-103, on TASK-90's panel (experiment `01a09e21`: 16
 networks, 20 prompts, two runs per prompt, 150 text states per run). Measured
@@ -22,7 +22,7 @@ A caption's embedding at a text state is three things added together:
 
     position = where its prompt sits in this network
              + the run's own offset from there
-             + noise from the last diffusion seed
+             + jitter, which the next step does not keep
 
 Each part has a size, and the sizes come straight off distances between
 embeddings. The embeddings are unit vectors, so cosine distance is half the
@@ -31,7 +31,7 @@ below is a mean cosine distance or the difference of two. Nothing is clustered
 or partitioned, and there is no lag to choose.
 
 In standard terms this is a nested variance-components model with three levels:
-prompt, run within prompt, and seed draw within run. Its parts are estimated
+prompt, run within prompt, and step within run. Its parts are estimated
 from pairwise distances, as a distance-based analysis of variance estimates them
 (Anderson 2001). The short names used below are this repository's.
 `glossary.md`, "Distance statistics", maps each to its standard name and gives
@@ -42,18 +42,18 @@ the references.
 The left panel shows all three parts. Two captions from runs of different
 prompts (strangers) sit 0.59 apart, and that barely changes over a run. The two
 runs of one prompt (twins) start 0.21 apart, and by the end they are 0.39
-apart. Underneath both is the 0.034 that a single seed draw contributes. So at
-the end of a run:
+apart. Underneath both is the 0.034 of jitter in a single caption. So at the
+end of a run:
 
 | Part | Standard name | Size | Read off |
 | --- | --- | --- | --- |
-| seed noise | nugget of the variogram | 0.034 | the part of a step the next step takes back |
-| a run's own offset | between-run variance component | 0.36 | twin distance less the noise |
+| jitter | nugget of the variogram | 0.034 | the part of a step the next step takes back |
+| a run's own offset | between-run variance component | 0.36 | twin distance less the jitter |
 | what the prompt fixes | between-prompt variance component | 0.19 | stranger distance less twin distance |
 
 Memory is the last row as a share of the last two. That is the intraclass
 correlation of runs within prompts, in its distance-based form (Xu, Reiss &
-Cribben 2021), once the seed noise is taken out. It is 1 while a prompt's two
+Cribben 2021), once the jitter is taken out. It is 1 while a prompt's two
 runs coincide and 0 once they are as far apart as strangers. Over the first ten
 text states it is 0.71, and over the last twenty 0.35.
 
@@ -72,12 +72,12 @@ are between runs at the same text state, in bins of ten states.
 | --- | --- | --- |
 | twin distance | within-prompt mean squared distance | mean distance between two runs of one prompt |
 | stranger distance | between-prompt mean squared distance | mean distance between runs of different prompts |
-| noise | nugget | `2 D(1) - D(2)`: the line through lags 1 and 2, carried back to lag 0 |
-| what accumulates in a step | semivariogram less the nugget, at lag 1 | `D(1)` less the noise |
-| a run's own offset | between-run variance component | twin distance less the noise |
+| jitter | nugget | `2 D(1) - D(2)`: the line through lags 1 and 2, carried back to lag 0 |
+| what accumulates in a step | semivariogram less the nugget, at lag 1 | `D(1)` less the jitter |
+| a run's own offset | between-run variance component | twin distance less the jitter |
 | what the prompt fixes | between-prompt variance component | stranger distance less twin distance |
-| memory | intraclass correlation (dbICC) with the nugget removed | what the prompt fixes, over stranger distance less the noise |
-| accumulated displacement | semivariogram less the nugget | `D(k)` less the noise |
+| memory | intraclass correlation (dbICC) with the nugget removed | what the prompt fixes, over stranger distance less the jitter |
+| accumulated displacement | semivariogram less the nugget | `D(k)` less the jitter |
 | shared movement | cross-variogram between twins | distance from one twin early to the other twin late, less the mean of the twin distances at the two times |
 
 Intervals resample the twenty prompts, with the same resample applied to every
@@ -85,24 +85,33 @@ network.
 
 ## What the panel shows
 
-### A step is four-fifths seed noise
+### A step is four-fifths jitter
 
 The mean distance between consecutive captions late in a run is 0.042. Suppose
-a caption is a slow part moving by independent increments, plus fresh noise at
-every step. Then one step is `w/2 + s` and two steps are `w + s`. The noise `s`
-is twice the one-step distance less the two-step distance. That comes to 0.034,
-which is 80% of a step. In every one of the sixteen networks it is between 73%
-and 87%. What accumulates is 0.008 per step.
+a caption is a slow part moving by independent increments, plus a part that is
+fresh at every step. Then one step is `w/2 + s` and two steps are `w + s`. The
+fresh part `s`, the jitter, is twice the one-step distance less the two-step
+distance. That comes to 0.034, which is 80% of a step. In every one of the
+sixteen networks it is between 73% and 87%. What accumulates is 0.008 per step.
 
 `analysis/seed_resample.py` checks that reading directly. It redraws one late
 step of every network at a new seed, 528 steps in all. Each new image is
-captioned in the stored step's own batch. If a step is an increment plus fresh
-noise, two redraws of one caption should sit as far apart as two steps of the
+captioned in the stored step's own batch. If a step is an increment plus a fresh
+part, two redraws of one caption should sit as far apart as two steps of the
 stored run. They do: 0.049 against 0.052, a difference whose interval includes
-zero (-0.006 to 0.002). Read off the redraws, the noise at that step is 0.041
+zero (-0.006 to 0.002). Read off the redraws, the jitter at that step is 0.041
 of a 0.045 step, which is 91% (84--97%). The chain's own estimate at the same
 step is 85%. So four-fifths is the cautious figure. TASK-89 had found the same
 on captions taken from pilot images.
+
+A new seed alone produces the jitter, and the jitter also appears without one.
+`analysis/fixed_seed_check.py` (TASK-112) ran Flux2Klein + Gemma4 with one seed
+held at every step, which makes the loop a deterministic map. Its jitter is
+0.034--0.038, against 0.041--0.044 for the follow-up's fresh-seed runs of the
+same prompts, so about four-fifths of it remains. That is one network and six
+runs. A redrawn image differs in detail whether the seed changed or only the
+caption did, so the name describes what the part does and leaves its source
+open.
 
 The redraws show two more things. Five of the 528 gave the very caption the
 run had produced, all five with Moondream3. In the Flux2Dev cells, 28 of the
@@ -116,7 +125,7 @@ and none of it carries forward.
 ### A run moves away from its twin and then nearly stops
 
 Twins start from the same prompt, so the distance between them is what each
-run's own history has added. Less the noise, it is 0.16 over the first ten
+run's own history has added. Less the jitter, it is 0.16 over the first ten
 states and 0.36 over the last twenty. Most of that opens early. Over the last
 fifty states the twin distance is still rising, by 0.034 per hundred states on
 average. In fourteen of the sixteen networks the interval on that slope
@@ -163,7 +172,7 @@ include Flux2Dev or JoyCaption.
 
 ### Within a run, displacement is still growing
 
-Late in a run, two of its states 70 apart are 0.175 apart, which less the noise
+Late in a run, two of its states 70 apart are 0.175 apart, which less the jitter
 is 0.14 of accumulated displacement. In all sixteen networks it is still
 growing at the longest separations the run allows. The accumulated displacement
 at separations of 60--74 is 1.27--1.59 times what it is at 30--44. A plateau
@@ -205,7 +214,7 @@ there early on. After that, each run's movement is its own.
 
 The averages cover runs that behave very differently. Compare a run's mean
 position over states 75--79 with its mean over its last five. By that measure
-43 of the 640 runs have not moved beyond what noise alone would put between
+43 of the 640 runs have not moved beyond what jitter alone would put between
 two such means. Another 167 have moved more than a third of the stranger
 distance. ZImageTurbo has the most runs that stay put (27 of its 160) and
 SD35Medium the most that travel (67 of its 160).
@@ -236,15 +245,15 @@ panel:
 
 | Quantity | Range over networks | Generator | Captioner | Both together |
 | --- | --- | --- | --- | --- |
-| seed noise | 0.022--0.050 | 19% | 75% | 6% |
+| jitter | 0.022--0.050 | 19% | 75% | 6% |
 | what accumulates per step | 0.005--0.013 | 78% | 12% | 11% |
 | a run's own offset at the end | 0.28--0.45 | 31% | 18% | 51% |
 | memory at the end | 0.08--0.48 | 28% | 22% | 50% |
 
-The captioner sets the noise: 0.046 with Gemma4, 0.027 with Moondream3. The
+The captioner sets the jitter: 0.046 with Gemma4, 0.027 with Moondream3. The
 generator sets how much of a step is kept: 0.012 with SD35Medium, 0.006 with
 ZImageTurbo. Those two shares are well determined. Resampling prompts leaves
-the captioner with 64--81% of the noise and the generator with 59--84% of what
+the captioner with 64--81% of the jitter and the generator with 59--84% of what
 is kept.
 
 Memory and offset belong to the pairing more than to either model. With
@@ -257,7 +266,7 @@ Run offset and prompt gap are at the end of the run. Reached is the
 accumulated displacement at a separation of seventy states, as a share of the
 run offset. Static and mobile count runs out of 40.
 
-| Network | Step | Noise share | Accumulates per step | Run offset | Prompt gap | Memory (95% interval) | Reached | Static | Mobile |
+| Network | Step | Jitter share | Accumulates per step | Run offset | Prompt gap | Memory (95% interval) | Reached | Static | Mobile |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Flux2Dev + Gemma4 | 0.053 | 0.85 | 0.008 | 0.45 | 0.04 | 0.08 (-0.04--0.19) | 37% | 1 | 15 |
 | Flux2Dev + JoyCaption | 0.041 | 0.84 | 0.006 | 0.31 | 0.21 | 0.40 (0.31--0.48) | 41% | 1 | 8 |
@@ -309,7 +318,7 @@ doing.
 Watching the runs, the description accounts for:
 
 - captions and images that change at every step without the run going anywhere
-  (the noise)
+  (the jitter)
 - a run that is still recognisably about its prompt after 300 invocations (the
   prompt gap)
 - two runs of a prompt that end up as different pictures of related things (the
@@ -343,7 +352,7 @@ one, and the two prompts ("yeah" and "nah") have no content. So it shows what
 a loop of this kind can do over a long horizon, and says nothing about the
 panel's own figures.
 
-| Network | Exact repeats | Noise share | Reached at 150 | Reached at 1,250 |
+| Network | Exact repeats | Jitter share | Reached at 150 | Reached at 1,250 |
 | --- | --- | --- | --- | --- |
 | FluxSchnell + BLIP2 | 53% | 59% | 46% | 86% |
 | FluxSchnell + Moondream | 30% | 65% | 36% | 79% |
@@ -351,7 +360,7 @@ panel's own figures.
 | SDXLTurbo + Moondream | 2% | 73% | 96% | 98% |
 
 Reached is a run's accumulated displacement as a share of the distance to
-another run of the same prompt, both less the noise.
+another run of the same prompt, both less the jitter.
 
 ![Displacement within a run over 1,250 text states](../../analysis/drift_memory/long_run.png)
 
@@ -359,7 +368,7 @@ In all four networks a single run's displacement climbs to the distance between
 independent runs, so a run does not keep a region of its own for ever. How
 long the climb takes varies by more than an order of magnitude. SDXLTurbo +
 Moondream is there within 200 text states, and the two FluxSchnell networks
-are still short of it at 1,250. A step is again mostly noise that the next
+are still short of it at 1,250. A step is again mostly jitter that the next
 step takes back, 59--73% here.
 
 One network converges. In SDXLTurbo + BLIP2 the distance between runs falls
@@ -440,7 +449,7 @@ not support. With every caption re-embedded by BGE-M3
 Memory still falls after state 400 in all six, at 0.00--0.08 per doubling, so
 the fall is robust and its attribution to strangers converging in four
 networks is not. The other claims checked hold under both embedders: memory
-falls, seed noise is most of a step, displacement grows more slowly than a
+falls, jitter is most of a step, displacement grows more slowly than a
 random walk's and slows with age, and the two embedders rank the networks and
 the prompts alike (Spearman 0.9 or more for memory at the end of a run).
 
@@ -460,7 +469,7 @@ in Flux2Klein + Gemma4.
 Displacement is measured from state 150 on, past the panel's horizon, out to
 a separation of 500 states. The ceiling it is set against is the distance from
 one run at a state to one of its twins 500 states later, over the same pairs
-of states. At a separation of 500, a run's displacement less the noise is
+of states. At a separation of 500, a run's displacement less the jitter is
 42--65% of that ceiling. In no network and in no resample does it reach 90%.
 
 | Network | Reached at 70 | at 150 | at 300 | at 500 (95% interval) | Per doubling of separation | Projected to reach 90% |
@@ -548,9 +557,9 @@ on any of them. Memory at 150 is 0.41 in both for Flux2Klein + Gemma4, and
 otherwise differs by 0.04--0.16 in either direction. The panel had one pair of
 runs per prompt, which is noisy enough to account for that.
 
-Step size and seed noise agree in the Gemma4 networks and not in all of the
+Step size and jitter agree in the Gemma4 networks and not in all of the
 Moondream3 ones. In Flux2Klein + Moondream3 the panel's step is 0.027 against
-the follow-up's 0.037 (p = 0.001, noise p = 0.001). In SD35Medium + Moondream3
+the follow-up's 0.037 (p = 0.001, jitter p = 0.001). In SD35Medium + Moondream3
 the panel's is higher, 0.061 against 0.050 (p = 0.02). In ZImageTurbo +
 Moondream3 it is higher by 0.009, which is within chance (p = 0.1). Checked and ruled
 out: the code that generates and captions is unchanged between the two
@@ -609,5 +618,5 @@ not shared.
 
 RQ2 asked whether the captioner dominates the generator. For where a caption
 ends up, neither dominates once the captioner's way of writing is set aside.
-For how it moves, the captioner sets the noise and the generator sets what is
+For how it moves, the captioner sets the jitter and the generator sets what is
 kept.
