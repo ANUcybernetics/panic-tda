@@ -4,8 +4,8 @@ title: 'TDA keep/kill pilot: does topology add anything beyond symbolic dynamics
 status: Done
 assignee:
   - sungyeon-hong
-created_date: '2026-07-10 00:51'
-updated_date: '2026-11-19 12:00'
+created_date: '2026-07-10T00:51:00Z'
+updated_date: '2026-12-08T22:07:53Z'
 labels:
   - analysis
   - paper
@@ -59,4 +59,6 @@ LOOP ANATOMY 2026-11-05, analysis/loop_anatomy.py -> analysis/loop_anatomy_01a10
 - Method note for whoever reads this next: the first examples pulled out were ranked by span per hop, which selects the degenerate cycles (seven windows all saying "a large tree engulfed in flames") and overstates the case. loop_anatomy.py picks its examples near the median instead. The population numbers, not the examples, are what the conclusion rests on.
 
 DECISION 2026-11-19 (Ben and Sungyeon): killed, as recommended. Persistent homology, Rips and sliding-window both, leaves the headline analyses; the rationale for the methods discussion is in backlog/docs/tda-keep-kill.md. Local intrinsic dimension, clumpiness and returns to an earlier caption are reported directly as distance statistics. AC#3: the persistence-diagram stage is out of the experiment pipeline and opt-in through `mix experiment.diagrams <id-prefix>` (Engine.compute_persistence_diagrams/2).
+
+PRUNED 2026-12-09 (evergreen notes policy). backlog/docs/tda-keep-kill.md and analysis/{tda_keep_kill,sliding_window,loop_anatomy}.py with their JSON and parquet outputs are deleted; last present at commit ca6d833. The kill rests on the panel (150 states) and the long follow-up (1,000 states) under Qwen3Embed: Rips diagrams on a run's states are predicted by distance statistics and show fewer loops than a drift-matched null; sliding-window bars beat that null in about 30% of runs at 1,000 states but are made of rewordings of one settled caption. Reopen if a run is found to cycle through distinct scenes, which a count on distances would show first. mix experiment.diagrams still computes diagrams on request. One positive lead is carried to TASK-117: runs return to a near-verbatim earlier caption after moving away (at 1,000 states 0.66 of Gemma4 runs and 0.13 of Moondream3 runs beat the null), counted on distances against a Gaussian null that overstates excursions, so the size is not settled.
 <!-- SECTION:NOTES:END -->

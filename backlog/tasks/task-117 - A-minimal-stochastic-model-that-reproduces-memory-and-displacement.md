@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T10:37:04Z'
+updated_date: '2026-12-08T22:07:45Z'
 labels:
   - analysis
   - paper
@@ -72,4 +72,6 @@ WHAT THIS DOES TO THE CANDIDATES. A sum of AR(1) parts and a fixed mixture of ra
 NEXT, for AC#1-2: write the confined waiting model down (waiting-time tail, jump size, size of the region); read the waiting-time distribution from runs of consecutive still states; check that one tail exponent gives both the lag exponent and the ageing exponent; fit on the panel and score on the follow-up as above.
 
 FOR TASK-113. Runs of 150 states do not fix the ageing exponent. An arm that is to be read through the model needs runs longer than 150 states (the fits separate over ages 100-400), or the arms are compared on early quantities only.
+
+LEAD FROM TASK-77 (2026-12-09, its note and scripts now deleted; last at commit ca6d833). Runs return to a near-verbatim earlier caption after moving away: in the follow-up at 1,000 states 0.66 of Gemma4 runs and 0.13 of Moondream3 runs beat a drift-matched Gaussian null on 'return after excursion' (panel at 150 states: 0.13 of runs overall). The null overstates excursions, so the size is not settled; a null built from the runs' own steps is the test. It bears on the wait models: a jump to a fresh place never returns, so returns would mean a run has a limited set of places.
 <!-- SECTION:NOTES:END -->

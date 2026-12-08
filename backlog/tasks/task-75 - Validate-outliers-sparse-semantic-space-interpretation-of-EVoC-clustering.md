@@ -4,8 +4,8 @@ title: Validate 'outliers = sparse semantic space' interpretation of EVoC cluste
 status: Done
 assignee:
   - '@claude'
-created_date: '2026-07-10 00:50'
-updated_date: '2026-09-05 05:36'
+created_date: '2026-07-10T00:50:00Z'
+updated_date: '2026-12-08T22:07:01Z'
 labels:
   - analysis
   - paper
@@ -39,4 +39,6 @@ AC#2 sweep: outlier share is 26-45% across base_min_cluster_size 5-1500 and nois
 AC#3 length: outlier rate 0.38-0.48 per captioner with no ordering by verbosity, flat within each captioner across its length terciles; logistic fit on density + length + captioner predicts no better than the majority class.
 
 AC#4 summary: the sparsity interpretation does not survive. The decisive part is temporal: 46% of outlier steps are run tails that never re-enter a cluster (median 19 steps) and 29% are runs never labelled at all; genuine transits between clusters are 10% and short. Outlier rate RISES along the trajectory (0.33 to 0.45). The outlier set is one connected region of the 15-NN graph (94% of outlier neighbours are outliers; 93% of outlier points in components visited by 5+ runs) of ordinary density that runs settle into. 'Time in transit' is not an observable EVoC labels can supply, and TASK-76 cannot milestone outliers as transit; it needs a state definition that assigns every point (note added there).
+
+PRUNED 2026-12-09 (evergreen notes policy). backlog/docs/outlier-sparsity.md, analysis/outlier_sparsity.{py,json} and analysis/outlier_sparsity/ are deleted; last present at commit ca6d833. The kill rests on EVoC labels over the 147,193 Qwen3Embed vectors of the pre-panel experiments: outliers are as dense as clustered points, the outlier set changes wholesale with the hyperparameters, and three quarters of outlier time is runs that end there. Reopen only if an analysis needs cluster labels again; none does.
 <!-- SECTION:NOTES:END -->

@@ -5,8 +5,8 @@ title: >-
   analysis
 status: Done
 assignee: []
-created_date: '2026-04-24 10:00'
-updated_date: '2026-09-04 00:49'
+created_date: '2026-04-24T10:00:00Z'
+updated_date: '2026-12-08T22:07:06Z'
 labels: []
 dependencies: []
 priority: high
@@ -143,4 +143,6 @@ Ben, 2026-09-04: FTLE is being removed from the analysis outright --- it does no
 Corroborating evidence from the caption pilot (TASK-85, fresh data on a network this task never looked at, Flux2Klein+Gemma3n, 2026-09-02): median r-squared 0.46 across the 20 prompts, with several exponents coming out negative. That reproduces exactly the weak-fit finding recorded above on the penguin_campfire and pilot_3cat analyses, on independent data, which is about as clean a confirmation as the original diagnosis could get. The bounded-distance explanation stands: L2-normalised embeddings live on the unit sphere, pairwise distances are capped at 2, and nothing can grow exponentially for long enough to fit.
 
 Closed 2026-09-04: answered in the negative. Ben decided FTLE is removed from the analysis rather than replaced with a bounded-space alternative, so the evaluation this task proposed is moot. The Lyapunov stage, resource, type, Python bridge, both analyse.* tasks and the 846 stored rows are gone; the pipeline is now three stages.
+
+PRUNED 2026-12-09 (evergreen notes policy). The FTLE reports analysis/penguin_campfire/ and analysis/pilot_3cat/, and the overlays in analysis/comparison/, are deleted; last present at commit ca6d833. The FTLE passage in backlog/docs/caption-length-by-i2t-model.md is removed: that comparison was made on mean-pooled vectors (TASK-96) and never recomputed.
 <!-- SECTION:NOTES:END -->

@@ -4,8 +4,8 @@ title: 'Design and run the long follow-up: is a prompt ever forgotten?'
 status: Done
 assignee:
   - '@claude'
-created_date: 2026-10-04 07:19
-updated_date: '2026-10-27T03:55:00Z'
+created_date: '2026-10-04T07:19:00Z'
+updated_date: '2026-12-08T22:07:05Z'
 labels:
   - experiment
   - paper
@@ -90,6 +90,8 @@ Also done while the run goes: analysis/panel_regenerate.py takes its targets by 
 The path the resumed run takes at the end of a cell was rehearsed too, since it now runs under experiment.resume: EmbeddingsStage.resume and PdStage.resume from nothing, on one run of 1,000 text states. Both passed (embedding 0.4 s with the dummy model, diagram 42 s). What remains unrehearsed is Qwen3Embed itself on 1,000 real captions a run, which needs the GPU the run is using; from the panel's 0.04 s a caption it should take about 40 s against a limit of 1,000.
 
 AUDIT 2026-10-27 (AC#3). The run completed 24 Oct 17:45 AEDT after six resumes (4 Oct restart for d2143d5; out-of-memory kills of host RAM on 13, 15 and 21 Oct, each taking the 46-60 GB model process while another job made the allocation; a stop on 20 Oct; a reboot on 23 Oct that loaded NVIDIA driver 580.196 for ZImageTurbo + Gemma4 steps 1,388-1,999). panel_audit.py over every image, caption, seed, embedding and the log (analysis/follow_up_audit.json): no split, stalled or retried step, no decode failure, no pure black image, no empty or refused caption, every embedding unit length. panel_regenerate.py on the steps either side of each interruption plus two flat images (analysis/follow_up_regenerate.json): 30 images at 0.7-4.8 levels from stored at the same seed against 5.5-106 at another, 160 of 160 captions identical, 3,000 embeddings at cosine 1.0, almost all on the newer driver. Write-up: backlog/docs/follow-up-audit.md. Unit instance disabled.
+
+PRUNED 2026-12-09 (evergreen notes policy). backlog/docs/long-follow-up-design.md, analysis/follow_up_design.{py,json} and analysis/follow_up_design/ are deleted; last present at commit ca6d833. They were the design study for experiment 01a10613 (which cells, how many prompts and runs, the cost). The experiment has run; its data is checked in backlog/docs/follow-up-audit.md and read in backlog/docs/drift-and-memory.md.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

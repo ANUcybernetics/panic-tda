@@ -3,8 +3,8 @@ id: TASK-89
 title: Decompose each loop step into deterministic drift and generator sampling noise
 status: Done
 assignee: []
-created_date: '2026-09-03 23:29'
-updated_date: '2026-09-05 05:05'
+created_date: '2026-09-03T23:29:00Z'
+updated_date: '2026-12-08T22:07:03Z'
 labels:
   - analysis
   - paper
@@ -184,4 +184,6 @@ Drift exceeds the Bland-Altman minimal detectable change for 0 of 8 captions on
 all four generators, so no individual step is distinguishable from noise, while
 mean drift is about twice 1.96 x SEM over 16 seeds. Both belong in the paper:
 the drift is real in aggregate and unattributable step by step.
+
+PRUNED 2026-12-09 (evergreen notes policy). analysis/step_decomposition.{py,json} and analysis/step_vs_stationary.{py,json} are deleted; last present at commit ca6d833. They measured the noise share of a step on the pre-panel 200-step runs and on pilot captions. TASK-103 re-measured it on the panel's own trajectories (jitter, analysis/drift_memory.py and analysis/seed_resample.py), and those are the figures in use. analysis/captioner_noise.py stays as decision-02's evidence.
 <!-- SECTION:NOTES:END -->
