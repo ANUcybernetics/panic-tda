@@ -169,6 +169,29 @@ script and its tracked output. Lock each script's dependencies with
 automatically, and without it the resolved versions float per machine. Scripts
 that need the GPU models run inside the Snex venv instead and carry no header.
 
+## Research notes
+
+`backlog/docs/` and the paper skeleton
+(`~/projects/research-papers/typst/semantic-dynamics-2026/`) state only what is
+currently true. When a result changes, edit the note that owns it in place;
+never append a correction below the old claim.
+
+When an analysis is ruled out:
+
+- record the finding in its backlog task, with what the finding rested on, so it
+  can be reopened if that changes
+- add one row to "Ruled out" in `backlog/docs/research-programme.md`: the
+  reason, the task and the last commit that held the note
+- delete the note, its script and its JSON, and remove it from the paper
+  skeleton
+
+Each figure belongs to one note and is quoted from the JSON beside its script.
+Other notes and the paper link to that note instead of restating the figure.
+Engineering records (`model-optimisation-log.md`, `ash-sql-cast-issue.md`) are
+exempt.
+
+Put durable project guidance in this file, not in agent memory.
+
 <!-- usage-rules-start -->
 <!-- ash-start -->
 
