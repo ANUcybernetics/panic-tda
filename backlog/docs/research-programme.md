@@ -102,7 +102,7 @@ TASK-103 reads it off distances between embeddings, with no clustering.
 
 TASK-104 ran six of the panel's networks to 1,000 text states, five prompts by
 eight runs (experiment `01a10613`, `follow-up-audit.md`). TASK-105 read it the
-same way (`drift-and-memory.md`, "What the long follow-up shows").
+same way (`drift-and-memory.md`).
 
 - No prompt is forgotten. Averaged over the six networks memory is 0.39 at
   state 150 and 0.25 (0.21--0.30) at 1,000, still falling by about 0.05 per

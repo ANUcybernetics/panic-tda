@@ -1,20 +1,26 @@
 # How the loop moves: jitter, a run's own offset, and what the prompt fixes
 
-Written 2026-10-04 for TASK-103, on TASK-90's panel (experiment `01a09e21`: 16
-networks, 20 prompts, two runs per prompt, 150 text states per run). Measured
-with `analysis/drift_memory.py` and `analysis/seed_resample.py`; the numbers
-are in the JSON beside each and the figures in `analysis/drift_memory/`.
-`panel-audit.md` is the check that the data underneath is sound.
+The description of the two experiments, read off distances between caption
+embeddings. The panel (experiment `01a09e21`, TASK-90) is 16 networks, 20
+prompts, two runs per prompt and 150 text states per run. The long follow-up
+(experiment `01a10613`, TASK-104) is six of those networks (Flux2Klein,
+SD35Medium and ZImageTurbo, each with Moondream3 and Gemma4), five of the
+prompts, eight runs per prompt and 1,000 text states per run. `panel-audit.md`
+and `follow-up-audit.md` are the checks that the data underneath is sound, and
+`checks-on-the-distances.md` is the check that the results do not depend on the
+embedder.
 
-The long follow-up (experiment `01a10613`, TASK-105) runs six of the networks
-to 1,000 text states with eight runs per prompt. It is read the same way in
-"What the long follow-up shows" below, which settles some of what the panel
-left open.
+| Data | Script | Numbers | Figures |
+| --- | --- | --- | --- |
+| the panel | `analysis/drift_memory.py` | `analysis/drift_memory.json` | `analysis/drift_memory/` |
+| late steps redrawn at new seeds | `analysis/seed_resample.py` | `analysis/seed_resample.json` | |
+| the follow-up | `analysis/long_follow_up.py` | `analysis/long_follow_up.json` | `analysis/long_follow_up/` |
+| the 5,000-invocation runs of April 2025 | `analysis/long_run_drift.py` | `analysis/long_run_drift.json` | `analysis/drift_memory/long_run.png` |
 
-This replaces the Markov state model (TASK-76). The panel has no states that
-runs both share and cross, so there was nothing for a transition matrix to
-count. The brief for what replaces it was the simplest formalism that explains
-what the runs are seen to do.
+Intervals on the panel resample the twenty prompts, with the same resample
+applied to every network. Intervals on the follow-up resample runs within each
+prompt, so they hold for its five prompts and say nothing about prompts in
+general.
 
 ## The description
 
@@ -80,16 +86,11 @@ are between runs at the same text state, in bins of ten states.
 | accumulated displacement | semivariogram less the nugget | `D(k)` less the jitter |
 | shared movement | cross-variogram between twins | distance from one twin early to the other twin late, less the mean of the twin distances at the two times |
 
-Intervals resample the twenty prompts, with the same resample applied to every
-network.
+## A step is four-fifths jitter
 
-## What the panel shows
-
-### A step is four-fifths jitter
-
-The mean distance between consecutive captions late in a run is 0.042. Suppose
-a caption is a slow part moving by independent increments, plus a part that is
-fresh at every step. Then one step is `w/2 + s` and two steps are `w + s`. The
+The mean distance between consecutive captions late in a panel run is 0.042.
+Suppose a caption is a slow part moving by independent increments, plus a part
+that is fresh at every step. Then one step is `w/2 + s` and two steps are `w + s`. The
 fresh part `s`, the jitter, is twice the one-step distance less the two-step
 distance. That comes to 0.034, which is 80% of a step. In every one of the
 sixteen networks it is between 73% and 87%. What accumulates is 0.008 per step.
@@ -101,8 +102,7 @@ part, two redraws of one caption should sit as far apart as two steps of the
 stored run. They do: 0.049 against 0.052, a difference whose interval includes
 zero (-0.006 to 0.002). Read off the redraws, the jitter at that step is 0.041
 of a 0.045 step, which is 91% (84--97%). The chain's own estimate at the same
-step is 85%. So four-fifths is the cautious figure. TASK-89 had found the same
-on captions taken from pilot images.
+step is 85%. So four-fifths is the cautious figure.
 
 A new seed alone produces the jitter, and the jitter also appears without one.
 `analysis/fixed_seed_check.py` (TASK-112) ran Flux2Klein + Gemma4 with one seed
@@ -122,60 +122,122 @@ This is why the runs look busier than they are. Most of the difference between
 one caption and the next is detail that the generator redraws at every step,
 and none of it carries forward.
 
-### A run moves away from its twin and then nearly stops
+## A run moves away from its twin, and memory falls slowly
 
 Twins start from the same prompt, so the distance between them is what each
-run's own history has added. Less the jitter, it is 0.16 over the first ten
-states and 0.36 over the last twenty. Most of that opens early. Over the last
-fifty states the twin distance is still rising, by 0.034 per hundred states on
-average. In fourteen of the sixteen networks the interval on that slope
-includes zero.
+run's own history has added. In the panel, less the jitter, it is 0.16 over the
+first ten states and 0.36 over the last twenty. Most of that opens early. Over
+the last fifty states the twin distance is still rising, by 0.034 per hundred
+states on average, and in fourteen of the sixteen networks the interval on that
+slope includes zero.
 
-### The prompt still fixes a third of where a run sits
-
-Memory falls from 0.71 to 0.35 and the fall has almost stopped: 0.36 at states
-110--129, 0.35 at 130--149. At the rate of the last fifty states, the twins
-would reach the stranger distance after about another 570 text states. The
-rate has been falling throughout, so 570 is a lower bound on any horizon that
-would show a prompt forgotten.
-
-Networks differ. Fourteen of them end between 0.25 and 0.48. Two have nearly
-lost the prompt: Flux2Dev + Gemma4 at 0.08, whose interval includes zero, and
-SD35Medium + Moondream3 at 0.13.
+Memory in the panel falls from 0.71 to 0.35. Fourteen networks end between 0.25
+and 0.48. Two have nearly lost the prompt: Flux2Dev + Gemma4 at 0.08, whose
+interval includes zero, and SD35Medium + Moondream3 at 0.13.
 
 ![Twin and stranger distance over time, by network](../../analysis/drift_memory/memory.png)
 
-Prompts differ by more than networks do. Averaged over the networks, memory at the end is 0.64 for
-"a red apple on a wooden table". For "a city slowly turning into a forest" it
-is 0.12. Single objects are at the top, and the abstraction and the
-transformation are at the bottom. The middle is not all where one would guess:
-"a man standing in a doorway" is fifth from last.
+The follow-up carries six networks on to 1,000 text states. Averaged over the
+six, memory is 0.53 over the first hundred text states, 0.39 over the second,
+and 0.25 (0.21--0.30) over the last. The twin distance rises from 0.29 to 0.43
+while the stranger distance falls from 0.59 to 0.57. The fall slows with every
+hundred states but has not stopped: over states 400--1,000 memory still loses
+about 0.05 per doubling of the run's length.
 
-<!-- TODO(write-up): recheck the panel's per-prompt memory and ranks against `analysis/drift_memory.json` (`prompts.by_prompt`) -->
+![Twin and stranger distance over 1,000 text states, by network](../../analysis/long_follow_up/memory.png)
+
+Three courses were fixed before the follow-up ran. The fastest, at the rate of
+the panel's last fifty states, would have brought twins to the stranger distance
+by state 840, and in no network has that happened. The other two were memory
+staying at its level and memory keeping its logarithmic course to about 0.16.
+The six cells end between those two, at 0.25 from 0.39 at state 150.
+
+Memory falls because twins keep separating, because strangers converge, or
+both. Each network is judged on its rate per doubling over states 400--1,000.
+The rate is said to show memory still falling if its interval is below zero.
+It is said to show a level if the interval includes zero and the rate is
+slower than the network's own over states 150--400. Otherwise the follow-up
+cannot yet tell the two apart.
+
+| Network | Memory at 150 | Memory at the end (95% interval) | Per doubling, states 400--1,000 | Result | Twins per doubling, 400--1,000 | Strangers, end over start |
+| --- | --- | --- | --- | --- | --- | --- |
+| Flux2Klein + Gemma4 | 0.41 | 0.23 (0.14--0.32) | -0.090 (-0.169 to -0.010) | keeps falling | +0.070 | 0.98 (0.93--1.03) |
+| Flux2Klein + Moondream3 | 0.37 | 0.26 (0.18--0.34) | -0.020 (-0.068 to 0.028) | cannot yet be told | +0.003 | 0.93 (0.89--0.97) |
+| SD35Medium + Gemma4 | 0.27 | 0.19 (0.07--0.33) | -0.033 (-0.099 to 0.025) | cannot yet be told | +0.012 | 0.92 (0.85--0.98) |
+| SD35Medium + Moondream3 | 0.32 | 0.12 (0.07--0.18) | -0.076 (-0.158 to 0.010) | cannot yet be told | +0.018 | 0.92 (0.87--0.96) |
+| ZImageTurbo + Gemma4 | 0.46 | 0.27 (0.17--0.38) | -0.067 (-0.133 to -0.009) | keeps falling | +0.034 | 0.97 (0.93--1.01) |
+| ZImageTurbo + Moondream3 | 0.48 | 0.44 (0.36--0.52) | -0.007 (-0.064 to 0.044) | cannot yet be told | +0.004 | 0.95 (0.92--0.99) |
+
+Memory at the end is the mean over states 900--999. In no network does its
+interval reach zero, so no network has forgotten its prompts.
+
+The two Gemma4 networks with falling memory are the two in which twins are
+still separating. On the course of their last 600 states, memory reaches zero
+near state 5,900 in Flux2Klein + Gemma4 and near state 17,000 in ZImageTurbo +
+Gemma4. In the other four, twins have stopped separating as far as the data
+can tell: under 0.02 per doubling, against 0.03--0.05 over the panel's
+horizon. What memory loses there it loses because strangers converge. In none
+of the six can a level be told from a slow fall. A rate per doubling over 1.3
+doublings has an interval 0.10--0.17 wide, which covers both none and the
+rate the network was falling at before.
+
+## Prompts differ by more than networks do
+
+Averaged over the panel's networks, memory at the end is 0.64 for "a red apple
+on a wooden table". For "a city slowly turning into a forest" it is 0.12. Single
+objects are at the top, and the abstraction and the transformation are at the
+bottom. The middle is not all where one would guess: "a man standing in a
+doorway" is fifth from last.
 
 Across the 320 prompt-and-network pairs, the prompt accounts for 18% of the
-variation in end-of-run twin distance and the network for 10%. The rest
-belongs to the pair itself, which is a single twin distance and therefore
-noisy.
+variation in end-of-run twin distance and the network for 10%. The rest belongs
+to the pair itself, which is a single twin distance and therefore noisy.
 
 ![Memory after 150 text states, by prompt](../../analysis/drift_memory/prompts.png)
 
-### Runs from different prompts do not converge
+The order does not hold to 1,000 states. Averaged over the follow-up's six
+networks, memory at the end is 0.33 for the red apple, 0.29 for the man in the
+doorway, 0.28 for the firefighters, 0.25 for the city turning into a forest and
+0.10 for the train station. At 150 states in the panel, over all 16 networks,
+these five ranked apple, firefighters, train station, doorway, city (0.64, 0.52,
+0.40, 0.24, 0.12). The city had already fallen to 0.25 by state 150 in the six
+networks and has not moved since. The train station was at 0.35 at state 150 and
+is the one prompt still falling steadily
+(`analysis/long_follow_up/prompts.png`). Within a network a single prompt ranges
+widely: firefighters end at 0.86 in ZImageTurbo + Moondream3 and 0.00 in
+Flux2Klein + Gemma4.
 
-The stranger distance falls from 0.612 to 0.585 over a run, a 4% drop. In
-eleven networks the interval on that change includes no change at all. The
-other five are three of the four Flux2Dev networks and three of the four
-JoyCaption ones, one network being both. Each is down 6--8%.
+<!-- TODO(write-up): recheck the per-prompt memory and ranks against `analysis/drift_memory.json` (`prompts.by_prompt`) and `analysis/long_follow_up.json` -->
+
+## A few runs from different prompts arrive at a common place
+
+In the panel the stranger distance falls from 0.612 to 0.585 over a run, a 4%
+drop. In eleven networks the interval on that change includes no change at all.
+The other five are three of the four Flux2Dev networks and three of the four
+JoyCaption ones, one network being both. Each is down 6--8%. In the follow-up it
+falls 5--8% over 1,000 states in four of the six networks, all with intervals
+that exclude no change, and in neither of the other two can the change be told
+from none.
 
 This is the test of the claim that these loops converge on generic motifs
-whatever they start from (Hintze et al., Patterns 2025). At 150 text states
-the panel shows at most the beginning of that, and only in networks that
-include Flux2Dev or JoyCaption.
+whatever they start from (Hintze et al., Patterns 2025), and the fall is not
+prompts drifting together as a body. A second embedder does not show it: under
+BGE-M3 the follow-up's stranger distance ends at 0.96--1.05 of where it starts.
+A judge who reads the captions finds that under 1% of pairs of runs of different
+prompts share a subject or a setting early and 8% do late, while the median pair
+does not change. One pair of runs from different prompts ends at the same scene.
+`checks-on-the-distances.md` has both checks and their figures.
 
-### Within a run, displacement is still growing
+Memory still falls after state 400 in all six networks under BGE-M3, at
+0.00--0.08 per doubling. So the fall in memory holds under both embedders, and
+its attribution to strangers converging in four networks does not.
 
-Late in a run, two of its states 70 apart are 0.175 apart, which less the jitter
-is 0.14 of accumulated displacement. In all sixteen networks it is still
+<!-- TODO(write-up): recheck the convergence figures against `analysis/embedder_robustness.json` and `analysis/judged_similarity.json`, and replace the model judge's scores with people's when TASK-118 has them -->
+
+## Within a run, displacement grows slowly and slows with age
+
+Late in a panel run, two of its states 70 apart are 0.175 apart, which less the
+jitter is 0.14 of accumulated displacement. In all sixteen networks it is still
 growing at the longest separations the run allows. The accumulated displacement
 at separations of 60--74 is 1.27--1.59 times what it is at 30--44. A plateau
 would give 1 and a random walk 1.8.
@@ -183,49 +245,120 @@ would give 1 and a random walk 1.8.
 If a run stays inside the region its prompt gives it, the ceiling on this
 displacement is the run's own offset. Two states of one run, once they share
 nothing but the prompt, are in the position of two independent runs of that
-prompt. Against that ceiling the runs have covered 39% in seventy states
+prompt. Against that ceiling the panel's runs have covered 39% in seventy states
 (23--59% by network).
-
-Were the approach exponential, it would have a time constant of about 145 text
-states, 80 to 260 by network. It is not exponential, since movement is faster
-early in a run than late. The figure says only that the slow part of a run
-takes about the run's own length to play out. Whether the displacement does
-level off at the twin distance is what 150 states cannot show. The old
-5,000-invocation runs, below, are long enough to see it happen.
 
 ![Distance between two states of one run, by network](../../analysis/drift_memory/displacement.png)
 
-Movement slows as a run ages. Two states 25 apart are 0.186 apart when the
-first of them falls in the first 25 states of a run. For each later block of 25
-the figure is 0.141, 0.126, 0.116 and 0.106. The settled figures above are
-taken from state 75 on for that reason.
+In the follow-up, displacement is measured from state 150 on, out to a
+separation of 500 states. The ceiling it is set against is the distance from one
+run at a state to one of its twins 500 states later, over the same pairs of
+states. At a separation of 500, a run's displacement less the jitter is 42--65%
+of that ceiling. In no network and in no resample does it reach 90%.
 
-### Twins move together early and separately late
+| Network | Reached at 70 | at 150 | at 300 | at 500 (95% interval) | Per doubling of separation | Projected to reach 90% |
+| --- | --- | --- | --- | --- | --- | --- |
+| Flux2Klein + Gemma4 | 19% | 30% | 45% | 59% (49--69%) | 0.16 | 1,900 (1,100--4,700) |
+| Flux2Klein + Moondream3 | 23% | 34% | 47% | 59% (50--68%) | 0.14 | 2,400 (1,300--5,900) |
+| SD35Medium + Gemma4 | 20% | 29% | 41% | 52% (42--64%) | 0.13 | 4,500 (1,700--20,000) |
+| SD35Medium + Moondream3 | 27% | 38% | 52% | 65% (57--73%) | 0.15 | 1,800 (1,100--3,400) |
+| ZImageTurbo + Gemma4 | 13% | 20% | 29% | 42% (32--51%) | 0.11 | 11,000 (3,700--73,000) |
+| ZImageTurbo + Moondream3 | 20% | 29% | 41% | 53% (41--65%) | 0.13 | 4,100 (1,600--24,000) |
 
-How far the two runs of a prompt move together can be measured. Take the
-distance from one twin early to the other twin late, less the mean of the twin
-distances at the two times. Over the first seventy states, 24% of a run's
-displacement is shared with its twin. By network that is 11--35%, and above
-zero in all sixteen. Between states 80 and 145 it is 4%, with an interval that
-includes zero in thirteen networks.
+The share reached has grown by a steady amount each time the separation
+doubles, from 100 states to 500. The projection carries that course on to
+90%. It is a guess at the order of magnitude: two to twenty times the run's
+length. The lower bound the data does give is 500 states in every network.
+
+![Displacement within a run against the distance to a twin at the same separation](../../analysis/long_follow_up/displacement.png)
+
+Displacement has not stopped. In the follow-up, accumulated displacement at
+separations of 400--500 is 1.31--1.47 times what it is at 200--300, against 1
+for a plateau and 1.8 for a random walk.
+
+Movement slows as a run ages. In the panel, two states 25 apart are 0.186 apart
+when the first of them falls in the first 25 states of a run. For each later
+block of 25 the figure is 0.141, 0.126, 0.116 and 0.106, which is why the
+panel's settled figures are taken from state 75 on. In the follow-up, two states
+fifty apart are 0.16--0.24 apart in the first hundred states and 0.06--0.12 in
+the last hundred. So a run slows down without stopping, inside a region it has
+not yet covered.
+
+## Twins move together early and separately late
+
+How far the two runs of a prompt move together can be measured in the panel.
+Take the distance from one twin early to the other twin late, less the mean of
+the twin distances at the two times. Over the first seventy states, 24% of a
+run's displacement is shared with its twin. By network that is 11--35%, and
+above zero in all sixteen. Between states 80 and 145 it is 4%, with an interval
+that includes zero in thirteen networks.
 
 A prompt has somewhere it goes in a given network, and both its runs head
 there early on. After that, each run's movement is its own.
 
-### The runs of a network are not alike
+## Each prompt's centre, and whether its runs share one region
 
-The averages cover runs that behave very differently. Compare a run's mean
-position over states 75--79 with its mean over its last five. By that measure
-43 of the 640 runs have not moved beyond what jitter alone would put between
-two such means. Another 167 have moved more than a third of the stranger
+In the follow-up a prompt's centre is the mean of its eight runs, over windows
+of a hundred states. It moves early and then stops. Its distance from where it
+was over the first hundred states grows to 0.05 by state 300 and 0.11 by the
+end, but from states 400--499 to the end it moves more than twice what sampling
+eight runs alone would show in only 2 of the 30 prompts and networks. The runs
+keep spreading about it, from 0.11 (states 100--199) to 0.16 (the last hundred).
+
+What sits at a centre can be read off the caption nearest it. "A red apple on a
+wooden table" centres on a single red apple in Flux2Klein + Gemma4 and in
+SD35Medium + Gemma4, and on a grid of 36 identical red apples in ZImageTurbo +
+Moondream3. "Firefighters responding to a building fire" centres on five
+firefighters in front of a fire truck in ZImageTurbo + Moondream3. In Flux2Klein
++ Gemma4 it centres on railway tracks into a sunset, which is where its memory
+of 0.00 comes from.
+
+Whether eight runs sit in one region or several is tested with SigClust (Liu
+et al., JASA 2008). The best split of the eight run means over the last
+hundred states is compared with the best split of eight draws from one
+Gaussian, whose covariance is the network's pooled spread of runs about their
+prompt's centre. 18 of the 30 prompt-and-network pairs are consistent with one
+region. The other twelve split at p < 0.05, against 1.5 expected by chance,
+and they split in two ways.
+
+- **A core and the rest**, in seven. Several runs have gone to the same place,
+  closer to each other than two consecutive captions of one run, and the rest
+  are as spread as any. Five of the eight city runs in SD35Medium + Gemma4
+  are at one spiral galaxy, and five in Flux2Klein + Gemma4 at one road
+  through evergreen trees. Six of the eight apple runs in ZImageTurbo +
+  Moondream3 are at the grid of apples. Three city runs in SD35Medium +
+  Moondream3 are on the flat yellow field the audit found. The train station
+  has a core of two or three in both SD35Medium + Moondream3 and ZImageTurbo +
+  Moondream3. In ZImageTurbo + Moondream3 all eight firefighter runs are
+  within 0.06 of each other: one place, which the test splits into two.
+- **Two regions**, in five. Both groups are as loose as an ordinary prompt's
+  runs, and the groups lie further apart than the runs within them. The
+  doorway and the train station in Flux2Klein + Moondream3, the firefighters in
+  SD35Medium + Gemma4 and in ZImageTurbo + Gemma4, and the city in ZImageTurbo
+  + Gemma4.
+
+Eight of the twelve were already split at states 400--499. So for some prompts
+the region is not one region, and a few have places that take several runs
+and keep them. Twin distance, and so memory, averages over that structure.
+
+## The runs of a network are not alike
+
+The averages cover runs that behave very differently. In the panel, compare a
+run's mean position over states 75--79 with its mean over its last five. By that
+measure 43 of the 640 runs have not moved beyond what jitter alone would put
+between two such means. Another 167 have moved more than a third of the stranger
 distance. ZImageTurbo has the most runs that stay put (27 of its 160) and
 SD35Medium the most that travel (67 of its 160).
 
-### What the generator sets and what the captioner sets
+Movement within a run is uneven too. The distance between a run's mean over five
+states and over the next five is skewed: its mean is 1.3 to 1.8 times its median
+in every network. Jumps are part of the movement.
 
-The table gives how much further apart two captions sit when they differ in
-one thing, over and above the distance between twins. That distance is 0.25
-over the first 25 states and 0.39 over the last.
+## What the generator sets and what the captioner sets
+
+The table gives how much further apart two of the panel's captions sit when they
+differ in one thing, over and above the distance between twins. That distance is
+0.25 over the first 25 states and 0.39 over the last.
 
 | Swap | First 25 states | Last 25 states |
 | --- | --- | --- |
@@ -262,7 +395,7 @@ Memory and offset belong to the pairing more than to either model. With
 sixteen networks and no replication, the intervals on those shares run from
 near zero to over a half. The panel cannot say more than that.
 
-## By network
+## The panel by network
 
 Run offset and prompt gap are at the end of the run. Reached is the
 accumulated displacement at a separation of seventy states, as a share of the
@@ -287,282 +420,7 @@ run offset. Static and mobile count runs out of 40.
 | ZImageTurbo + Moondream3 | 0.031 | 0.81 | 0.006 | 0.28 | 0.26 | 0.48 (0.34--0.61) | 38% | 9 | 8 |
 | ZImageTurbo + Qwen25VL | 0.033 | 0.79 | 0.007 | 0.36 | 0.24 | 0.40 (0.25--0.55) | 23% | 6 | 3 |
 
-## What is counted separately
-
-Two kinds of run fall outside the description, and every number above includes
-them.
-
-### Runs that freeze
-
-A caption that repeats exactly from one text state to the next is a step in
-which nothing moved at all. Late in the run that is 8.6% of steps in Flux2Dev +
-Moondream3, 5.0% in ZImageTurbo + Moondream3 and 3.3% in Flux2Klein +
-Moondream3. Everywhere else it is 1.5% or less. It goes with the captioner
-that writes the shortest captions. After state 75, 134 runs repeat a caption at least once, and three
-repeat for more than half of it.
-
-### Runs that simplify
-
-Three runs slide into a flat field of one colour: one black, two lime green,
-all with Gemma4. Seven spend a third or more of their length on images with
-almost nothing in them, such as a white-to-black gradient or a black half
-beside a red half. Five of those seven are Flux2Dev runs and five are Gemma4
-runs. `panel-audit.md` lists them and how each got there.
-
-They move the averages very little. Leaving out the prompts with such a run
-changes memory at the end by 0.02 at most in the three networks that have
-them. Flux2Dev + Gemma4 goes from 0.08 to 0.10, so its low memory is not their
-doing.
-
-## What it explains and what it does not
-
-Watching the runs, the description accounts for:
-
-- captions and images that change at every step without the run going anywhere
-  (the jitter)
-- a run that is still recognisably about its prompt after 300 invocations (the
-  prompt gap)
-- two runs of a prompt that end up as different pictures of related things (the
-  offset)
-- an apple that stays an apple while nostalgia goes anywhere (memory by prompt)
-- SD35Medium runs that keep travelling and ZImageTurbo runs that sit still
-  (what the generator keeps of a step)
-
-It does not account for:
-
-- How a run moves, as distinct from how far. A run that holds a scene for sixty
-  states and then changes it, and one that changes a little at every step, can
-  have the same displacement curve. The distance between a run's mean over five
-  states and over the next five is skewed: its mean is 1.3 to 1.8 times its
-  median in every network. Jumps are part of the movement, then, and nothing
-  here separates them from steady drift.
-- Where runs go. The Flux2Dev + Gemma4 network ends most of its runs in
-  high-contrast red and black. A person sees that at once; here it shows only
-  as the lowest memory in the panel.
-- The runs that simplify, which are counted but not predicted.
-- Anything about the images. Only captions are embedded.
-
-## What the old 5,000-invocation runs add
-
-The project has one dataset deep enough to see where the displacement curve
-goes: 128 runs of 2,500 text states from April 2025, measured the same way by
-`analysis/long_run_drift.py`. It is a different loop in every respect that
-affects the numbers. The models are older and the captions are ten to
-twenty-two words. No seeds were recorded, the embedding model is a different
-one, and the two prompts ("yeah" and "nah") have no content. So it shows what
-a loop of this kind can do over a long horizon, and says nothing about the
-panel's own figures.
-
-| Network | Exact repeats | Jitter share | Reached at 150 | Reached at 1,250 |
-| --- | --- | --- | --- | --- |
-| FluxSchnell + BLIP2 | 53% | 59% | 46% | 86% |
-| FluxSchnell + Moondream | 30% | 65% | 36% | 79% |
-| SDXLTurbo + BLIP2 | 30% | 65% | 68% | 107% |
-| SDXLTurbo + Moondream | 2% | 73% | 96% | 98% |
-
-Reached is a run's accumulated displacement as a share of the distance to
-another run of the same prompt, both less the jitter.
-
-![Displacement within a run over 1,250 text states](../../analysis/drift_memory/long_run.png)
-
-In all four networks a single run's displacement climbs to the distance between
-independent runs, so a run does not keep a region of its own for ever. How
-long the climb takes varies by more than an order of magnitude. SDXLTurbo +
-Moondream is there within 200 text states, and the two FluxSchnell networks
-are still short of it at 1,250. A step is again mostly jitter that the next
-step takes back, 59--73% here.
-
-One network converges. In SDXLTurbo + BLIP2 the distance between runs falls
-from 0.82 to 0.61 over the 2,500 states, which is the convergence the panel
-does not show at 150. It is also why that network's figure passes 100%: the
-ceiling is falling while the run moves.
-
-These runs cannot speak to prompt memory. With prompts that have no content,
-twins and strangers are the same distance apart after the first 250 states.
-
-## What the long follow-up shows
-
-TASK-104 ran the experiment the panel could not: experiment `01a10613`, six
-networks (Flux2Klein, SD35Medium and ZImageTurbo, each with Moondream3 and
-Gemma4), five prompts, eight runs of each and 1,000 text states per run
-(`follow-up-audit.md` is the check that its data is sound). `analysis/long_follow_up.py` reads it with the quantities defined
-above, and the numbers are in `analysis/long_follow_up.json` with the figures
-in `analysis/long_follow_up/`. Intervals resample runs within each prompt, so
-they hold for these five prompts and say nothing about prompts in general.
-
-### Memory keeps falling, slowly, and no prompt is forgotten
-
-Averaged over the six networks, memory is 0.53 over the first hundred text
-states, 0.39 over the second, and 0.25 (0.21--0.30) over the last. The twin
-distance rises from 0.29 to 0.43 while the stranger distance falls from 0.59
-to 0.57. The fall slows with every hundred states but has not stopped: over
-states 400--1,000 memory still loses about 0.05 per doubling of the run's
-length.
-
-![Twin and stranger distance over 1,000 text states, by network](../../analysis/long_follow_up/memory.png)
-
-The design fixed three courses in advance. The fastest, at the rate of the
-panel's last fifty states, would have brought twins to the stranger distance
-by state 840, and in no network has that happened. The other two were memory
-staying at its level and memory keeping its logarithmic course to about 0.16.
-The six cells end between those two, at 0.25 from 0.39 at state 150.
-
-Memory falls because twins keep separating, because strangers converge, or
-both. Each network is judged on its rate per doubling over states 400--1,000.
-The rate is said to show memory still falling if its interval is below zero.
-It is said to show a level if the interval includes zero and the rate is
-slower than the network's own over states 150--400. Otherwise the follow-up
-cannot yet tell the two apart.
-
-| Network | Memory at 150 | Memory at the end (95% interval) | Per doubling, states 400--1,000 | Result | Twins per doubling, 400--1,000 | Strangers, end over start |
-| --- | --- | --- | --- | --- | --- | --- |
-| Flux2Klein + Gemma4 | 0.41 | 0.23 (0.14--0.32) | -0.090 (-0.169 to -0.010) | keeps falling | +0.070 | 0.98 (0.93--1.03) |
-| Flux2Klein + Moondream3 | 0.37 | 0.26 (0.18--0.34) | -0.020 (-0.068 to 0.028) | cannot yet be told | +0.003 | 0.93 (0.89--0.97) |
-| SD35Medium + Gemma4 | 0.27 | 0.19 (0.07--0.33) | -0.033 (-0.099 to 0.025) | cannot yet be told | +0.012 | 0.92 (0.85--0.98) |
-| SD35Medium + Moondream3 | 0.32 | 0.12 (0.07--0.18) | -0.076 (-0.158 to 0.010) | cannot yet be told | +0.018 | 0.92 (0.87--0.96) |
-| ZImageTurbo + Gemma4 | 0.46 | 0.27 (0.17--0.38) | -0.067 (-0.133 to -0.009) | keeps falling | +0.034 | 0.97 (0.93--1.01) |
-| ZImageTurbo + Moondream3 | 0.48 | 0.44 (0.36--0.52) | -0.007 (-0.064 to 0.044) | cannot yet be told | +0.004 | 0.95 (0.92--0.99) |
-
-Memory at the end is the mean over states 900--999. In no network does its
-interval reach zero, so no network has forgotten its prompts.
-
-The two Gemma4 networks with falling memory are the two in which twins are
-still separating. On the course of their last 600 states, memory reaches zero
-near state 5,900 in Flux2Klein + Gemma4 and near state 17,000 in ZImageTurbo +
-Gemma4. In the other four, twins have stopped separating as far as the data
-can tell: under 0.02 per doubling, against 0.03--0.05 over the panel's
-horizon. What memory loses there it loses because strangers converge. In none
-of the six can a level be told from a slow fall. A rate per doubling over 1.3
-doublings has an interval 0.10--0.17 wide, which covers both none and the
-rate the network was falling at before.
-
-The stranger distance falls 5--8% over the run in four networks, all of them
-with intervals that exclude no change, and in neither of the other two can
-the change be told from none. The panel saw this only in networks with
-Flux2Dev or JoyCaption. At 1,000 text states, then, runs from different
-prompts do begin to converge, slowly.
-
-That convergence is the one claim in this document that a second embedder does
-not support. With every caption re-embedded by BGE-M3
-(`analysis/embedder_robustness.py`, TASK-118), the stranger distance ends at
-0.96--1.05 of where it starts and falls by over 3% in one network of the six.
-Memory still falls after state 400 in all six, at 0.00--0.08 per doubling, so
-the fall is robust and its attribution to strangers converging in four
-networks is not. The other claims checked hold under both embedders: memory
-falls, jitter is most of a step, displacement grows more slowly than a
-random walk's and slows with age, and the two embedders rank the networks and
-the prompts alike (Spearman 0.9 or more for memory at the end of a run).
-
-A judge who reads the captions also finds a small convergence, and shows what
-kind it is (`analysis/judged_similarity.py`). A language model scored 170 pairs
-of runs of different prompts, blind, once at text state 5 and once five states
-from the end, for how alike the scenes described are on a scale of 0 to 100.
-The mean rises from 7.7 to 10.8 (p = 0.0003), in the panel and in the follow-up
-alike, and the median does not move. What changes is a minority of pairs: under
-1% share a subject or a setting early, by the judge's anchors, and 8% do late.
-One pair of runs from different prompts ends at the same scene. So runs of
-different prompts do not drift together as a body. A few of them arrive at a
-common place. Both embedders' change in distance follows the judged change
-pair by pair (Spearman -0.58 and -0.52), and both rank the judged scene score
-at 0.92--0.97 within a captioner across the full range of distances. The judge
-is one model, and sixty pairs are set aside for people to score
-(`checks-on-the-distances.md`).
-
-The red apple still remembers most, but below it the panel's order has not held.
-Averaged over the six networks, memory at the end is 0.33 for the red apple,
-0.29 for the man in the doorway, 0.28 for the firefighters, 0.25 for the city
-turning into a forest and 0.10 for the train station. In the panel, over all 16
-networks, these five ranked apple, firefighters, train station, doorway, city
-(0.64, 0.52, 0.40, 0.24, 0.12), so the doorway has risen from fourth to second
-and the train station has fallen from third to last. The city had already fallen
-to 0.25 by state 150 and has not moved since. The train station was at 0.35 at
-state 150 and is the one prompt still falling steadily
-(`analysis/long_follow_up/prompts.png`). Within a network a single prompt ranges
-widely: firefighters end at 0.86 in ZImageTurbo + Moondream3 and 0.00 in
-Flux2Klein + Gemma4.
-
-<!-- TODO(write-up): recheck the panel ranks against `analysis/drift_memory.json` and the follow-up means against `analysis/long_follow_up.json` -->
-
-### A run has not covered its prompt's region by 500 states
-
-Displacement is measured from state 150 on, past the panel's horizon, out to
-a separation of 500 states. The ceiling it is set against is the distance from
-one run at a state to one of its twins 500 states later, over the same pairs
-of states. At a separation of 500, a run's displacement less the jitter is
-42--65% of that ceiling. In no network and in no resample does it reach 90%.
-
-| Network | Reached at 70 | at 150 | at 300 | at 500 (95% interval) | Per doubling of separation | Projected to reach 90% |
-| --- | --- | --- | --- | --- | --- | --- |
-| Flux2Klein + Gemma4 | 19% | 30% | 45% | 59% (49--69%) | 0.16 | 1,900 (1,100--4,700) |
-| Flux2Klein + Moondream3 | 23% | 34% | 47% | 59% (50--68%) | 0.14 | 2,400 (1,300--5,900) |
-| SD35Medium + Gemma4 | 20% | 29% | 41% | 52% (42--64%) | 0.13 | 4,500 (1,700--20,000) |
-| SD35Medium + Moondream3 | 27% | 38% | 52% | 65% (57--73%) | 0.15 | 1,800 (1,100--3,400) |
-| ZImageTurbo + Gemma4 | 13% | 20% | 29% | 42% (32--51%) | 0.11 | 11,000 (3,700--73,000) |
-| ZImageTurbo + Moondream3 | 20% | 29% | 41% | 53% (41--65%) | 0.13 | 4,100 (1,600--24,000) |
-
-The share reached has grown by a steady amount each time the separation
-doubles, from 100 states to 500. The projection carries that course on to
-90%. It is a guess at the order of magnitude: two to twenty times the run's
-length. The lower bound the data does give is 500 states in every network.
-
-![Displacement within a run against the distance to a twin at the same separation](../../analysis/long_follow_up/displacement.png)
-
-Nor has displacement stopped. Accumulated displacement at separations of
-400--500 is 1.31--1.47 times what it is at 200--300, where a plateau would
-give 1 and a random walk 1.8. Movement goes on slowing as a run ages. Two
-states fifty apart are 0.16--0.24 apart in the first hundred states and
-0.06--0.12 in the last hundred. So a run slows down without stopping, inside a
-region it has not yet covered.
-
-The old 5,000-invocation runs reached the distance between runs in 200 to more
-than 1,250 text states. These runs are slower, and they are the ones whose
-prompts have content.
-
-### Each prompt's centre, and whether its runs share one region
-
-A prompt's centre is the mean of its eight runs, over windows of a hundred
-states. It moves early and then stops. Its distance from where it was over
-the first hundred states grows to 0.05 by state 300 and 0.11 by the end, but
-from states 400--499 to the end it moves more than twice what sampling eight
-runs alone would show in only 2 of the 30 prompts and networks. The runs keep
-spreading about it, from 0.11 (states 100--199) to 0.16 (the last hundred).
-
-What sits at a centre can be read off the caption nearest it. "A red apple on a
-wooden table" centres on a single red apple in Flux2Klein + Gemma4 and in
-SD35Medium + Gemma4, and on a grid of 36 identical red apples in ZImageTurbo +
-Moondream3. "Firefighters responding to a building fire" centres on five
-firefighters in front of a fire truck in ZImageTurbo + Moondream3. In Flux2Klein + Gemma4 it centres on railway tracks into a sunset, which is where its memory of
-0.00 comes from.
-
-Whether eight runs sit in one region or several is tested with SigClust (Liu
-et al., JASA 2008). The best split of the eight run means over the last
-hundred states is compared with the best split of eight draws from one
-Gaussian, whose covariance is the network's pooled spread of runs about their
-prompt's centre. 18 of the 30 prompt-and-network pairs are consistent with one
-region. The other twelve split at p < 0.05, against 1.5 expected by chance,
-and they split in two ways.
-
-- **A core and the rest**, in seven. Several runs have gone to the same place,
-  closer to each other than two consecutive captions of one run, and the rest
-  are as spread as any. Five of the eight city runs in SD35Medium + Gemma4
-  are at one spiral galaxy, and five in Flux2Klein + Gemma4 at one road
-  through evergreen trees. Six of the eight apple runs in ZImageTurbo +
-  Moondream3 are at the grid of apples. Three city runs in SD35Medium +
-  Moondream3 are on the flat yellow field the audit found. The train station
-  has a core of two or three in both SD35Medium + Moondream3 and ZImageTurbo +
-  Moondream3. In ZImageTurbo + Moondream3 all eight firefighter runs are
-  within 0.06 of each other: one place, which the test splits into two.
-- **Two regions**, in five. Both groups are as loose as an ordinary prompt's
-  runs, and the groups lie further apart than the runs within them. The
-  doorway and the train station in Flux2Klein + Moondream3, the firefighters in
-  SD35Medium + Gemma4 and in ZImageTurbo + Gemma4, and the city in ZImageTurbo
-  + Gemma4.
-
-Eight of the twelve were already split at states 400--499. So for some prompts
-the region is not one region, and a few have places that take several runs
-and keep them. Twin distance, and so memory, averages over that structure.
-
-### The follow-up at 150 text states beside the panel
+## The two experiments agree at 150 text states
 
 For the six networks and five prompts the two share, the follow-up's first 150
 text states are measured exactly as the panel was. If the two are the same
@@ -598,54 +456,130 @@ by chance (smallest p = 0.02).
 
 <!-- TODO(write-up): recheck the p values and the count of comparisons against `analysis/long_follow_up.json` (`panel_comparison`) -->
 
-### What is counted separately
+## Runs counted separately
 
-Moondream3 runs repeat a caption on 3.3--5.8% of late steps, about as in the
-panel, and no run repeats for half its length. Ten runs reach flat fields of
-one colour, nine of them in SD35Medium + Moondream3 (`follow-up-audit.md`).
-Leaving those runs out moves memory at the end from 0.12 to 0.10 in
-SD35Medium + Moondream3, and from 0.23 to 0.26 in Flux2Klein + Gemma4 for its
-one.
+Two kinds of run fall outside the description, and every number above includes
+them.
+
+### Runs that freeze
+
+A caption that repeats exactly from one text state to the next is a step in
+which nothing moved at all. Late in a panel run that is 8.6% of steps in
+Flux2Dev + Moondream3, 5.0% in ZImageTurbo + Moondream3 and 3.3% in Flux2Klein +
+Moondream3. Everywhere else it is 1.5% or less. It goes with the captioner that
+writes the shortest captions. After state 75, 134 runs repeat a caption at least
+once, and three repeat for more than half of it. In the follow-up, Moondream3
+runs repeat a caption on 3.3--5.8% of late steps, and no run repeats for half
+its length.
+
+### Runs that simplify
+
+In the panel three runs slide into a flat field of one colour: one black, two
+lime green, all with Gemma4. Seven spend a third or more of their length on
+images with almost nothing in them, such as a white-to-black gradient or a black
+half beside a red half. Five of those seven are Flux2Dev runs and five are
+Gemma4 runs. `panel-audit.md` lists them and how each got there. Leaving out the
+prompts with such a run changes memory at the end by 0.02 at most in the three
+networks that have them. Flux2Dev + Gemma4 goes from 0.08 to 0.10, so its low
+memory is not their doing.
+
+In the follow-up ten runs reach flat fields of one colour, nine of them in
+SD35Medium + Moondream3 (`follow-up-audit.md`). Leaving those runs out moves
+memory at the end from 0.12 to 0.10 in SD35Medium + Moondream3, and from 0.23 to
+0.26 in Flux2Klein + Gemma4 for its one.
+
+## What the old 5,000-invocation runs add
+
+The project has one dataset deep enough to see where the displacement curve
+goes: 128 runs of 2,500 text states from April 2025, measured the same way by
+`analysis/long_run_drift.py`. It is a different loop in every respect that
+affects the numbers. The models are older and the captions are ten to
+twenty-two words. No seeds were recorded, the embedding model is a different
+one, and the two prompts ("yeah" and "nah") have no content. So it shows what
+a loop of this kind can do over a long horizon, and says nothing about the
+panel's own figures.
+
+| Network | Exact repeats | Jitter share | Reached at 150 | Reached at 1,250 |
+| --- | --- | --- | --- | --- |
+| FluxSchnell + BLIP2 | 53% | 59% | 46% | 86% |
+| FluxSchnell + Moondream | 30% | 65% | 36% | 79% |
+| SDXLTurbo + BLIP2 | 30% | 65% | 68% | 107% |
+| SDXLTurbo + Moondream | 2% | 73% | 96% | 98% |
+
+Reached is a run's accumulated displacement as a share of the distance to
+another run of the same prompt, both less the jitter.
+
+![Displacement within a run over 1,250 text states](../../analysis/drift_memory/long_run.png)
+
+In all four networks a single run's displacement climbs to the distance between
+independent runs, so a run does not keep a region of its own for ever. How
+long the climb takes varies by more than an order of magnitude. SDXLTurbo +
+Moondream is there within 200 text states, and the two FluxSchnell networks
+are still short of it at 1,250. A step is again mostly jitter that the next
+step takes back, 59--73% here.
+
+One network converges. In SDXLTurbo + BLIP2 the distance between runs falls from
+0.82 to 0.61 over the 2,500 states. It is also why that network's figure passes
+100%: the ceiling is falling while the run moves.
+
+These runs cannot speak to prompt memory. With prompts that have no content,
+twins and strangers are the same distance apart after the first 250 states.
+
+The panel's and the follow-up's runs are slower than these, and they are the
+ones whose prompts have content.
+
+## What the description explains and what it leaves out
+
+Watching the runs, the description accounts for:
+
+- captions and images that change at every step without the run going anywhere
+  (the jitter)
+- a run that is still recognisably about its prompt after 2,000 invocations
+  (the prompt gap)
+- two runs of a prompt that end up as different pictures of related things (the
+  offset)
+- an apple that stays an apple while nostalgia goes anywhere (memory by prompt)
+- SD35Medium runs that keep travelling and ZImageTurbo runs that sit still
+  (what the generator keeps of a step)
+
+It leaves out:
+
+- How a run moves, as distinct from how far. A run that holds a scene for sixty
+  states and then changes it, and one that changes a little at every step, can
+  have the same displacement curve. TASK-117's model is the attempt to tell
+  them apart.
+- Where runs go. The Flux2Dev + Gemma4 network ends most of its runs in
+  high-contrast red and black. A person sees that at once; here it shows only
+  as the lowest memory in the panel. TASK-116 reads the captions for content.
+- The runs that simplify, which are counted but not predicted.
+- Anything about the images. Only captions are embedded
+  (`checks-on-the-distances.md` reads compressed image size the same way).
 
 ## What is still open
 
 - Whether memory ends above zero. Four networks have stopped losing it to
-  twins separating, and lose it only as strangers converge, and over 1.3
-  doublings that cannot be told from a level. Runs to about 4,000 text states
-  would measure the rate over three doublings rather than 1.3.
+  twins separating, and over 1.3 doublings a slow fall cannot be told from a
+  level. Runs to about 4,000 text states would measure the rate over three
+  doublings.
 - How long a run takes to cover its region. The lower bound is 500 states,
   and the logarithmic course of the follow-up's own curve puts it at 1,800 to
   11,000.
-- Jumps. A count of scene changes per run needs a definition that the
-  embeddings alone may not supply. The cores above are where runs jump to and
-  stay.
 - People's judgement of similarity. A second embedder and a model judge agree
-  with Qwen3Embed's ranking of pairs (`analysis/embedder_robustness.py`,
-  `analysis/judged_similarity.py`); no person has scored a pair yet.
+  with Qwen3Embed's ranking of pairs, and no person has scored a pair yet
+  (`checks-on-the-distances.md`).
 
-## What this does to the research questions
+## The research questions
 
-RQ1 asked for metastable regions and the escape times between them. On this
-panel each prompt-and-network pair has its own region. For some prompts the
-region is wide enough that it is no longer distinct from its neighbours. There
-is no shared region that runs from different prompts fall into. The data can
-say how wide the regions are (the run offset) and how far apart (the prompt
-gap). It can also say how fast a run explores its own, which is the
-displacement curve.
+RQ1, memory and movement. Each prompt-and-network pair has its own region. For
+some prompts the region is wide enough that it is no longer distinct from its
+neighbours. There is no shared region that runs from different prompts fall
+into, though a few runs arrive at a common place. The data says how wide the
+regions are (the run offset), how far apart (the prompt gap) and how fast a run
+explores its own (the displacement curve). Over 1,000 text states no prompt is
+forgotten, memory keeps falling more slowly than at first, and a run covers no
+more than two-thirds of its region in 500 states. Some prompts have places that
+several runs go to and stay. They are particular to one prompt in one network.
 
-The follow-up adds time. Over 1,000 text states no prompt is forgotten, and
-memory keeps falling, more slowly than at first. A run covers no more than
-two-thirds of its region in 500 states. A few runs from different prompts arrive
-at a common place: the stranger distance falls 5--8% in four of six networks
-under Qwen3Embed and by over 3% in one under BGE-M3, and a judge who reads the
-captions finds 8% of late pairs sharing a subject or setting against under 1%
-early, with the median pair unchanged. Some prompts have places that several
-runs go to and stay, which is the nearest thing in this data to a metastable
-state. They are particular to one prompt in one network and are not shared.
-
-<!-- TODO(write-up): recheck the convergence figures against `analysis/embedder_robustness.json` and `analysis/judged_similarity.json`, and replace the model judge's scores with people's when TASK-118 has them -->
-
-RQ2 asked whether the captioner dominates the generator. For where a caption
-ends up, neither dominates once the captioner's way of writing is set aside.
-For how it moves, the captioner sets the jitter and the generator sets what is
-kept.
+RQ2, attribution. For where a caption ends up, neither the captioner nor the
+generator dominates once the captioner's way of writing is set aside. For how it
+moves, the captioner sets the jitter and the generator sets what is kept.
