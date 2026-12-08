@@ -4,7 +4,7 @@ title: Generate a many-prompt short-run dataset for TASK-114
 status: To Do
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T03:38:40Z'
+updated_date: '2026-12-08T10:37:29Z'
 labels:
   - experiment
   - gpu
@@ -33,3 +33,9 @@ Open choices, to settle with Sungyeon before GPU time: number of prompts and run
 - [ ] #1 The design (prompt set, model pairs, runs per prompt, horizon) is written down with its GPU-day cost and agreed with Sungyeon
 - [ ] #2 The run completes, is exported, and passes the panel's audit
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+DESIGN INPUT, 2026-12-08 (Claude; analysis/prompt_pilot.py, summarised in TASK-114's notes). At 400 runs per network, 200 x 2, 133 x 3 and 100 x 4 detect the same size of effect, so take three runs per prompt: three pairs per prompt and a prompt survives one failed run. A second model pair roughly halves the share of the prompt effect a predictor has to carry (0.36 to 0.20), which no split of one pair's runs does, so two pairs at 400 runs each come before more prompts on one. The prompt set has to cross concreteness with typicality: in the panel's 20 prompts they correlate at about 0.6-0.9 in magnitude with each other and with tier.
+<!-- SECTION:NOTES:END -->

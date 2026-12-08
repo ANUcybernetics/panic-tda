@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T03:38:54Z'
+updated_date: '2026-12-08T10:37:29Z'
 labels:
   - analysis
   - paper
@@ -56,3 +56,17 @@ PILOT ON DATA WE HAVE. The panel's 20 prompts and the follow-up's 5 are too few 
 - [ ] #3 On TASK-115's data, twin distance less the noise and distance to the other prompts are modelled against the predictors with network as a factor, with held-out prompts to check the fit predicts
 - [ ] #4 A write-up in backlog/docs/ says which properties predict how much of a prompt is kept over the first 150 text states, how well, and whether typicality supports the iterated-learning reading
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+PILOT, 2026-12-08 (Claude; analysis/prompt_pilot.py, numbers in analysis/prompt_pilot.json). It covers the noise and the split of runs in AC#1 and a first look at four predictors. Still open in AC#1: a typicality measure taken from the models themselves, a proper coding of compositional complexity, TASK-71's change categories, and the choice of predictors, which is Sungyeon's.
+
+HOW NOISY ONE TWIN DISTANCE IS (states 130-149, the follow-up's 28 pairs per prompt and network). One pair's distance has variance 0.0204, and two pairs that share a run covary at 0.0065. On the follow-up's six networks the variance of the panel's single twin distances splits as: prompt 10%, network 7%, prompt on a particular network 13%, the single pair 70%. As a check, the panel's one pair and the follow-up's 28-pair mean should then correlate at 0.40 within a network over the 30 pairs they share, and they correlate at 0.51.
+
+WHAT 400 RUNS PER NETWORK CAN FIND, at 80% power. Two, three or four runs per prompt are equivalent: a property of the prompt has to carry 0.36, 0.35 or 0.37 of the prompt effect to be found (200 x 2, 133 x 3, 100 x 4), rising to 0.52 at 50 x 8. A second network matters more than the split: with two networks the same figures are 0.20, 0.20 and 0.23. A predictor measured on each network, such as typicality under that network's models, has to carry 0.16-0.17 of what repeats on a network. To be told from a second predictor correlated with it at 0.5, a predictor has to carry about 0.47 of the prompt effect on one network and 0.26 on two; at a correlation of 0.7, 0.68 and 0.38.
+
+PREDICTORS ON THE PANEL'S 20 PROMPTS (Spearman of prompt means over 16 networks; these choose predictors and show nothing). With twin distance: tier +0.62, concreteness -0.53 (Brysbaert et al. 2014), length in words -0.12, and a typicality proxy +0.18 (how far the prompt's first caption is from where the network's other prompts end). With the prompt's distance to the others: the proxy +0.61, words -0.54, tier +0.26, concreteness -0.27. So on this proxy typicality goes with where a prompt ends up and concreteness with how far its runs spread, which is not what the iterated-learning reading expects of spread. The predictors are tangled in this prompt set: tier with concreteness -0.86, tier with the proxy +0.64, concreteness with the proxy -0.62.
+
+FOR TASK-115. Three runs per prompt rather than two (the same power, three pairs per prompt, and a prompt survives one failed run); two model pairs before more prompts on one; and a prompt set that crosses concreteness with typicality (concrete but atypical, abstract but typical), since the panel's tiers vary them together and a correlation of 0.7 between them roughly doubles what a predictor has to carry.
+<!-- SECTION:NOTES:END -->

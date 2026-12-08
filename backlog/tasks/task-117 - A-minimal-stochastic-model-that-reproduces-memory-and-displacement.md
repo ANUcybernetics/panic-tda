@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T03:36:43Z'
+updated_date: '2026-12-08T10:37:04Z'
 labels:
   - analysis
   - paper
@@ -51,3 +51,25 @@ WHAT WOULD COUNT AGAINST A CANDIDATE. Fitted to the panel's 150 states, it has t
 - [ ] #3 The chosen model's predictions for TASK-112's arms are written down before those data are read, and given to TASK-113 to size the arms
 - [ ] #4 A write-up in backlog/docs/
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+FIRST PASS, 2026-12-08 (Claude; analysis/minimal_model.py, numbers in analysis/minimal_model.json). Measured on the follow-up's six networks, with four forms fitted to the panel.
+
+A run is confined. Between states 150 and 950 a run is displaced by 0.20-0.36 (nugget removed), and twin distance grows by 0.01-0.12 where two independent walks would add twice the displacement, 0.40-0.71. Shared movement is 6-15% of the displacement. The remainder is a pull back: a run's later movement undoes 53-75% of the offset it had from its prompt-mates at state 150. Displacement at a lag of 800 is close to the spread among a prompt's runs. The run's own offset is therefore a slowly changing position inside a bounded region, and the model needs a restoring pull or a bounded state space.
+
+The semivariogram depends on age as well as lag. Its exponent in the lag is 0.43-0.53 (ages 200-400) and its exponent in the age is 0.27-0.57 at a lag of 50. From ages 100-200 to ages 700-950 displacement at a lag of 50 falls by 25-64%, and by then the part of the movement that a prompt's runs share is small, so this is not a transient left by a common start.
+
+Movement is intermittent and the waits lengthen. The share of runs within twice the nugget of where they were 50 states earlier is 1-17% at ages 5-15 and 33-75% at ages 700-950. In the last window the tenth of 50-state blocks that moved furthest carries 34-55% of the displacement.
+
+Runs differ in how fast they move, but not stably: within a prompt, a run's displacement at a lag of 50 correlates 0.03-0.63 between successive windows.
+
+Forms fitted to the panel's 150 states and scored on the follow-up from state 100: one timescale, two timescales and a stationary power law overpredict displacement by a median factor of 1.9-3.8 when fitted from state 0, and 1.1-2.4 when fitted from state 40. A power law with an ageing factor (three parameters) comes within 0.6-1.4 fitted from state 0, and 0.4-1.6 fitted from state 40, because 150 states do not fix the ageing exponent.
+
+WHAT THIS DOES TO THE CANDIDATES. A sum of AR(1) parts and a fixed mixture of rates are stationary once their start has decayed, so neither ages. The walk with long waits is the candidate left, with one change: it has to be confined, since twins do not separate at the rate runs move. The share of runs that have stayed within twice the nugget is a usable definition of a wait, which the task lacked.
+
+NEXT, for AC#1-2: write the confined waiting model down (waiting-time tail, jump size, size of the region); read the waiting-time distribution from runs of consecutive still states; check that one tail exponent gives both the lag exponent and the ageing exponent; fit on the panel and score on the follow-up as above.
+
+FOR TASK-113. Runs of 150 states do not fix the ageing exponent. An arm that is to be read through the model needs runs longer than 150 states (the fits separate over ages 100-400), or the arms are compared on early quantities only.
+<!-- SECTION:NOTES:END -->
