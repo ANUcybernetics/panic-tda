@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T14:22:06Z'
+updated_date: '2026-12-08T14:22:14Z'
 labels:
   - analysis
   - paper
@@ -62,7 +62,7 @@ ANNOTATOR PILOT, 2026-12-09 (Claude; analysis/annotation_pilot.py, numbers and t
 
 What works. Every reply parses, and a caption annotated again in another batch gives the same reply. 99.5% of the objects and 99.7% of the colours it lists are words of the caption. On whether anyone is in the caption and whether a man or a woman is mentioned it agrees with the word lists in 95-100% of captions. It costs 1.4 seconds a caption: about 3.5 GPU-hours for the 8,600-caption sample proposed above and 5.4 GPU-days for all 336,000.
 
-What does not. 28% of replies list objects as bare names and so lose the counts, and this rises with caption length: every Moondream3 reply is complete, and 37% of JoyCaption's are. Where a count is given it is usually a 1 the caption did not state. A medium is named for 59% of captions that have no word for one, nearly always photograph. The relations field collects phrases that are not relations.
+What does not. 28% of replies list objects as bare names and so lose the counts, and this rises with caption length: every Moondream3 reply is complete, and 37% of JoyCaption's are. Where a count is given it is usually a 1 the caption did not state. A medium is named for 58% of captions that have no word for one, nearly always photograph. The relations field collects phrases that are not relations.
 
 What the captions do not hold. Skin tone is stated in 0-9% of captions by captioner, so that part of AC#5 cannot be answered from captions by any annotator; it would need the images. Age is stated where anyone is present in all of JoyCaption's captions, two thirds of Gemma4's, 8% of Moondream3's and none of Qwen25VL's, so age can be followed in two captioners of four.
 
