@@ -1,0 +1,40 @@
+---
+id: TASK-113
+title: 'Generate the ablation arms for TASK-112: fixed seed and caption length'
+status: To Do
+assignee: []
+created_date: '2026-12-02T15:00:00Z'
+updated_date: '2026-12-08T03:37:44Z'
+labels:
+  - experiment
+  - gpu
+dependencies:
+  - TASK-117
+references:
+  - backlog/docs/long-follow-up-design.md
+  - lib/panic_tda/engine/run_executor.ex
+  - lib/panic_tda/models/genai.ex
+  - backlog/docs/research-programme.md
+priority: high
+---
+
+## Description
+
+<!-- SECTION:DESCRIPTION:BEGIN -->
+Data for TASK-112 (Sungyeon owns the question and the analysis). Proposed for Ben, who builds the datasets, subject to his agreement. It waits on TASK-117 AC#3: the model's predictions say which arms, and what horizon, are worth running.
+
+Two arms, each changing one thing from the follow-up (experiment 01a10613):
+- Fixed seed: a run is given one text-to-image seed and uses it at every step. A few seeds are crossed with every prompt, and with TASK-71's variants of some prompts for TASK-112 AC#3. This departs from the programme's standing rule that every invocation draws its own seed (research-programme.md), so the arm is its own experiment and is never pooled with the panel or the follow-up.
+- Caption length: two or three lengths within one captioner, set by its instruction or its own length setting and never by a token cap (decision-01). Each setting is tried on a handful of images before the run, for what it does to the captions and against the 512-token encoder ceiling. Padding is a perturbation in T2I text encoders (Toker et al. 2025), so max_sequence_length stays as the follow-up had it.
+
+A STARTING SIZE. A cell of 40 runs to 1,000 text states took two to four days on the follow-up's cheaper pairs. The fixed-seed arm at five prompts by eight seeds is one such cell, and a deterministic run may settle early and need less. The caption-length arm at the follow-up's five prompts by eight runs is one cell per length. On one model pair that is three or four cells, 6-16 GPU-days, before the prompt variants. Flux2Klein + Gemma4 is a pair the follow-up already ran; a Moondream3 pair suits the caption-length arm if its length setting is the knob.
+
+Open choices, to settle with Sungyeon before GPU time: model pair; how many seeds; the caption length settings; horizon per arm; the prompt variants for the nearby-prompt runs.
+<!-- SECTION:DESCRIPTION:END -->
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 The design (model pair, arms, seeds, prompts, runs per prompt, horizon, caption lengths) is written down with its GPU-day cost and TASK-117's predictions for each arm, and agreed with Sungyeon
+- [ ] #2 The pipeline supports a fixed seed per run and a caption length setting per experiment, with tests, and records every seed
+- [ ] #3 Each arm runs to completion, is exported, and passes the audit the follow-up passed
+<!-- AC:END -->
