@@ -609,8 +609,9 @@ one.
 - Jumps. A count of scene changes per run needs a definition that the
   embeddings alone may not supply. The cores above are where runs jump to and
   stay.
-- A second embedding model. Every number here is in Qwen3Embed's geometry at
-  256 dimensions.
+- People's judgement of similarity. A second embedder and a model judge agree
+  with Qwen3Embed's ranking of pairs (`analysis/embedder_robustness.py`,
+  `analysis/judged_similarity.py`); no person has scored a pair yet.
 
 ## What this does to the research questions
 
