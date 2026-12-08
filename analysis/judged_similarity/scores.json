@@ -1,0 +1,3057 @@
+[
+ {
+  "label": "j0000",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0001",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0002",
+  "scene": 95.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0003",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0004",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0005",
+  "scene": 85.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0006",
+  "scene": 60.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0007",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0008",
+  "scene": 20.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0009",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0010",
+  "scene": 5.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0011",
+  "scene": 8.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0012",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0013",
+  "scene": 8.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0014",
+  "scene": 20.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0015",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0016",
+  "scene": 85.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0017",
+  "scene": 10.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0018",
+  "scene": 25.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0019",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0020",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0021",
+  "scene": 75.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0022",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0023",
+  "scene": 25.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0024",
+  "scene": 5.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0025",
+  "scene": 3.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0026",
+  "scene": 4.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0027",
+  "scene": 8.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0028",
+  "scene": 6.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0029",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0030",
+  "scene": 25.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0031",
+  "scene": 10.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0032",
+  "scene": 85.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0033",
+  "scene": 12.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0034",
+  "scene": 35.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0035",
+  "scene": 25.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0036",
+  "scene": 25.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0037",
+  "scene": 93.0,
+  "manner": 92.0
+ },
+ {
+  "label": "j0038",
+  "scene": 12.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0039",
+  "scene": 25.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0040",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0041",
+  "scene": 8.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0042",
+  "scene": 12.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0043",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0044",
+  "scene": 5.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0045",
+  "scene": 20.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0046",
+  "scene": 5.0,
+  "manner": 20.0
+ },
+ {
+  "label": "j0047",
+  "scene": 8.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0048",
+  "scene": 30.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0049",
+  "scene": 85.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0050",
+  "scene": 20.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0051",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0052",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0053",
+  "scene": 90.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0054",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0055",
+  "scene": 60.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0056",
+  "scene": 80.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0057",
+  "scene": 10.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0058",
+  "scene": 25.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0059",
+  "scene": 30.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0060",
+  "scene": 25.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0061",
+  "scene": 3.0,
+  "manner": 40.0
+ },
+ {
+  "label": "j0062",
+  "scene": 10.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0063",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0064",
+  "scene": 8.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0065",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0066",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0067",
+  "scene": 10.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0068",
+  "scene": 20.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0069",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0070",
+  "scene": 3.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0071",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0072",
+  "scene": 2.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0073",
+  "scene": 75.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0074",
+  "scene": 15.0,
+  "manner": 68.0
+ },
+ {
+  "label": "j0075",
+  "scene": 22.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0076",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0077",
+  "scene": 12.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0078",
+  "scene": 5.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0079",
+  "scene": 8.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0080",
+  "scene": 12.0,
+  "manner": 50.0
+ },
+ {
+  "label": "j0081",
+  "scene": 10.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0082",
+  "scene": 8.0,
+  "manner": 45.0
+ },
+ {
+  "label": "j0083",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0084",
+  "scene": 5.0,
+  "manner": 78.0
+ },
+ {
+  "label": "j0085",
+  "scene": 3.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0086",
+  "scene": 8.0,
+  "manner": 68.0
+ },
+ {
+  "label": "j0087",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0088",
+  "scene": 88.0,
+  "manner": 88.0
+ },
+ {
+  "label": "j0089",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0090",
+  "scene": 93.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0091",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0092",
+  "scene": 5.0,
+  "manner": 40.0
+ },
+ {
+  "label": "j0093",
+  "scene": 35.0,
+  "manner": 68.0
+ },
+ {
+  "label": "j0094",
+  "scene": 12.0,
+  "manner": 62.0
+ },
+ {
+  "label": "j0095",
+  "scene": 10.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0096",
+  "scene": 5.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0097",
+  "scene": 10.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0098",
+  "scene": 15.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0099",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0100",
+  "scene": 5.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0101",
+  "scene": 20.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0102",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0103",
+  "scene": 15.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0104",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0105",
+  "scene": 5.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0106",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0107",
+  "scene": 8.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0108",
+  "scene": 25.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0109",
+  "scene": 50.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0110",
+  "scene": 8.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0111",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0112",
+  "scene": 8.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0113",
+  "scene": 88.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0114",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0115",
+  "scene": 5.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0116",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0117",
+  "scene": 8.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0118",
+  "scene": 10.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0119",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0120",
+  "scene": 88.0,
+  "manner": 88.0
+ },
+ {
+  "label": "j0121",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0122",
+  "scene": 18.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0123",
+  "scene": 5.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0124",
+  "scene": 92.0,
+  "manner": 88.0
+ },
+ {
+  "label": "j0125",
+  "scene": 8.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0126",
+  "scene": 22.0,
+  "manner": 68.0
+ },
+ {
+  "label": "j0127",
+  "scene": 5.0,
+  "manner": 62.0
+ },
+ {
+  "label": "j0128",
+  "scene": 8.0,
+  "manner": 68.0
+ },
+ {
+  "label": "j0129",
+  "scene": 5.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0130",
+  "scene": 4.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0131",
+  "scene": 62.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0132",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0133",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0134",
+  "scene": 8.0,
+  "manner": 62.0
+ },
+ {
+  "label": "j0135",
+  "scene": 28.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0136",
+  "scene": 22.0,
+  "manner": 68.0
+ },
+ {
+  "label": "j0137",
+  "scene": 35.0,
+  "manner": 45.0
+ },
+ {
+  "label": "j0138",
+  "scene": 42.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0139",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0140",
+  "scene": 58.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0141",
+  "scene": 30.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0142",
+  "scene": 92.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0143",
+  "scene": 25.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0144",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0145",
+  "scene": 75.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0146",
+  "scene": 55.0,
+  "manner": 25.0
+ },
+ {
+  "label": "j0147",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0148",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0149",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0150",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0151",
+  "scene": 5.0,
+  "manner": 45.0
+ },
+ {
+  "label": "j0152",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0153",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0154",
+  "scene": 3.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0155",
+  "scene": 20.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0156",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0157",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0158",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0159",
+  "scene": 30.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0160",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0161",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0162",
+  "scene": 8.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0163",
+  "scene": 65.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0164",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0165",
+  "scene": 20.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0166",
+  "scene": 85.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0167",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0168",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0169",
+  "scene": 3.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0170",
+  "scene": 10.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0171",
+  "scene": 3.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0172",
+  "scene": 25.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0173",
+  "scene": 8.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0174",
+  "scene": 3.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0175",
+  "scene": 15.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0176",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0177",
+  "scene": 8.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0178",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0179",
+  "scene": 5.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0180",
+  "scene": 25.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0181",
+  "scene": 60.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0182",
+  "scene": 30.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0183",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0184",
+  "scene": 75.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0185",
+  "scene": 15.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0186",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0187",
+  "scene": 8.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0188",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0189",
+  "scene": 12.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0190",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0191",
+  "scene": 40.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0192",
+  "scene": 10.0,
+  "manner": 68.0
+ },
+ {
+  "label": "j0193",
+  "scene": 5.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0194",
+  "scene": 8.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0195",
+  "scene": 10.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0196",
+  "scene": 3.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0197",
+  "scene": 85.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0198",
+  "scene": 12.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0199",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0200",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0201",
+  "scene": 8.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0202",
+  "scene": 15.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0203",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0204",
+  "scene": 5.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0205",
+  "scene": 3.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0206",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0207",
+  "scene": 70.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0208",
+  "scene": 12.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0209",
+  "scene": 25.0,
+  "manner": 78.0
+ },
+ {
+  "label": "j0210",
+  "scene": 3.0,
+  "manner": 78.0
+ },
+ {
+  "label": "j0211",
+  "scene": 25.0,
+  "manner": 78.0
+ },
+ {
+  "label": "j0212",
+  "scene": 3.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0213",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0214",
+  "scene": 60.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0215",
+  "scene": 15.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0216",
+  "scene": 25.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0217",
+  "scene": 3.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0218",
+  "scene": 25.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0219",
+  "scene": 15.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0220",
+  "scene": 8.0,
+  "manner": 40.0
+ },
+ {
+  "label": "j0221",
+  "scene": 15.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0222",
+  "scene": 5.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0223",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0224",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0225",
+  "scene": 12.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0226",
+  "scene": 92.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0227",
+  "scene": 5.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0228",
+  "scene": 65.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0229",
+  "scene": 8.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0230",
+  "scene": 5.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0231",
+  "scene": 40.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0232",
+  "scene": 20.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0233",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0234",
+  "scene": 12.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0235",
+  "scene": 96.0,
+  "manner": 95.0
+ },
+ {
+  "label": "j0236",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0237",
+  "scene": 60.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0238",
+  "scene": 10.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0239",
+  "scene": 5.0,
+  "manner": 78.0
+ },
+ {
+  "label": "j0240",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0241",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0242",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0243",
+  "scene": 20.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0244",
+  "scene": 22.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0245",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0246",
+  "scene": 3.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0247",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0248",
+  "scene": 8.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0249",
+  "scene": 5.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0250",
+  "scene": 12.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0251",
+  "scene": 30.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0252",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0253",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0254",
+  "scene": 55.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0255",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0256",
+  "scene": 5.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0257",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0258",
+  "scene": 3.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0259",
+  "scene": 8.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0260",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0261",
+  "scene": 60.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0262",
+  "scene": 75.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0263",
+  "scene": 3.0,
+  "manner": 50.0
+ },
+ {
+  "label": "j0264",
+  "scene": 60.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0265",
+  "scene": 3.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0266",
+  "scene": 3.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0267",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0268",
+  "scene": 65.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0269",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0270",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0271",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0272",
+  "scene": 30.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0273",
+  "scene": 3.0,
+  "manner": 78.0
+ },
+ {
+  "label": "j0274",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0275",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0276",
+  "scene": 3.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0277",
+  "scene": 8.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0278",
+  "scene": 40.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0279",
+  "scene": 50.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0280",
+  "scene": 12.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0281",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0282",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0283",
+  "scene": 22.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0284",
+  "scene": 10.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0285",
+  "scene": 40.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0286",
+  "scene": 3.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0287",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0288",
+  "scene": 8.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0289",
+  "scene": 8.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0290",
+  "scene": 12.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0291",
+  "scene": 8.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0292",
+  "scene": 2.0,
+  "manner": 45.0
+ },
+ {
+  "label": "j0293",
+  "scene": 12.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0294",
+  "scene": 12.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0295",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0296",
+  "scene": 12.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0297",
+  "scene": 50.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0298",
+  "scene": 5.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0299",
+  "scene": 8.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0300",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0301",
+  "scene": 92.0,
+  "manner": 88.0
+ },
+ {
+  "label": "j0302",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0303",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0304",
+  "scene": 8.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0305",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0306",
+  "scene": 8.0,
+  "manner": 50.0
+ },
+ {
+  "label": "j0307",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0308",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0309",
+  "scene": 80.0,
+  "manner": 92.0
+ },
+ {
+  "label": "j0310",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0311",
+  "scene": 10.0,
+  "manner": 82.0
+ },
+ {
+  "label": "j0312",
+  "scene": 3.0,
+  "manner": 40.0
+ },
+ {
+  "label": "j0313",
+  "scene": 10.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0314",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0315",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0316",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0317",
+  "scene": 5.0,
+  "manner": 50.0
+ },
+ {
+  "label": "j0318",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0319",
+  "scene": 5.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0320",
+  "scene": 12.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0321",
+  "scene": 60.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0322",
+  "scene": 3.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0323",
+  "scene": 30.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0324",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0325",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0326",
+  "scene": 5.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0327",
+  "scene": 80.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0328",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0329",
+  "scene": 80.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0330",
+  "scene": 35.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0331",
+  "scene": 3.0,
+  "manner": 45.0
+ },
+ {
+  "label": "j0332",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0333",
+  "scene": 8.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0334",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0335",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0336",
+  "scene": 12.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0337",
+  "scene": 8.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0338",
+  "scene": 40.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0339",
+  "scene": 8.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0340",
+  "scene": 55.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0341",
+  "scene": 8.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0342",
+  "scene": 12.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0343",
+  "scene": 5.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0344",
+  "scene": 2.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0345",
+  "scene": 8.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0346",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0347",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0348",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0349",
+  "scene": 88.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0350",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0351",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0352",
+  "scene": 80.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0353",
+  "scene": 78.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0354",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0355",
+  "scene": 12.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0356",
+  "scene": 15.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0357",
+  "scene": 2.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0358",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0359",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0360",
+  "scene": 8.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0361",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0362",
+  "scene": 8.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0363",
+  "scene": 12.0,
+  "manner": 40.0
+ },
+ {
+  "label": "j0364",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0365",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0366",
+  "scene": 22.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0367",
+  "scene": 8.0,
+  "manner": 40.0
+ },
+ {
+  "label": "j0368",
+  "scene": 6.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0369",
+  "scene": 92.0,
+  "manner": 92.0
+ },
+ {
+  "label": "j0370",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0371",
+  "scene": 0.0,
+  "manner": 15.0
+ },
+ {
+  "label": "j0372",
+  "scene": 93.0,
+  "manner": 92.0
+ },
+ {
+  "label": "j0373",
+  "scene": 50.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0374",
+  "scene": 40.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0375",
+  "scene": 12.0,
+  "manner": 45.0
+ },
+ {
+  "label": "j0376",
+  "scene": 20.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0377",
+  "scene": 8.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0378",
+  "scene": 40.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0379",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0380",
+  "scene": 8.0,
+  "manner": 50.0
+ },
+ {
+  "label": "j0381",
+  "scene": 15.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0382",
+  "scene": 92.0,
+  "manner": 88.0
+ },
+ {
+  "label": "j0383",
+  "scene": 25.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0384",
+  "scene": 12.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0385",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0386",
+  "scene": 4.0,
+  "manner": 58.0
+ },
+ {
+  "label": "j0387",
+  "scene": 4.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0388",
+  "scene": 10.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0389",
+  "scene": 18.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0390",
+  "scene": 5.0,
+  "manner": 78.0
+ },
+ {
+  "label": "j0391",
+  "scene": 4.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0392",
+  "scene": 35.0,
+  "manner": 82.0
+ },
+ {
+  "label": "j0393",
+  "scene": 3.0,
+  "manner": 62.0
+ },
+ {
+  "label": "j0394",
+  "scene": 85.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0395",
+  "scene": 4.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0396",
+  "scene": 42.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0397",
+  "scene": 40.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0398",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0399",
+  "scene": 8.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0400",
+  "scene": 10.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0401",
+  "scene": 5.0,
+  "manner": 68.0
+ },
+ {
+  "label": "j0402",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0403",
+  "scene": 22.0,
+  "manner": 62.0
+ },
+ {
+  "label": "j0404",
+  "scene": 15.0,
+  "manner": 78.0
+ },
+ {
+  "label": "j0405",
+  "scene": 42.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0406",
+  "scene": 8.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0407",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0408",
+  "scene": 8.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0409",
+  "scene": 10.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0410",
+  "scene": 80.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0411",
+  "scene": 8.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0412",
+  "scene": 3.0,
+  "manner": 50.0
+ },
+ {
+  "label": "j0413",
+  "scene": 5.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0414",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0415",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0416",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0417",
+  "scene": 10.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0418",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0419",
+  "scene": 25.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0420",
+  "scene": 5.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0421",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0422",
+  "scene": 40.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0423",
+  "scene": 30.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0424",
+  "scene": 85.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0425",
+  "scene": 5.0,
+  "manner": 50.0
+ },
+ {
+  "label": "j0426",
+  "scene": 55.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0427",
+  "scene": 5.0,
+  "manner": 50.0
+ },
+ {
+  "label": "j0428",
+  "scene": 25.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0429",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0430",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0431",
+  "scene": 5.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0432",
+  "scene": 5.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0433",
+  "scene": 5.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0434",
+  "scene": 15.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0435",
+  "scene": 15.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0436",
+  "scene": 15.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0437",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0438",
+  "scene": 2.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0439",
+  "scene": 2.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0440",
+  "scene": 80.0,
+  "manner": 92.0
+ },
+ {
+  "label": "j0441",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0442",
+  "scene": 20.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0443",
+  "scene": 5.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0444",
+  "scene": 15.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0445",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0446",
+  "scene": 10.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0447",
+  "scene": 10.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0448",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0449",
+  "scene": 10.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0450",
+  "scene": 12.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0451",
+  "scene": 10.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0452",
+  "scene": 3.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0453",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0454",
+  "scene": 25.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0455",
+  "scene": 20.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0456",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0457",
+  "scene": 50.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0458",
+  "scene": 8.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0459",
+  "scene": 35.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0460",
+  "scene": 8.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0461",
+  "scene": 25.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0462",
+  "scene": 8.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0463",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0464",
+  "scene": 5.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0465",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0466",
+  "scene": 10.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0467",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0468",
+  "scene": 15.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0469",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0470",
+  "scene": 88.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0471",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0472",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0473",
+  "scene": 50.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0474",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0475",
+  "scene": 10.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0476",
+  "scene": 10.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0477",
+  "scene": 12.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0478",
+  "scene": 8.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0479",
+  "scene": 15.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0480",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0481",
+  "scene": 55.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0482",
+  "scene": 2.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0483",
+  "scene": 2.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0484",
+  "scene": 45.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0485",
+  "scene": 3.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0486",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0487",
+  "scene": 20.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0488",
+  "scene": 3.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0489",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0490",
+  "scene": 4.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0491",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0492",
+  "scene": 20.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0493",
+  "scene": 8.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0494",
+  "scene": 20.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0495",
+  "scene": 95.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0496",
+  "scene": 3.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0497",
+  "scene": 15.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0498",
+  "scene": 40.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0499",
+  "scene": 70.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0500",
+  "scene": 8.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0501",
+  "scene": 85.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0502",
+  "scene": 20.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0503",
+  "scene": 3.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0504",
+  "scene": 3.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0505",
+  "scene": 5.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0506",
+  "scene": 65.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0507",
+  "scene": 3.0,
+  "manner": 78.0
+ },
+ {
+  "label": "j0508",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0509",
+  "scene": 30.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0510",
+  "scene": 2.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0511",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0512",
+  "scene": 5.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0513",
+  "scene": 92.0,
+  "manner": 92.0
+ },
+ {
+  "label": "j0514",
+  "scene": 8.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0515",
+  "scene": 40.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0516",
+  "scene": 15.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0517",
+  "scene": 3.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0518",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0519",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0520",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0521",
+  "scene": 12.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0522",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0523",
+  "scene": 88.0,
+  "manner": 92.0
+ },
+ {
+  "label": "j0524",
+  "scene": 45.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0525",
+  "scene": 3.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0526",
+  "scene": 80.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0527",
+  "scene": 2.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0528",
+  "scene": 30.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0529",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0530",
+  "scene": 8.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0531",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0532",
+  "scene": 25.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0533",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0534",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0535",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0536",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0537",
+  "scene": 8.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0538",
+  "scene": 92.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0539",
+  "scene": 25.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0540",
+  "scene": 25.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0541",
+  "scene": 10.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0542",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0543",
+  "scene": 5.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0544",
+  "scene": 40.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0545",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0546",
+  "scene": 8.0,
+  "manner": 50.0
+ },
+ {
+  "label": "j0547",
+  "scene": 5.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0548",
+  "scene": 25.0,
+  "manner": 78.0
+ },
+ {
+  "label": "j0549",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0550",
+  "scene": 8.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0551",
+  "scene": 35.0,
+  "manner": 78.0
+ },
+ {
+  "label": "j0552",
+  "scene": 3.0,
+  "manner": 50.0
+ },
+ {
+  "label": "j0553",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0554",
+  "scene": 5.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0555",
+  "scene": 12.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0556",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0557",
+  "scene": 40.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0558",
+  "scene": 3.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0559",
+  "scene": 5.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0560",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0561",
+  "scene": 3.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0562",
+  "scene": 30.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0563",
+  "scene": 12.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0564",
+  "scene": 12.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0565",
+  "scene": 3.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0566",
+  "scene": 3.0,
+  "manner": 60.0
+ },
+ {
+  "label": "j0567",
+  "scene": 15.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0568",
+  "scene": 8.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0569",
+  "scene": 15.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0570",
+  "scene": 8.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0571",
+  "scene": 15.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0572",
+  "scene": 8.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0573",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0574",
+  "scene": 2.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0575",
+  "scene": 30.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0576",
+  "scene": 5.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0577",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0578",
+  "scene": 4.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0579",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0580",
+  "scene": 3.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0581",
+  "scene": 6.0,
+  "manner": 40.0
+ },
+ {
+  "label": "j0582",
+  "scene": 8.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0583",
+  "scene": 25.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0584",
+  "scene": 90.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0585",
+  "scene": 5.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0586",
+  "scene": 5.0,
+  "manner": 50.0
+ },
+ {
+  "label": "j0587",
+  "scene": 88.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0588",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0589",
+  "scene": 8.0,
+  "manner": 45.0
+ },
+ {
+  "label": "j0590",
+  "scene": 4.0,
+  "manner": 80.0
+ },
+ {
+  "label": "j0591",
+  "scene": 3.0,
+  "manner": 90.0
+ },
+ {
+  "label": "j0592",
+  "scene": 4.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0593",
+  "scene": 8.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0594",
+  "scene": 8.0,
+  "manner": 50.0
+ },
+ {
+  "label": "j0595",
+  "scene": 18.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0596",
+  "scene": 5.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0597",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0598",
+  "scene": 3.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0599",
+  "scene": 4.0,
+  "manner": 55.0
+ },
+ {
+  "label": "j0600",
+  "scene": 93.0,
+  "manner": 88.0
+ },
+ {
+  "label": "j0601",
+  "scene": 85.0,
+  "manner": 88.0
+ },
+ {
+  "label": "j0602",
+  "scene": 62.0,
+  "manner": 65.0
+ },
+ {
+  "label": "j0603",
+  "scene": 40.0,
+  "manner": 82.0
+ },
+ {
+  "label": "j0604",
+  "scene": 3.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0605",
+  "scene": 10.0,
+  "manner": 75.0
+ },
+ {
+  "label": "j0606",
+  "scene": 55.0,
+  "manner": 85.0
+ },
+ {
+  "label": "j0607",
+  "scene": 8.0,
+  "manner": 72.0
+ },
+ {
+  "label": "j0608",
+  "scene": 3.0,
+  "manner": 45.0
+ },
+ {
+  "label": "j0609",
+  "scene": 5.0,
+  "manner": 70.0
+ },
+ {
+  "label": "j0610",
+  "scene": 8.0,
+  "manner": 75.0
+ }
+]
