@@ -10,14 +10,16 @@ The pipeline has two stages:
 1. **Runs stage**: execute networks of genAI models where outputs become inputs
 2. **Embeddings stage**: embed text outputs into high-dimensional semantic space
 
-`mise exec -- mix cluster.recompute` (global EVoC clustering) and
+`mise exec -- mix cluster.recompute` (EVoC clustering) and
 `mise exec -- mix experiment.diagrams <id-prefix>` (persistence diagrams) are
-manual steps outside the pipeline. No current analysis uses either.
-
-For detailed design rationale, see @DESIGN.md.
+manual steps outside the pipeline, and no current analysis uses either.
+`cluster.recompute` pools every experiment in the database and relabels them
+all.
 
 ## Development
 
+- the one machine is a 24-core (48-thread) Threadripper with 128 GB of RAM and
+  an RTX 6000 Ada (48 GB)
 - run GPU smoke tests (all real model combinations) with
   `mise exec -- mix test --include gpu` --- takes ~70 min on an RTX 6000 Ada
 - Python interop is via Snex --- the interpreter maintains persistent state

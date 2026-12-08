@@ -22,10 +22,10 @@ for further analysis.
 
 This tool was initially motivated by the
 [**PANIC!** art installation](https://cybernetics.anu.edu.au/news/2022/11/22/panic-a-serendipity-engine/)
-(first exhibited 2022) --- see [DESIGN.md](./DESIGN.md) for more details.
-Watching PANIC! in action, there is clearly some structure to the trajectories
-that the genAI model outputs "trace out". This tool is an attempt to quantify
-and understand that structure (see [_why?_](#why) below).
+(first exhibited 2022). Watching PANIC! in action, there is clearly some
+structure to the trajectories that the genAI model outputs "trace out". This
+tool is an attempt to quantify and understand that structure (see [_why?_](#why)
+below).
 
 ## Requirements
 
@@ -126,8 +126,6 @@ GPU smoke tests (all real model combinations) are tagged `:gpu` and excluded by
 default:
 
     mise exec -- mix test --include gpu
-
-For further info, see the [design doc](./DESIGN.md).
 
 ## Why?
 
