@@ -4,7 +4,7 @@ title: Robustness of the distance results to the embedder and to human judgement
 status: To Do
 assignee: []
 created_date: '2026-12-08T03:39:11Z'
-updated_date: '2026-12-08T21:24:25Z'
+updated_date: '2026-12-08T21:27:06Z'
 labels:
   - analysis
   - paper
@@ -35,7 +35,7 @@ CHECKS:
 - [x] #1 The headline quantities are recomputed with a second embedder and compared with the current ones
 - [ ] #2 Embedding distance is compared with judged similarity on a stated sample, with agreement reported
 - [x] #3 One image-side observable is compared with the caption trajectory
-- [ ] #4 A write-up in backlog/docs/ says which results hold under each check
+- [x] #4 A write-up in backlog/docs/ says which results hold under each check
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -54,4 +54,6 @@ Pair by pair the embedders agree less than their summaries do: over pairs of run
 IMAGE SIDE (analysis/image_side.py and its JSON). Log compressed image size put through the same statistics on all six follow-up cells. Its semivariogram grows with an exponent of 0.34-0.63 in the lag (captions 0.43-0.53), and it ages where the captions age: the two measures rank the networks at Spearman 0.94 on the ageing exponent and on displacement in the last hundred states over the first. Within a network the runs that move furthest in captions after state 150 move furthest in size (Spearman 0.19-0.87, median 0.64). Memory in size is positive in every network (0.17-0.53 at the end) but does not rank the networks as caption memory does (+0.31), and which prompts' runs sit furthest apart does not carry over (+0.01 over 30 prompt-and-network pairs). So slow, ageing movement is in the images and is not made by the captioner or the embedder; how much of a prompt is remembered is not something one scalar per image can confirm, and an image embedding would be needed for that.
 
 JUDGED SIMILARITY, FIRST PASS 2026-12-09 (AC#2 not yet met: the judge is a model). analysis/judged_similarity.py scores 556 caption pairs blind with Claude Sonnet 5.5, for how alike the scenes are and how alike the manner of describing is (0-100); pairs, instructions and scores are in analysis/judged_similarity/. The judge agrees with itself at Spearman 0.85 on scene (mean difference 3 points) and 0.40 on manner, so manner scores are weak. On 160 pairs spread over the range of distances, both embedders rank the scene score at 0.94-0.95 within a captioner. Where the two embedders disagree most (56 pairs) the judge sides with neither: those pairs are unrelated scenes (scene 14-15) and the disagreement is about how far apart unrelated captions are. On the disputed claim, 170 pairs of runs of different prompts scored early and late: scene rises 7.7 to 10.8 (p = 0.0003; panel +2.0, follow-up +4.2), manner does not change, and the median does not move. The share of pairs sharing a subject or setting (scene 30 or more) goes from under 1% to 8%. So a few runs of different prompts arrive at a common place and most stay unrelated. Qwen3Embed's mean distance over the same pairs falls 0.025 and BGE-M3's does not move, though both follow the judged change pair by pair (-0.58, -0.52). STILL OWED for AC#2: people score analysis/judged_similarity/for_people.json (60 pairs, fields scene and manner), to check the model judge.
+
+WRITE-UP 2026-12-09: backlog/docs/checks-on-the-distances.md says which results hold under each of the three checks (AC#4). Correction to the note above: within a captioner Qwen3Embed ranks the scene score at 0.94-0.95 and BGE-M3 at 0.92-0.97; 0.94-0.95 was the mean of the four captioners for each.
 <!-- SECTION:NOTES:END -->

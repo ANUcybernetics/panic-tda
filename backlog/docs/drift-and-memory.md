@@ -464,8 +464,9 @@ One pair of runs from different prompts ends at the same scene. So runs of
 different prompts do not drift together as a body. A few of them arrive at a
 common place. Both embedders' change in distance follows the judged change
 pair by pair (Spearman -0.58 and -0.52), and both rank the judged scene score
-at 0.94--0.95 across the full range of distances. The judge is one model, and
-sixty pairs are set aside for people to score.
+at 0.92--0.97 within a captioner across the full range of distances. The judge
+is one model, and sixty pairs are set aside for people to score
+(`checks-on-the-distances.md`).
 
 The red apple still remembers most, but below it the panel's order has not
 held. Averaged over the six networks, memory at the end is 0.33 for the red
