@@ -1,0 +1,1287 @@
+{
+ "model": "waits, full jumps",
+ "arm": {
+  "prompts": 5,
+  "runs_per_prompt": 8,
+  "resamples": 60
+ },
+ "detectable": "the difference between two such arms seen with 80% power at a two-sided 5% test",
+ "summary_min_median_max_over_networks": {
+  "150": {
+   "detectable_ratio_by_parameter": {
+    "jitter": [
+     1.0883471198348154,
+     1.1710413064838328,
+     1.2408666782800983
+    ],
+    "V": [
+     1.2911462471854187,
+     1.3862068401958638,
+     1.8920959267181399
+    ],
+    "Q": [
+     1.5175503383775224,
+     1.7754312758075455,
+     1.9655551959832076
+    ],
+    "tau0": [
+     1.760107277578922,
+     2.212679421312038,
+     3.2427669704796287
+    ],
+    "alpha": [
+     1.1975812320953712,
+     1.4572078252074216,
+     1.5415313102830945
+    ]
+   },
+   "detectable_by_plain_number": {
+    "twin distance at the end": [
+     1.2219737346751507,
+     1.2572370311427008,
+     1.3817549427792257
+    ],
+    "stranger distance at the end": [
+     1.0465525599926693,
+     1.0623411642415044,
+     1.1149198675507774
+    ],
+    "memory at the end": [
+     0.11565888084021282,
+     0.18035613556796087,
+     0.21889894342881813
+    ],
+    "displacement at lag 50, less the jitter": [
+     1.4172357035908578,
+     1.530879994698985,
+     1.7936883668161498
+    ]
+   }
+  },
+  "400": {
+   "detectable_ratio_by_parameter": {
+    "jitter": [
+     1.0789185104607644,
+     1.130665116775245,
+     1.235435845783239
+    ],
+    "V": [
+     1.2858101538647482,
+     1.3558567122940177,
+     1.670705525882229
+    ],
+    "Q": [
+     1.4153864564217515,
+     1.5547040056208723,
+     1.737718559190119
+    ],
+    "tau0": [
+     1.7161874923905873,
+     2.056242056543196,
+     2.227968738541093
+    ],
+    "alpha": [
+     1.2495338737019477,
+     1.360007548116324,
+     1.433300858570332
+    ]
+   },
+   "detectable_by_plain_number": {
+    "twin distance at the end": [
+     1.1746700424078909,
+     1.3094213819195883,
+     1.4023582091850968
+    ],
+    "stranger distance at the end": [
+     1.0517763260375113,
+     1.069124766581707,
+     1.1191095173146697
+    ],
+    "memory at the end": [
+     0.1228319054127147,
+     0.16538652067779677,
+     0.27325925336797197
+    ],
+    "displacement at lag 50, less the jitter": [
+     1.5596824495975408,
+     1.7191700147499178,
+     1.9649160382428759
+    ]
+   }
+  },
+  "1000": {
+   "detectable_ratio_by_parameter": {
+    "jitter": [
+     1.096055437724701,
+     1.1276309012782997,
+     1.1850073558376764
+    ],
+    "V": [
+     1.1565460035421853,
+     1.3417728546730543,
+     1.515923880168412
+    ],
+    "Q": [
+     1.4560663951970236,
+     1.4808473444536694,
+     1.5954274887661046
+    ],
+    "tau0": [
+     1.7915736729511609,
+     1.9459082547052113,
+     2.1599545623975698
+    ],
+    "alpha": [
+     1.132658930047712,
+     1.2765215965134868,
+     1.3841171975526958
+    ]
+   },
+   "detectable_by_plain_number": {
+    "twin distance at the end": [
+     1.1673028974275856,
+     1.2899185182352788,
+     1.3824430366153708
+    ],
+    "stranger distance at the end": [
+     1.062602448054408,
+     1.085055553019585,
+     1.1479776825050232
+    ],
+    "memory at the end": [
+     0.1066437475040565,
+     0.1743446485692683,
+     0.25641806955990565
+    ],
+    "displacement at lag 50, less the jitter": [
+     1.624554482991286,
+     2.185310330748134,
+     3.5226467178875915
+    ]
+   }
+  }
+ },
+ "caption_length": {
+  "words_per_caption_by_captioner": {
+   "Gemma4": 215.93333333333334,
+   "JoyCaption": 173.49583333333334,
+   "Moondream3": 50.889583333333334,
+   "Qwen25VL": 87.91666666666666
+  },
+  "by_parameter": {
+   "jitter": {
+    "median_by_captioner": {
+     "Gemma4": 0.051964675877707325,
+     "JoyCaption": 0.03704624736734993,
+     "Moondream3": 0.028367624052769696,
+     "Qwen25VL": 0.03489577800366987
+    },
+    "spearman_with_length_within_generator": 0.9176470588235294,
+    "slope_of_log_on_log_length": 0.2759595080507839,
+    "ratio_for_a_doubling_of_length": 1.2107991001200729
+   },
+   "V": {
+    "median_by_captioner": {
+     "Gemma4": 0.29182588458019115,
+     "JoyCaption": 0.2645799575346821,
+     "Moondream3": 0.30133899497613675,
+     "Qwen25VL": 0.30796679562050255
+    },
+    "spearman_with_length_within_generator": -0.21176470588235297,
+    "slope_of_log_on_log_length": -0.054729857794851386,
+    "ratio_for_a_doubling_of_length": 0.9627747041586293
+   },
+   "Q": {
+    "median_by_captioner": {
+     "Gemma4": 0.5257359484535461,
+     "JoyCaption": 0.31762956134578035,
+     "Moondream3": 0.37324793281848223,
+     "Qwen25VL": 0.38763432848913815
+    },
+    "spearman_with_length_within_generator": 0.488235294117647,
+    "slope_of_log_on_log_length": 0.18847056072517723,
+    "ratio_for_a_doubling_of_length": 1.13955500280642
+   },
+   "tau0": {
+    "median_by_captioner": {
+     "Gemma4": 9.508312671168774,
+     "JoyCaption": 2.199782473933756,
+     "Moondream3": 1.388175156163551,
+     "Qwen25VL": 3.3913259448440516
+    },
+    "spearman_with_length_within_generator": 0.7735294117647058,
+    "slope_of_log_on_log_length": 0.7949531303127707,
+    "ratio_for_a_doubling_of_length": 1.7350210067347085
+   },
+   "alpha": {
+    "median_by_captioner": {
+     "Gemma4": 0.703645476343137,
+     "JoyCaption": 0.47836196841235207,
+     "Moondream3": 0.42031504427478916,
+     "Qwen25VL": 0.5540864196441865
+    },
+    "spearman_with_length_within_generator": 0.6529411764705881,
+    "slope_of_log_on_log_length": 0.21164337722961968,
+    "ratio_for_a_doubling_of_length": 1.1580065207859462
+   }
+  }
+ },
+ "by_network": {
+  "Flux2Klein + Gemma4": {
+   "150": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.05211461007856068,
+     "V": 0.25939404301741736,
+     "Q": 0.38537360203919074,
+     "tau0": 6.0975656659001585,
+     "alpha": 0.5816131361258289
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.052114570648632355,
+      "sd_of_log": 0.021379914343601644,
+      "detectable_ratio": 1.0883471198348154
+     },
+     "V": {
+      "median": 0.26009986523478135,
+      "sd_of_log": 0.0863858353763977,
+      "detectable_ratio": 1.407859486113524
+     },
+     "Q": {
+      "median": 0.35125317380767584,
+      "sd_of_log": 0.17065889528350175,
+      "detectable_ratio": 1.9655551959832076
+     },
+     "tau0": {
+      "median": 5.884409615519781,
+      "sd_of_log": 0.20326813142486158,
+      "detectable_ratio": 2.2364744844430913
+     },
+     "alpha": {
+      "median": 0.5781454783767743,
+      "sd_of_log": 0.07765520497686634,
+      "detectable_ratio": 1.3600193442880424
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.36787129807146257,
+      "sd_of_log": 0.08165931468805332,
+      "detectable_ratio": 1.3817549427792257
+     },
+     "stranger distance at the end": {
+      "median": 0.592195467692259,
+      "sd_of_log": 0.01776269062943073,
+      "detectable_ratio": 1.0728693194878216
+     },
+     "memory at the end": {
+      "median": 0.4121602886912158,
+      "sd": 0.04900069751319224,
+      "detectable_difference": 0.19403286276891457
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.11256588859328232,
+      "sd_of_log": 0.08806214078974887,
+      "detectable_ratio": 1.4172357035908578
+     }
+    }
+   },
+   "400": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.05349168795259953,
+     "V": 0.27634425978799093,
+     "Q": 0.46508573102346207,
+     "tau0": 7.164763294339619,
+     "alpha": 0.5264688762398434
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.05337763479044515,
+      "sd_of_log": 0.022888172328521323,
+      "detectable_ratio": 1.0948666099269364
+     },
+     "V": {
+      "median": 0.2841488016006153,
+      "sd_of_log": 0.10955650983983856,
+      "detectable_ratio": 1.543143617384016
+     },
+     "Q": {
+      "median": 0.44523899703763015,
+      "sd_of_log": 0.1347665590947784,
+      "detectable_ratio": 1.705141925022067
+     },
+     "tau0": {
+      "median": 7.087117131495589,
+      "sd_of_log": 0.20230584891468706,
+      "detectable_ratio": 2.227968738541093
+     },
+     "alpha": {
+      "median": 0.5184216160703397,
+      "sd_of_log": 0.08602042979954085,
+      "detectable_ratio": 1.4058238818469597
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.40545630144694966,
+      "sd_of_log": 0.07085315121596991,
+      "detectable_ratio": 1.3238764860511751
+     },
+     "stranger distance at the end": {
+      "median": 0.5832051850479447,
+      "sd_of_log": 0.020538499015115712,
+      "detectable_ratio": 1.0847269613543635
+     },
+     "memory at the end": {
+      "median": 0.3299459182489921,
+      "sd": 0.04542308512865559,
+      "detectable_difference": 0.17986624049456265
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.07744501045311164,
+      "sd_of_log": 0.154724358177386,
+      "detectable_ratio": 1.8453652034226482
+     }
+    }
+   },
+   "1000": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.05425610328509231,
+     "V": 0.3434429992152978,
+     "Q": 0.41436209034143173,
+     "tau0": 7.89849625373013,
+     "alpha": 0.5010115127148506
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.05450530822672501,
+      "sd_of_log": 0.024976269061319743,
+      "detectable_ratio": 1.1039569799324858
+     },
+     "V": {
+      "median": 0.3465865848338834,
+      "sd_of_log": 0.09168607621276792,
+      "detectable_ratio": 1.4377197317685784
+     },
+     "Q": {
+      "median": 0.4219488557486235,
+      "sd_of_log": 0.10878619836705905,
+      "detectable_ratio": 1.5384437722113822
+     },
+     "tau0": {
+      "median": 8.28923896997237,
+      "sd_of_log": 0.17849591905513656,
+      "detectable_ratio": 2.0275086609904824
+     },
+     "alpha": {
+      "median": 0.5066922416576444,
+      "sd_of_log": 0.059456185925712,
+      "detectable_ratio": 1.2654584715344108
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.4861471352228349,
+      "sd_of_log": 0.08178504369860377,
+      "detectable_ratio": 1.3824430366153708
+     },
+     "stranger distance at the end": {
+      "median": 0.6038378567458662,
+      "sd_of_log": 0.02218160307133273,
+      "detectable_ratio": 1.091807595188489
+     },
+     "memory at the end": {
+      "median": 0.2093370886279068,
+      "sd": 0.06127200928310231,
+      "detectable_difference": 0.24262477826163772
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.062029725527412295,
+      "sd_of_log": 0.31799920693485045,
+      "detectable_ratio": 3.5226467178875915
+     }
+    }
+   }
+  },
+  "Flux2Klein + Moondream3": {
+   "150": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.0319918961117891,
+     "V": 0.27573084668524855,
+     "Q": 0.233672262468004,
+     "tau0": 1.8290244865288925,
+     "alpha": 0.5690945187003963
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.03257365120744744,
+      "sd_of_log": 0.04265196514985251,
+      "detectable_ratio": 1.1839936404608526
+     },
+     "V": {
+      "median": 0.27432006757805627,
+      "sd_of_log": 0.07061157241517546,
+      "detectable_ratio": 1.3226106670469915
+     },
+     "Q": {
+      "median": 0.2458112602588666,
+      "sd_of_log": 0.1377235122151952,
+      "detectable_ratio": 1.725224668706153
+     },
+     "tau0": {
+      "median": 1.8274008199447145,
+      "sd_of_log": 0.14277868820140188,
+      "detectable_ratio": 1.760107277578922
+     },
+     "alpha": {
+      "median": 0.5660891270526887,
+      "sd_of_log": 0.04553360648496609,
+      "detectable_ratio": 1.1975812320953712
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.3590057828905534,
+      "sd_of_log": 0.05675438928370018,
+      "detectable_ratio": 1.251992041136272
+     },
+     "stranger distance at the end": {
+      "median": 0.5662519523779674,
+      "sd_of_log": 0.014982893374122003,
+      "detectable_ratio": 1.0611245381572976
+     },
+     "memory at the end": {
+      "median": 0.38366646507238755,
+      "sd": 0.038110364430921084,
+      "detectable_difference": 0.15090934388653143
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.13824398609665556,
+      "sd_of_log": 0.09475615532036695,
+      "detectable_ratio": 1.455304608921385
+     }
+    }
+   },
+   "400": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.03068516251679565,
+     "V": 0.3420236717111403,
+     "Q": 0.2298760998503213,
+     "tau0": 2.3998304397426122,
+     "alpha": 0.5450877493433424
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.030684818843997097,
+      "sd_of_log": 0.05339257728309976,
+      "detectable_ratio": 1.235435845783239
+     },
+     "V": {
+      "median": 0.333825396992792,
+      "sd_of_log": 0.06794859777018228,
+      "detectable_ratio": 1.3087372222488838
+     },
+     "Q": {
+      "median": 0.2391787134238451,
+      "sd_of_log": 0.13954577570526272,
+      "detectable_ratio": 1.737718559190119
+     },
+     "tau0": {
+      "median": 2.445424679823761,
+      "sd_of_log": 0.180931358161312,
+      "detectable_ratio": 2.0471562307861784
+     },
+     "alpha": {
+      "median": 0.5566245517444918,
+      "sd_of_log": 0.05625806724416962,
+      "detectable_ratio": 1.2495338737019477
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.416270283515493,
+      "sd_of_log": 0.045948266540382164,
+      "detectable_ratio": 1.1995492398707968
+     },
+     "stranger distance at the end": {
+      "median": 0.5624885996951683,
+      "sd_of_log": 0.01591446581455045,
+      "detectable_ratio": 1.0650460839076565
+     },
+     "memory at the end": {
+      "median": 0.2712246295319156,
+      "sd": 0.031019740451212554,
+      "detectable_difference": 0.1228319054127147
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.07583958873415533,
+      "sd_of_log": 0.11224871709024639,
+      "detectable_ratio": 1.5596824495975408
+     }
+    }
+   },
+   "1000": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.028286671327962754,
+     "V": 0.3692691772027689,
+     "Q": 0.29546603724438025,
+     "tau0": 3.523040952867759,
+     "alpha": 0.5697722942482052
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.02795195409653165,
+      "sd_of_log": 0.035581594930310746,
+      "detectable_ratio": 1.1513048226241136
+     },
+     "V": {
+      "median": 0.3692539724311303,
+      "sd_of_log": 0.03672863642945517,
+      "detectable_ratio": 1.1565460035421853
+     },
+     "Q": {
+      "median": 0.27953206040481493,
+      "sd_of_log": 0.117971098867357,
+      "detectable_ratio": 1.5954274887661046
+     },
+     "tau0": {
+      "median": 3.0994119409543126,
+      "sd_of_log": 0.15730344359663476,
+      "detectable_ratio": 1.8643078484199405
+     },
+     "alpha": {
+      "median": 0.5604577924747003,
+      "sd_of_log": 0.031458146327043884,
+      "detectable_ratio": 1.132658930047712
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.41727747725202036,
+      "sd_of_log": 0.048782561099172374,
+      "detectable_ratio": 1.2130878931328624
+     },
+     "stranger distance at the end": {
+      "median": 0.5619453038135547,
+      "sd_of_log": 0.019038593205015563,
+      "detectable_ratio": 1.0783035108506809
+     },
+     "memory at the end": {
+      "median": 0.26754337696193664,
+      "sd": 0.03914695828194501,
+      "detectable_difference": 0.1550140461183451
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.06550505468491659,
+      "sd_of_log": 0.149079842877106,
+      "detectable_ratio": 1.8045767195593017
+     }
+    }
+   }
+  },
+  "SD35Medium + Gemma4": {
+   "150": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.05652479636657485,
+     "V": 0.28829837290863003,
+     "Q": 0.5088290007052694,
+     "tau0": 7.377566414781239,
+     "alpha": 0.814691565981493
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.05715779670571096,
+      "sd_of_log": 0.02723506372959492,
+      "detectable_ratio": 1.1138754714421482
+     },
+     "V": {
+      "median": 0.28436986638434436,
+      "sd_of_log": 0.10335018518419202,
+      "detectable_ratio": 1.5056818528478
+     },
+     "Q": {
+      "median": 0.5179403985826873,
+      "sd_of_log": 0.1520101416033699,
+      "detectable_ratio": 1.8256378829089381
+     },
+     "tau0": {
+      "median": 7.576878589281042,
+      "sd_of_log": 0.1732142673366793,
+      "detectable_ratio": 1.9855451376592532
+     },
+     "alpha": {
+      "median": 0.8418190844721929,
+      "sd_of_log": 0.0860873990278436,
+      "detectable_ratio": 1.4061967341464199
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.4252002233715467,
+      "sd_of_log": 0.05886149820886685,
+      "detectable_ratio": 1.2624820211491294
+     },
+     "stranger distance at the end": {
+      "median": 0.5733249476755673,
+      "sd_of_log": 0.02747173854791795,
+      "detectable_ratio": 1.1149198675507774
+     },
+     "memory at the end": {
+      "median": 0.2822600697983978,
+      "sd": 0.055280331176102766,
+      "detectable_difference": 0.21889894342881813
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.13618874675412085,
+      "sd_of_log": 0.14755147704846863,
+      "detectable_ratio": 1.7936883668161498
+     }
+    }
+   },
+   "400": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.05940175963531373,
+     "V": 0.3122827910288939,
+     "Q": 0.5814683424212534,
+     "tau0": 8.091485775801575,
+     "alpha": 0.7209294351782556
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.059784922950562994,
+      "sd_of_log": 0.021698374137723984,
+      "detectable_ratio": 1.0897204309364426
+     },
+     "V": {
+      "median": 0.3051605535187786,
+      "sd_of_log": 0.08550836208374461,
+      "detectable_ratio": 1.4029762023391514
+     },
+     "Q": {
+      "median": 0.5901012067971493,
+      "sd_of_log": 0.1028412044569382,
+      "detectable_ratio": 1.5026502660648986
+     },
+     "tau0": {
+      "median": 8.530889076306636,
+      "sd_of_log": 0.16391183211689822,
+      "detectable_ratio": 1.9137367432069268
+     },
+     "alpha": {
+      "median": 0.7481865605298474,
+      "sd_of_log": 0.0722546999131528,
+      "detectable_ratio": 1.3312442275781418
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.4347595688169458,
+      "sd_of_log": 0.0728396704858,
+      "detectable_ratio": 1.3343314496844891
+     },
+     "stranger distance at the end": {
+      "median": 0.5430103881506568,
+      "sd_of_log": 0.02841894863388476,
+      "detectable_ratio": 1.1191095173146697
+     },
+     "memory at the end": {
+      "median": 0.2237293023748227,
+      "sd": 0.06900838252802353,
+      "detectable_difference": 0.27325925336797197
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.10011002436367886,
+      "sd_of_log": 0.17057676177011596,
+      "detectable_ratio": 1.9649160382428759
+     }
+    }
+   },
+   "1000": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.059746354480189744,
+     "V": 0.3424428260716559,
+     "Q": 0.6708101964224916,
+     "tau0": 7.467692226935643,
+     "alpha": 0.5743133664872259
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.05960997442473295,
+      "sd_of_log": 0.023818068809703507,
+      "detectable_ratio": 1.0989055617248533
+     },
+     "V": {
+      "median": 0.3371736775453584,
+      "sd_of_log": 0.08673466571848244,
+      "detectable_ratio": 1.4098055028631884
+     },
+     "Q": {
+      "median": 0.6721489148511448,
+      "sd_of_log": 0.10161602751475059,
+      "detectable_ratio": 1.495377883736889
+     },
+     "tau0": {
+      "median": 7.441575865687461,
+      "sd_of_log": 0.1929918009593401,
+      "detectable_ratio": 2.1472942099655397
+     },
+     "alpha": {
+      "median": 0.5752994527658966,
+      "sd_of_log": 0.07724896443785036,
+      "detectable_ratio": 1.3578333344521174
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.4355168303457223,
+      "sd_of_log": 0.06772126076606402,
+      "detectable_ratio": 1.3075596158604206
+     },
+     "stranger distance at the end": {
+      "median": 0.5189893994865391,
+      "sd_of_log": 0.03485073184678261,
+      "detectable_ratio": 1.1479776825050232
+     },
+     "memory at the end": {
+      "median": 0.1817786633565348,
+      "sd": 0.06475534135877611,
+      "detectable_difference": 0.25641806955990565
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.04646912330154602,
+      "sd_of_log": 0.23762918414154158,
+      "detectable_ratio": 2.562449308141416
+     }
+    }
+   }
+  },
+  "SD35Medium + Moondream3": {
+   "150": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.048032922960516415,
+     "V": 0.29598532602043215,
+     "Q": 0.24184666805722424,
+     "tau0": 4.550732138517511,
+     "alpha": 0.6990042411143065
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.047455405436785864,
+      "sd_of_log": 0.043240445569706076,
+      "detectable_ratio": 1.186755874830969
+     },
+     "V": {
+      "median": 0.2915709592353412,
+      "sd_of_log": 0.07849586763875721,
+      "detectable_ratio": 1.3645541942782036
+     },
+     "Q": {
+      "median": 0.2304187468442262,
+      "sd_of_log": 0.1639227421563743,
+      "detectable_ratio": 1.913819421390675
+     },
+     "tau0": {
+      "median": 4.1841803110696425,
+      "sd_of_log": 0.23764695400585523,
+      "detectable_ratio": 2.562629621417126
+     },
+     "alpha": {
+      "median": 0.7007264063052521,
+      "sd_of_log": 0.1088164925117485,
+      "detectable_ratio": 1.5386283329848331
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.39270640715242483,
+      "sd_of_log": 0.052756620001518595,
+      "detectable_ratio": 1.23232860826181
+     },
+     "stranger distance at the end": {
+      "median": 0.5568702502459226,
+      "sd_of_log": 0.015561322655311682,
+      "detectable_ratio": 1.063557790325711
+     },
+     "memory at the end": {
+      "median": 0.31977198102694726,
+      "sd": 0.04209290712159734,
+      "detectable_difference": 0.1666794083670072
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.15735039529461756,
+      "sd_of_log": 0.10038941022943965,
+      "detectable_ratio": 1.4881322100475534
+     }
+    }
+   },
+   "400": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.050555760738324816,
+     "V": 0.34016620353386334,
+     "Q": 0.32939451351486615,
+     "tau0": 7.283156806371844,
+     "alpha": 0.6778453674161308
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.05061874254161362,
+      "sd_of_log": 0.038884970590147665,
+      "detectable_ratio": 1.166463623623554
+     },
+     "V": {
+      "median": 0.33689939670874935,
+      "sd_of_log": 0.06348530688380014,
+      "detectable_ratio": 1.2858101538647482
+     },
+     "Q": {
+      "median": 0.32311328155631974,
+      "sd_of_log": 0.1176601901433414,
+      "detectable_ratio": 1.593464509565897
+     },
+     "tau0": {
+      "median": 7.218435707105698,
+      "sd_of_log": 0.1831631308535808,
+      "detectable_ratio": 2.065327882300214
+     },
+     "alpha": {
+      "median": 0.6809590728421075,
+      "sd_of_log": 0.07321371500616111,
+      "detectable_ratio": 1.3363092466837572
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.44216363519438046,
+      "sd_of_log": 0.04065543096366009,
+      "detectable_ratio": 1.1746700424078909
+     },
+     "stranger distance at the end": {
+      "median": 0.5508358607146099,
+      "sd_of_log": 0.017841327766748162,
+      "detectable_ratio": 1.0732034492557572
+     },
+     "memory at the end": {
+      "median": 0.2158143424741959,
+      "sd": 0.03737428549711387,
+      "detectable_difference": 0.14799462001526303
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.08814441162298753,
+      "sd_of_log": 0.12197370635438175,
+      "detectable_ratio": 1.620915698242885
+     }
+    }
+   },
+   "1000": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.05000610132738074,
+     "V": 0.3678047100690242,
+     "Q": 0.375705927190626,
+     "tau0": 9.583762917011523,
+     "alpha": 0.7002830887827438
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.04993808865811693,
+      "sd_of_log": 0.03603483931651528,
+      "detectable_ratio": 1.1533729894679792
+     },
+     "V": {
+      "median": 0.3720500216383005,
+      "sd_of_log": 0.03903898693648297,
+      "detectable_ratio": 1.1671752359866991
+     },
+     "Q": {
+      "median": 0.35347004663975534,
+      "sd_of_log": 0.096659901419734,
+      "detectable_ratio": 1.46631680517045
+     },
+     "tau0": {
+      "median": 9.612855590821795,
+      "sd_of_log": 0.19447638250203117,
+      "detectable_ratio": 2.1599545623975698
+     },
+     "alpha": {
+      "median": 0.6986196768573547,
+      "sd_of_log": 0.05812409212616621,
+      "detectable_ratio": 1.2588009769187278
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.46962550416881615,
+      "sd_of_log": 0.03906660714153768,
+      "detectable_ratio": 1.1673028974275856
+     },
+     "stranger distance at the end": {
+      "median": 0.5325878731757039,
+      "sd_of_log": 0.02510749956182114,
+      "detectable_ratio": 1.1045307961372681
+     },
+     "memory at the end": {
+      "median": 0.13523905142732673,
+      "sd": 0.026931613225451536,
+      "detectable_difference": 0.1066437475040565
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.08006014770714939,
+      "sd_of_log": 0.12253999244046854,
+      "detectable_ratio": 1.624554482991286
+     }
+    }
+   }
+  },
+  "ZImageTurbo + Gemma4": {
+   "150": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.04182273909286578,
+     "V": 0.20867944996168541,
+     "Q": 0.6471485689589894,
+     "tau0": 6.87829499720013,
+     "alpha": 0.6371453659867851
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.04238972239034111,
+      "sd_of_log": 0.037065327586545654,
+      "detectable_ratio": 1.1580889725068129
+     },
+     "V": {
+      "median": 0.20008721814558722,
+      "sd_of_log": 0.16103982441853695,
+      "detectable_ratio": 1.8920959267181399
+     },
+     "Q": {
+      "median": 0.6514959072151068,
+      "sd_of_log": 0.10533300385140709,
+      "detectable_ratio": 1.5175503383775224
+     },
+     "tau0": {
+      "median": 7.085648191523124,
+      "sd_of_log": 0.19783635265112842,
+      "detectable_ratio": 2.188884358180985
+     },
+     "alpha": {
+      "median": 0.6446588014599876,
+      "sd_of_log": 0.10377535208113138,
+      "detectable_ratio": 1.5082189162684234
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.354571017271133,
+      "sd_of_log": 0.08143384432038571,
+      "detectable_ratio": 1.3805218388811105
+     },
+     "stranger distance at the end": {
+      "median": 0.6249971193024852,
+      "sd_of_log": 0.013400936650979333,
+      "detectable_ratio": 1.0544981871812902
+     },
+     "memory at the end": {
+      "median": 0.4585545666948321,
+      "sd": 0.052287810723215755,
+      "detectable_difference": 0.2070491670003934
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.09073014835215726,
+      "sd_of_log": 0.12122311227800496,
+      "detectable_ratio": 1.6161051636192276
+     }
+    }
+   },
+   "400": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.04501632698548465,
+     "V": 0.2231893987926734,
+     "Q": 0.7484210156981496,
+     "tau0": 8.030932515283892,
+     "alpha": 0.5534522126718767
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.04510959536203983,
+      "sd_of_log": 0.01918258474406853,
+      "detectable_ratio": 1.0789185104607644
+     },
+     "V": {
+      "median": 0.21862834424483718,
+      "sd_of_log": 0.1296141901904247,
+      "detectable_ratio": 1.670705525882229
+     },
+     "Q": {
+      "median": 0.7492748240258327,
+      "sd_of_log": 0.08773240708485659,
+      "detectable_ratio": 1.4153864564217515
+     },
+     "tau0": {
+      "median": 7.964001898120456,
+      "sd_of_log": 0.13639717476887997,
+      "detectable_ratio": 1.7161874923905873
+     },
+     "alpha": {
+      "median": 0.5581845794513454,
+      "sd_of_log": 0.09090869768315496,
+      "detectable_ratio": 1.433300858570332
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.3974645030497571,
+      "sd_of_log": 0.0853970977430981,
+      "detectable_ratio": 1.4023582091850968
+     },
+     "stranger distance at the end": {
+      "median": 0.6287820361841998,
+      "sd_of_log": 0.013122453261163914,
+      "detectable_ratio": 1.053335992914051
+     },
+     "memory at the end": {
+      "median": 0.3856874369937417,
+      "sd": 0.054782367343134415,
+      "detectable_difference": 0.21692710725158376
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.047648183113254236,
+      "sd_of_log": 0.1318767640207149,
+      "detectable_ratio": 1.6857411910341757
+     }
+    }
+   },
+   "1000": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.04524177536089131,
+     "V": 0.2927164516643694,
+     "Q": 0.729057157585354,
+     "tau0": 6.866432981886531,
+     "alpha": 0.4462257394529855
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.04508151551114531,
+      "sd_of_log": 0.0231622344623371,
+      "detectable_ratio": 1.096055437724701
+     },
+     "V": {
+      "median": 0.27879467468749014,
+      "sd_of_log": 0.10506219702438092,
+      "detectable_ratio": 1.515923880168412
+     },
+     "Q": {
+      "median": 0.733566719865747,
+      "sd_of_log": 0.09610507926894676,
+      "detectable_ratio": 1.4630988673273242
+     },
+     "tau0": {
+      "median": 6.937365579407942,
+      "sd_of_log": 0.14725356805148368,
+      "detectable_ratio": 1.7915736729511609
+     },
+     "alpha": {
+      "median": 0.46136747202589923,
+      "sd_of_log": 0.0820906864452128,
+      "detectable_ratio": 1.3841171975526958
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.45550296548054153,
+      "sd_of_log": 0.06791715839149563,
+      "detectable_ratio": 1.3085743029976862
+     },
+     "stranger distance at the end": {
+      "median": 0.6138450184110151,
+      "sd_of_log": 0.01578662810413977,
+      "detectable_ratio": 1.0645070817607993
+     },
+     "memory at the end": {
+      "median": 0.2778395067825284,
+      "sd": 0.04891038690870864,
+      "detectable_difference": 0.19367525102019148
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.030614045016967826,
+      "sd_of_log": 0.22148783100802502,
+      "detectable_ratio": 2.403790976386026
+     }
+    }
+   }
+  },
+  "ZImageTurbo + Moondream3": {
+   "150": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.03148062044764925,
+     "V": 0.2255984591818162,
+     "Q": 0.3276687609496787,
+     "tau0": 2.5738559607492744,
+     "alpha": 0.5849835965336827
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.031122943500904193,
+      "sd_of_log": 0.05450027272981804,
+      "detectable_ratio": 1.2408666782800983
+     },
+     "V": {
+      "median": 0.2231140691596849,
+      "sd_of_log": 0.06453116779703963,
+      "detectable_ratio": 1.2911462471854187
+     },
+     "Q": {
+      "median": 0.3298240378650484,
+      "sd_of_log": 0.12459943401234534,
+      "detectable_ratio": 1.6378568467152408
+     },
+     "tau0": {
+      "median": 2.368865710036724,
+      "sd_of_log": 0.297092673949099,
+      "detectable_ratio": 3.2427669704796287
+     },
+     "alpha": {
+      "median": 0.5806977153482024,
+      "sd_of_log": 0.1092925150418285,
+      "detectable_ratio": 1.5415313102830945
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.298262166227487,
+      "sd_of_log": 0.05062565516797862,
+      "detectable_ratio": 1.2219737346751507
+     },
+     "stranger distance at the end": {
+      "median": 0.5601524468170238,
+      "sd_of_log": 0.011490860514881613,
+      "detectable_ratio": 1.0465525599926693
+     },
+     "memory at the end": {
+      "median": 0.49216690357640724,
+      "sd": 0.029208278195200478,
+      "detectable_difference": 0.11565888084021282
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.10167895341798464,
+      "sd_of_log": 0.11449665973231142,
+      "detectable_ratio": 1.573627779350417
+     }
+    }
+   },
+   "400": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.033152819219532316,
+     "V": 0.2293609023514662,
+     "Q": 0.40367237476928736,
+     "tau0": 3.905873262064984,
+     "alpha": 0.6069957119152936
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.033220149762763634,
+      "sd_of_log": 0.04480278114019695,
+      "detectable_ratio": 1.1941205368579233
+     },
+     "V": {
+      "median": 0.23170654625589052,
+      "sd_of_log": 0.06532931286846602,
+      "detectable_ratio": 1.2952333614143774
+     },
+     "Q": {
+      "median": 0.39126890755572685,
+      "sd_of_log": 0.10506546575502905,
+      "detectable_ratio": 1.5159435016758476
+     },
+     "tau0": {
+      "median": 3.5418179052895358,
+      "sd_of_log": 0.19889668973500976,
+      "detectable_ratio": 2.198094193340378
+     },
+     "alpha": {
+      "median": 0.5838488885698896,
+      "sd_of_log": 0.08201562307795124,
+      "detectable_ratio": 1.383705849548891
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.31240955085468813,
+      "sd_of_log": 0.0652772328662792,
+      "detectable_ratio": 1.2949662777880016
+     },
+     "stranger distance at the end": {
+      "median": 0.5557048304283027,
+      "sd_of_log": 0.012748244783524924,
+      "detectable_ratio": 1.0517763260375113
+     },
+     "memory at the end": {
+      "median": 0.46454303325994506,
+      "sd": 0.03810972222000102,
+      "detectable_difference": 0.1509068008610309
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.05913751279286251,
+      "sd_of_log": 0.14169908174178794,
+      "detectable_ratio": 1.7525988384656597
+     }
+    }
+   },
+   "1000": {
+    "fitted_to_the_whole_cell": {
+     "jitter": 0.03286658211051898,
+     "V": 0.2616623489711889,
+     "Q": 0.3973326456870361,
+     "tau0": 3.2958346534635354,
+     "alpha": 0.5223486980592186
+    },
+    "parameters": {
+     "jitter": {
+      "median": 0.032672360005712164,
+      "sd_of_log": 0.04286809153212304,
+      "detectable_ratio": 1.1850073558376764
+     },
+     "V": {
+      "median": 0.255212937777917,
+      "sd_of_log": 0.061103525570421605,
+      "detectable_ratio": 1.2737402064829202
+     },
+     "Q": {
+      "median": 0.4006197526969147,
+      "sd_of_log": 0.0948883130497004,
+      "detectable_ratio": 1.4560663951970236
+     },
+     "tau0": {
+      "median": 3.31756210531256,
+      "sd_of_log": 0.15638104057517516,
+      "detectable_ratio": 1.8575108295029228
+     },
+     "alpha": {
+      "median": 0.5396402850773754,
+      "sd_of_log": 0.06383359861042587,
+      "detectable_ratio": 1.287584721492563
+     }
+    },
+    "plain": {
+     "twin distance at the end": {
+      "median": 0.31318600373078537,
+      "sd_of_log": 0.06081333963093915,
+      "detectable_ratio": 1.2722774206101368
+     },
+     "stranger distance at the end": {
+      "median": 0.548711095914697,
+      "sd_of_log": 0.015334377979694015,
+      "detectable_ratio": 1.062602448054408
+     },
+     "memory at the end": {
+      "median": 0.4482292575656667,
+      "sd": 0.037324166778740675,
+      "detectable_difference": 0.14779616001575707
+     },
+     "displacement at lag 50, less the jitter": {
+      "median": 0.03234513463618624,
+      "sd_of_log": 0.17082259091842616,
+      "detectable_ratio": 1.9668296851102418
+     }
+    }
+   }
+  }
+ }
+}

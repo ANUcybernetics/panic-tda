@@ -1,0 +1,472 @@
+{
+  "experiment": "01a10613",
+  "generator": "Flux2Klein",
+  "avif_quality": [
+    50,
+    40
+  ],
+  "networks": {
+    "Gemma4": {
+      "network": [
+        "Flux2Klein",
+        "Gemma4"
+      ],
+      "steps": 40,
+      "text_state": 500,
+      "words_per_caption": 213.35,
+      "the_runs_own": {
+        "text_states": [
+          450,
+          550
+        ],
+        "step": 0.048714327955593065,
+        "two_steps": 0.05481382233905302,
+        "jitter": 0.04261483357213311
+      },
+      "replay_reproduces_the_stored_caption": 0,
+      "replay_distance_from_the_stored_caption": 0.042382063251686766,
+      "two_new_seeds_apart": {
+        "mean": 0.05429046005924221,
+        "median": 0.05160298181388118,
+        "quartiles": [
+          0.036023666292999273,
+          0.07232640768218329
+        ]
+      },
+      "the_stored_image": null,
+      "conditions": {
+        "replay again": {
+          "caption_distance_from_replay": {
+            "mean": -4.4408920985006264e-17,
+            "median": 0.0,
+            "quartiles": [
+              -2.220446049250313e-16,
+              2.220446049250313e-16
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": -1.0421000685086883e-15,
+          "as_a_share_of_the_runs_step": -9.116192883844868e-16,
+          "captions_identical_to_replay": 40,
+          "input_distance_from_stored_caption": -1.0824674490095276e-16,
+          "input_words_removed": 0.0,
+          "pixel_rms_from_replay": {
+            "mean": 0.0,
+            "median": 0.0,
+            "quartiles": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "new seed": {
+          "caption_distance_from_replay": {
+            "mean": 0.051520570286308166,
+            "median": 0.05096836381728065,
+            "quartiles": [
+              0.030680035875968847,
+              0.06383083363635997
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 1.2089820836470129,
+          "as_a_share_of_the_runs_step": 1.057606097599729,
+          "captions_identical_to_replay": 0,
+          "input_distance_from_stored_caption": -1.0824674490095276e-16,
+          "input_words_removed": 0.0,
+          "pixel_rms_from_replay": {
+            "mean": 0.23267739824950695,
+            "median": 0.21958967298269272,
+            "quartiles": [
+              0.19808923080563545,
+              0.25973257422447205
+            ]
+          }
+        },
+        "another new seed": {
+          "caption_distance_from_replay": {
+            "mean": 0.04790396186255709,
+            "median": 0.04410353754876256,
+            "quartiles": [
+              0.03369854881913342,
+              0.06243150445747914
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 1.1241147236084168,
+          "as_a_share_of_the_runs_step": 0.9833649333359441,
+          "captions_identical_to_replay": 0,
+          "input_distance_from_stored_caption": -1.0824674490095276e-16,
+          "input_words_removed": 0.0,
+          "pixel_rms_from_replay": {
+            "mean": 0.2251121424138546,
+            "median": 0.2126418650150299,
+            "quartiles": [
+              0.18137942999601364,
+              0.25324899703264236
+            ]
+          }
+        },
+        "full stop": {
+          "caption_distance_from_replay": {
+            "mean": 0.046138118112364866,
+            "median": 0.04167137354419559,
+            "quartiles": [
+              0.02994572346100538,
+              0.0610006519394333
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 1.0826774210972332,
+          "as_a_share_of_the_runs_step": 0.9471159728288437,
+          "captions_identical_to_replay": 0,
+          "input_distance_from_stored_caption": 0.004556967601081191,
+          "input_words_removed": 0.0,
+          "pixel_rms_from_replay": {
+            "mean": 0.04842441873624921,
+            "median": 0.039375459775328636,
+            "quartiles": [
+              0.03017052449285984,
+              0.06501288153231144
+            ]
+          }
+        },
+        "one word": {
+          "caption_distance_from_replay": {
+            "mean": 0.04400648325308074,
+            "median": 0.043511040535314405,
+            "quartiles": [
+              0.02570816394228298,
+              0.05831469286272653
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 1.032656461712845,
+          "as_a_share_of_the_runs_step": 0.9033581104351087,
+          "captions_identical_to_replay": 0,
+          "input_distance_from_stored_caption": 0.0018726942420809745,
+          "input_words_removed": 0.675,
+          "pixel_rms_from_replay": {
+            "mean": 0.06004067021422088,
+            "median": 0.04993483982980251,
+            "quartiles": [
+              0.0384820569306612,
+              0.07370006665587425
+            ]
+          }
+        },
+        "one sentence": {
+          "caption_distance_from_replay": {
+            "mean": 0.041351276282562466,
+            "median": 0.03582219237738693,
+            "quartiles": [
+              0.02366603158009728,
+              0.052410377651230855
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 0.9703493552912309,
+          "as_a_share_of_the_runs_step": 0.8488524427609347,
+          "captions_identical_to_replay": 0,
+          "input_distance_from_stored_caption": 0.014379341199764039,
+          "input_words_removed": 20.25,
+          "pixel_rms_from_replay": {
+            "mean": 0.08277425887063146,
+            "median": 0.07736505568027496,
+            "quartiles": [
+              0.052142431028187275,
+              0.10509591922163963
+            ]
+          }
+        },
+        "one step on": {
+          "caption_distance_from_replay": {
+            "mean": 0.05624487185681053,
+            "median": 0.052448589833512194,
+            "quartiles": [
+              0.039823467118874745,
+              0.07211680384331012
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 1.3198425792654143,
+          "as_a_share_of_the_runs_step": 1.1545858111412755,
+          "captions_identical_to_replay": 0,
+          "input_distance_from_stored_caption": 0.05608359590896209,
+          "input_words_removed": 0.725,
+          "pixel_rms_from_replay": {
+            "mean": 0.18000466031953694,
+            "median": 0.16181883215904236,
+            "quartiles": [
+              0.1308235451579094,
+              0.22402920201420784
+            ]
+          }
+        },
+        "word and seed": {
+          "caption_distance_from_replay": {
+            "mean": 0.05098509419811106,
+            "median": 0.045007148542572595,
+            "quartiles": [
+              0.03518863025635724,
+              0.06837521370246091
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 1.1964165977982715,
+          "as_a_share_of_the_runs_step": 1.0466139293677206,
+          "captions_identical_to_replay": 0,
+          "input_distance_from_stored_caption": 0.0018726942420809745,
+          "input_words_removed": 0.675,
+          "pixel_rms_from_replay": {
+            "mean": 0.2338893186300993,
+            "median": 0.22154276818037033,
+            "quartiles": [
+              0.19794989004731178,
+              0.26640723645687103
+            ]
+          }
+        },
+        "same image": {
+          "caption_distance_from_replay": {
+            "mean": 0.04070877028296303,
+            "median": 0.034960399366736894,
+            "quartiles": [
+              0.024025493574988704,
+              0.04591659544399257
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 0.9552723047493843,
+          "as_a_share_of_the_runs_step": 0.8356631814786047,
+          "captions_identical_to_replay": 0,
+          "input_distance_from_stored_caption": -1.0824674490095276e-16,
+          "input_words_removed": 0.0,
+          "pixel_rms_from_replay": null
+        }
+      }
+    },
+    "Moondream3": {
+      "network": [
+        "Flux2Klein",
+        "Moondream3"
+      ],
+      "steps": 40,
+      "text_state": 500,
+      "words_per_caption": 53.95,
+      "the_runs_own": {
+        "text_states": [
+          450,
+          550
+        ],
+        "step": 0.03100415422295685,
+        "two_steps": 0.039410840222145915,
+        "jitter": 0.022597468223767785
+      },
+      "replay_reproduces_the_stored_caption": 11,
+      "replay_distance_from_the_stored_caption": 0.01476061133516906,
+      "two_new_seeds_apart": {
+        "mean": 0.031835546914304236,
+        "median": 0.0244688676412933,
+        "quartiles": [
+          0.018225679930122807,
+          0.0415923709262318
+        ]
+      },
+      "the_stored_image": null,
+      "conditions": {
+        "replay again": {
+          "caption_distance_from_replay": {
+            "mean": -1.3322676295501878e-16,
+            "median": 0.0,
+            "quartiles": [
+              -4.440892098500626e-16,
+              1.3877787807814457e-16
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": -5.8956499744025415e-15,
+          "as_a_share_of_the_runs_step": -4.297061677508099e-15,
+          "captions_identical_to_replay": 40,
+          "input_distance_from_stored_caption": -1.27675647831893e-16,
+          "input_words_removed": 0.0,
+          "pixel_rms_from_replay": {
+            "mean": 0.0,
+            "median": 0.0,
+            "quartiles": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "new seed": {
+          "caption_distance_from_replay": {
+            "mean": 0.035075584301483505,
+            "median": 0.03328147718341212,
+            "quartiles": [
+              0.015155558042160289,
+              0.047289033413518866
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 1.5521908894462506,
+          "as_a_share_of_the_runs_step": 1.1313188564747878,
+          "captions_identical_to_replay": 0,
+          "input_distance_from_stored_caption": -1.27675647831893e-16,
+          "input_words_removed": 0.0,
+          "pixel_rms_from_replay": {
+            "mean": 0.2817607276141644,
+            "median": 0.2890253812074661,
+            "quartiles": [
+              0.23886125534772873,
+              0.3222452253103256
+            ]
+          }
+        },
+        "another new seed": {
+          "caption_distance_from_replay": {
+            "mean": 0.03114505121045067,
+            "median": 0.025071729812857768,
+            "quartiles": [
+              0.012909302450452409,
+              0.04471484583954882
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 1.3782540106724268,
+          "as_a_share_of_the_runs_step": 1.004544455123033,
+          "captions_identical_to_replay": 1,
+          "input_distance_from_stored_caption": -1.27675647831893e-16,
+          "input_words_removed": 0.0,
+          "pixel_rms_from_replay": {
+            "mean": 0.2828525435179472,
+            "median": 0.2835417240858078,
+            "quartiles": [
+              0.25885750353336334,
+              0.30970895290374756
+            ]
+          }
+        },
+        "full stop": {
+          "caption_distance_from_replay": {
+            "mean": 0.02653855940309959,
+            "median": 0.020287229390245465,
+            "quartiles": [
+              0.005239364093305027,
+              0.03690364805569088
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 1.1744041031634955,
+          "as_a_share_of_the_runs_step": 0.8559678555414121,
+          "captions_identical_to_replay": 4,
+          "input_distance_from_stored_caption": 0.0130672311396481,
+          "input_words_removed": 0.0,
+          "pixel_rms_from_replay": {
+            "mean": 0.08969805543310941,
+            "median": 0.08421650156378746,
+            "quartiles": [
+              0.0634974492713809,
+              0.11044159531593323
+            ]
+          }
+        },
+        "one word": {
+          "caption_distance_from_replay": {
+            "mean": 0.031530846255537905,
+            "median": 0.025538556711454996,
+            "quartiles": [
+              0.01663791383184332,
+              0.04252139079212042
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 1.3953265004428277,
+          "as_a_share_of_the_runs_step": 1.0169877890812151,
+          "captions_identical_to_replay": 2,
+          "input_distance_from_stored_caption": 0.005631407915647521,
+          "input_words_removed": 0.875,
+          "pixel_rms_from_replay": {
+            "mean": 0.13731065252795815,
+            "median": 0.13575339317321777,
+            "quartiles": [
+              0.0912205595523119,
+              0.1664491705596447
+            ]
+          }
+        },
+        "one sentence": {
+          "caption_distance_from_replay": {
+            "mean": 0.059976023312041035,
+            "median": 0.04942923493849016,
+            "quartiles": [
+              0.024014073790537827,
+              0.08794918057238557
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 2.6541036685233115,
+          "as_a_share_of_the_runs_step": 1.9344511990471305,
+          "captions_identical_to_replay": 0,
+          "input_distance_from_stored_caption": 0.02614128311970515,
+          "input_words_removed": 10.775,
+          "pixel_rms_from_replay": {
+            "mean": 0.23630025368183852,
+            "median": 0.24011322110891342,
+            "quartiles": [
+              0.19164786860346794,
+              0.27755559235811234
+            ]
+          }
+        },
+        "one step on": {
+          "caption_distance_from_replay": {
+            "mean": 0.028006764299460772,
+            "median": 0.024206680755935295,
+            "quartiles": [
+              0.012451706679379088,
+              0.03974222349422393
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 1.239376200118009,
+          "as_a_share_of_the_runs_step": 0.903322957886828,
+          "captions_identical_to_replay": 2,
+          "input_distance_from_stored_caption": 0.0351922406543196,
+          "input_words_removed": -0.675,
+          "pixel_rms_from_replay": {
+            "mean": 0.21583831012248994,
+            "median": 0.22426894307136536,
+            "quartiles": [
+              0.17708178237080574,
+              0.2559460550546646
+            ]
+          }
+        },
+        "word and seed": {
+          "caption_distance_from_replay": {
+            "mean": 0.04061796811262951,
+            "median": 0.031800613760229746,
+            "quartiles": [
+              0.02375172133775852,
+              0.05534625656653164
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 1.7974565871900616,
+          "as_a_share_of_the_runs_step": 1.3100814755512395,
+          "captions_identical_to_replay": 0,
+          "input_distance_from_stored_caption": 0.005631407915647521,
+          "input_words_removed": 0.875,
+          "pixel_rms_from_replay": {
+            "mean": 0.2823198724538088,
+            "median": 0.28646326065063477,
+            "quartiles": [
+              0.2537265680730343,
+              0.30562879890203476
+            ]
+          }
+        },
+        "same image": {
+          "caption_distance_from_replay": {
+            "mean": 0.018006389904395195,
+            "median": 0.007582391620921947,
+            "quartiles": [
+              0.001322778160390975,
+              0.026749765323210772
+            ]
+          },
+          "as_a_share_of_the_runs_jitter": 0.7968321816448561,
+          "as_a_share_of_the_runs_step": 0.5807734594179791,
+          "captions_identical_to_replay": 7,
+          "input_distance_from_stored_caption": -1.27675647831893e-16,
+          "input_words_removed": 0.0,
+          "pixel_rms_from_replay": null
+        }
+      }
+    }
+  }
+}
