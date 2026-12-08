@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T22:07:45Z'
+updated_date: '2026-12-08T23:37:25Z'
 labels:
   - analysis
   - paper
@@ -46,10 +46,10 @@ WHAT WOULD COUNT AGAINST A CANDIDATE. Fitted to the panel's 150 states, it has t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Each candidate is written down, with how each parameter is estimated from the data and the noise estimated jointly with the rest
-- [ ] #2 Fitted per network on the panel, each candidate is checked against the panel's curves and, projected forward, against the follow-up's displacement to a separation of 500, its memory to 1,000 states and its ageing, with the one-timescale form reported as the baseline
-- [ ] #3 The chosen model's predictions for TASK-112's arms are written down before those data are read, and given to TASK-113 to size the arms
-- [ ] #4 A write-up in backlog/docs/
+- [x] #1 Each candidate is written down, with how each parameter is estimated from the data and the noise estimated jointly with the rest
+- [x] #2 Fitted per network on the panel, each candidate is checked against the panel's curves and, projected forward, against the follow-up's displacement to a separation of 500, its memory to 1,000 states and its ageing, with the one-timescale form reported as the baseline
+- [x] #3 The chosen model's predictions for TASK-112's arms are written down before those data are read, and given to TASK-113 to size the arms
+- [x] #4 A write-up in backlog/docs/
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -74,4 +74,6 @@ NEXT, for AC#1-2: write the confined waiting model down (waiting-time tail, jump
 FOR TASK-113. Runs of 150 states do not fix the ageing exponent. An arm that is to be read through the model needs runs longer than 150 states (the fits separate over ages 100-400), or the arms are compared on early quantities only.
 
 LEAD FROM TASK-77 (2026-12-09, its note and scripts now deleted; last at commit ca6d833). Runs return to a near-verbatim earlier caption after moving away: in the follow-up at 1,000 states 0.66 of Gemma4 runs and 0.13 of Moondream3 runs beat a drift-matched Gaussian null on 'return after excursion' (panel at 150 states: 0.13 of runs overall). The null overstates excursions, so the size is not settled; a null built from the runs' own steps is the test. It bears on the wait models: a jump to a fresh place never returns, so returns would mean a run has a limited set of places.
+
+WRITTEN UP 2026-12-09 (Claude): backlog/docs/waiting-model.md; analysis/waiting_model.py and analysis/arm_predictions.py with their JSON. Six clocks for a confined offset were fitted to the panel and projected to the follow-up. The three stationary ones (one timescale, two timescales, a gamma rate for each run) overpredict follow-up displacement 1.27-2.00 times and predict no ageing; fitted to the follow-up itself the one-timescale form still has an rms log error of 0.29-0.42. Waits with full jumps (a trap model, five parameters) predicts displacement within 0.74-1.23, ageing exponent 0.23-0.60 against 0.27-0.57 observed. alpha is below 1 in 15 of 16 panel networks (median 0.53), tau0 1.2-12 states (median 3.1). CHOSEN: waits with full jumps. The part-jump (6 parameters) and two-scale (7) variants fit the panel better (0.070 and 0.047 against 0.077) and predict the follow-up no better (0.19 and 0.17 against 0.17). MISSES of the chosen model: twin distance flat after state 150 where the observed rises, so memory at 1,000 is overpredicted in the Gemma4 networks (0.36-0.45 against 0.18-0.27); lag exponent 0.58-0.69 against 0.43-0.53; the still share overpredicted by 0.15-0.37 and late displacement too concentrated in a few runs. AC#3: an arm of five prompts by eight runs detects (median over six networks, 150 states) jitter x1.17, twin distance x1.26, tau0 x2.21, alpha x1.46, memory +-0.18; running to 1,000 states changes these to x1.13, x1.29, x1.95, x1.28, +-0.17. Predictions for the caption-length and fixed-seed arms are in the write-up, made before those arms exist. Not done: Sungyeon has not reviewed the model choice; no jump has been identified in a single run.
 <!-- SECTION:NOTES:END -->

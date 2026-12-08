@@ -145,17 +145,20 @@ Each has its JSON beside the script.
   and ages, and ranks the six follow-up networks as the captions do (0.94 for
   the ageing exponent). It does not confirm how much of a prompt is remembered
   (`image_side.py`).
-- **Runs are confined, and stationary models fail.** From state 150 over the
-  next 800, a run moves 0.20--0.36 while the distance to its twin grows
-  0.01--0.12. Late in a run it sits within two jitters of where it was fifty
-  states earlier 33--75% of the time, against 1--17% near the start. One or
-  two timescales, or a power law, fitted to the panel overpredict the
-  follow-up's movement by 1.1--3.8 times. A confined walk with lengthening
-  waits is the candidate left (`minimal_model.py`, TASK-117).
-- **Jitter does not need a new seed.** With one seed held at every step the
-  loop is a deterministic map, and it keeps about four-fifths of its jitter.
-  One run of six reaches a cycle in 150 states. Measured on one network so
-  far (`fixed_seed_check.py`).
+- **Runs are confined.** From state 150 over the next 800, a run moves
+  0.20--0.36 while the distance to its twin grows 0.01--0.12. Late in a run it
+  sits within two jitters of where it was fifty states earlier 33--75% of the
+  time, against 1--17% near the start (`minimal_model.py`).
+- **A run waits and jumps.** A trap model with heavy-tailed waits, fitted to
+  the panel's 150 states, predicts the follow-up's displacement to within
+  0.74--1.23 and its slowing with age. Stationary models overpredict by
+  1.3--2.0 times. The waits have no mean in 15 of 16 networks, and the
+  captioner sets them more than the generator does (`waiting-model.md`).
+- **Jitter is the captioner's response to small differences between images.**
+  Re-encoding one image at another quality moves its caption by 0.8--1.0 of a
+  jitter, and a new seed by 1.2--1.6. With one seed held at every step the
+  loop keeps about four-fifths of its jitter, measured on one network so far
+  (`drift-and-memory.md`, "Where the jitter comes from").
 - **Twin distance is mostly the single pair.** At the end of a run it splits
   10% prompt, 7% network, 13% prompt-on-network and 70% the pair itself, which
   sizes any test of what about a prompt predicts memory (`prompt_pilot.py`).
@@ -183,16 +186,16 @@ has a run covered its region by a separation of 500 states.
 Each of these was tried and dropped. The task holds the finding and what it
 rested on; the note and scripts were last present at the commit given.
 
-| analysis                             | why it was dropped                                                                                                                                              | task              | last at   |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | --------- |
-| Markov state model, escape times     | each run keeps to its own region: a partition coarse enough for runs to share states is one they never leave, and a finer one gives states private to one run   | TASK-76, archived | `ca6d833` |
-| EVoC outliers as sparse space        | outliers are as dense as clustered points, the outlier set changes wholesale with the hyperparameters, and three quarters of outlier time is runs that end there | TASK-75           | `ca6d833` |
-| persistent homology                  | Rips diagrams are predicted by distance statistics; sliding-window loops at 1,000 states are rewordings of one settled caption                                  | TASK-77           | `ca6d833` |
-| finite-time Lyapunov exponents       | distances on the unit sphere are bounded, and the fits never worked                                                                                             | TASK-73           | `ca6d833` |
-| a stationary regime after a burn-in  | step size is steady from state 25, but a steady step is jitter; twins keep separating and displacement keeps growing                                            | TASK-90, TASK-103 | `ca6d833` |
-| noise share of a step, old runs      | measured on the 200-step runs of the old lineup; re-measured on the panel as jitter                                                                             | TASK-89           | `ca6d833` |
-| whose prior the chain samples from   | presumes a stationary distribution the panel does not reach                                                                                                     | TASK-91, archived | none      |
-| one or two timescales, a power law   | fitted to the panel, each overpredicts the follow-up's movement by 1.1--3.8 times                                                                               | TASK-117          | live      |
+| analysis                            | why it was dropped                                                                                                                                               | task              | last at   |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | --------- |
+| Markov state model, escape times    | each run keeps to its own region: a partition coarse enough for runs to share states is one they never leave, and a finer one gives states private to one run    | TASK-76, archived | `ca6d833` |
+| EVoC outliers as sparse space       | outliers are as dense as clustered points, the outlier set changes wholesale with the hyperparameters, and three quarters of outlier time is runs that end there | TASK-75           | `ca6d833` |
+| persistent homology                 | Rips diagrams are predicted by distance statistics; sliding-window loops at 1,000 states are rewordings of one settled caption                                   | TASK-77           | `ca6d833` |
+| finite-time Lyapunov exponents      | distances on the unit sphere are bounded, and the fits never worked                                                                                              | TASK-73           | `ca6d833` |
+| a stationary regime after a burn-in | step size is steady from state 25, but a steady step is jitter; twins keep separating and displacement keeps growing                                             | TASK-90, TASK-103 | `ca6d833` |
+| noise share of a step, old runs     | measured on the 200-step runs of the old lineup; re-measured on the panel as jitter                                                                              | TASK-89           | `ca6d833` |
+| whose prior the chain samples from  | presumes a stationary distribution the panel does not reach                                                                                                      | TASK-91, archived | none      |
+| stationary models of a run's offset | one or two timescales, or a rate for each run, fitted to the panel overpredict the follow-up's displacement by 1.3--2.0 times and predict no slowing             | TASK-117          | live      |
 
 No analysis rests on EVoC's cluster labels. `mix cluster.recompute` and
 `mix experiment.diagrams` still exist and are run only on request.
@@ -270,18 +273,17 @@ variants' (TASK-101).
 | TASK-100 encoder truncation       | methods                 | share of captions cut at 512 tokens; measured, reporting open   |
 | TASK-92 captioner decoding        | closed                  | why the captioner contributes no noise (decision-02)            |
 | TASK-93 seed recording            | closed                  | attributable within-condition variation; RQ2 rests on it        |
-| TASK-117 a model of the curves    | open, first             | stationary forms fail; a confined waiting model is next to fit  |
+| TASK-117 a model of the curves    | written up              | a trap model passes the out-of-sample test; three misses listed |
 | TASK-116 content of the captions  | open, pilots done       | where runs go, set against Hintze's motifs; a sample is next    |
 | TASK-118 embedder and judgement   | open, people's scores   | holds under BGE-M3 and a model judge, but for convergence       |
-| TASK-112, 113 seed and length     | open, after 117         | a fixed seed does not quiet the loop; the seed arm is restated  |
+| TASK-112, 113 seed and length     | open, arms sized        | short arms with more runs; predictions are in the model note    |
 | TASK-114, 115 predictors          | open                    | what about a prompt predicts how much is kept over 150 states   |
 | TASK-111 text-only and history    | deferred                | the arms that move toward Kong et al.'s design                  |
 
-The open tasks ask why the loop does what the description says. TASK-117 and
-TASK-116 run first, on data already held, with TASK-118 beside them. TASK-113's
-arms wait on TASK-117, whose model says before any GPU time what each arm
-should show (`analysis/follow_up_premises.py` is the check that a single
-timescale does not fit).
+The open tasks ask why the loop does what the description says. TASK-117's
+model says what each of TASK-113's arms should show and how large an arm has to
+be (`waiting-model.md`). TASK-116 and TASK-118 run beside it on data already
+held.
 
 ## What the instrument is
 

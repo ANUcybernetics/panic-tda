@@ -104,15 +104,6 @@ zero (-0.006 to 0.002). Read off the redraws, the jitter at that step is 0.041
 of a 0.045 step, which is 91% (84--97%). The chain's own estimate at the same
 step is 85%. So four-fifths is the cautious figure.
 
-A new seed alone produces the jitter, and the jitter also appears without one.
-`analysis/fixed_seed_check.py` (TASK-112) ran Flux2Klein + Gemma4 with one seed
-held at every step, which makes the loop a deterministic map. Its jitter is
-0.034--0.038, against 0.041--0.044 for the follow-up's fresh-seed runs of the
-same prompts, so about four-fifths of it remains. That is one network and six
-runs. A redrawn image differs in detail whether the seed changed or only the
-caption did, so the name describes what the part does and leaves its source
-open.
-
 The redraws show two more things. Five of the 528 gave the very caption the
 run had produced, all five with Moondream3. In the Flux2Dev cells, 28 of the
 40 images in each batch were left as stored. All 112 of their captions came
@@ -121,6 +112,41 @@ back identical, so changing part of a batch does not disturb the rest.
 This is why the runs look busier than they are. Most of the difference between
 one caption and the next is detail that the generator redraws at every step,
 and none of it carries forward.
+
+### Where the jitter comes from
+
+The jitter is the captioner's response to small differences between images. A
+new seed is one way to make such a difference, and not the only one.
+`analysis/jitter_source.py` (TASK-113) takes 40 stored steps at text state 500
+of the follow-up, for Flux2Klein with Gemma4 and with Moondream3, and replays
+each with one thing changed. The table gives how far the caption moved, as a
+share of the network's jitter (0.043 and 0.023), and how far the image moved,
+as the root mean square difference in pixel values on a scale of 0 to 1.
+
+| What changed | Gemma4: caption | Gemma4: image | Moondream3: caption | Moondream3: image |
+| --- | --- | --- | --- | --- |
+| nothing | 0 | 0 | 0 | 0 |
+| the same image, stored at AVIF quality 40 in place of 50 | 0.96 | | 0.80 | |
+| a full stop added to or taken off the caption | 1.08 | 0.048 | 1.17 | 0.090 |
+| one word dropped from the caption | 1.03 | 0.060 | 1.40 | 0.137 |
+| one sentence dropped | 0.97 | 0.083 | 2.65 | 0.236 |
+| a new seed | 1.21 | 0.233 | 1.55 | 0.282 |
+
+With nothing changed the caption repeats exactly, in all 40 steps of both, so
+a step is deterministic given its inputs. Any change to the image moves the
+caption by about one jitter. With Gemma4 the size of the change makes little
+difference: an image 0.048 away gives 1.08 and one 0.233 away gives 1.21.
+Storing the same pixels at another quality is enough. Moondream3's captions
+are 54 words against Gemma4's 213, so a dropped sentence is a large part of
+one, and it moves the image as far as a new seed does.
+
+Holding the seed fixed therefore removes little. `analysis/fixed_seed_check.py`
+(TASK-112) ran Flux2Klein + Gemma4 with one seed held at every step. Its
+jitter is 0.034--0.038, against 0.041--0.044 for the follow-up's fresh-seed
+runs of the same prompts, so about four-fifths of it remains. That is one
+network and six runs.
+
+<!-- TODO(write-up): recheck against `analysis/jitter_source.json` and `analysis/fixed_seed_check.json`, and add the Moondream3 fixed-seed passes when they are in -->
 
 ## A run moves away from its twin, and memory falls slowly
 
@@ -546,7 +572,7 @@ It leaves out:
 
 - How a run moves, as distinct from how far. A run that holds a scene for sixty
   states and then changes it, and one that changes a little at every step, can
-  have the same displacement curve. TASK-117's model is the attempt to tell
+  have the same displacement curve. `waiting-model.md` fits models that tell
   them apart.
 - Where runs go. The Flux2Dev + Gemma4 network ends most of its runs in
   high-contrast red and black. A person sees that at once; here it shows only

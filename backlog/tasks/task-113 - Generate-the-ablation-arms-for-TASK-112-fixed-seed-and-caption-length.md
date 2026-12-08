@@ -4,7 +4,7 @@ title: 'Generate the ablation arms for TASK-112: fixed seed and caption length'
 status: To Do
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T20:59:13Z'
+updated_date: '2026-12-08T23:37:25Z'
 labels:
   - experiment
   - gpu
@@ -47,4 +47,6 @@ FIXED-SEED CHECK, 2026-12-09 (Claude; details in TASK-112's notes and analysis/f
 FOR THE DESIGN. Do not spend GPU-days on a fixed-seed arm sized as a noise ablation. Before sizing it: run the same check on a short-caption network (Flux2Klein + Moondream3) to see whether cycles arrive within a few hundred states, and decide with Sungyeon whether the arm is now about attractors of the deterministic loop. TASK-117's first pass also says runs of 150 states do not fix the ageing exponent, so any arm that is to be read through the model needs a longer horizon on fewer runs.
 
 AGREED WITH BEN 2026-12-09. The fixed-seed arm does not run as a noise ablation: a fixed seed keeps about four fifths of the jitter (analysis/fixed_seed_check.py). Before any arm is sized, two pilots run: the fixed-seed check repeated on a short-caption pair (Flux2Klein + Moondream3), and a test of where the jitter comes from (one caption redrawn at a new seed, against a slightly changed caption at the same seed). The caption-length arm, if it is to be read through TASK-117's model, needs longer runs on fewer prompts than 150 states. Still to settle with Sungyeon: whether the fixed-seed arm is restated as a question about attractors of the deterministic loop.
+
+ARM SIZING FROM TASK-117, 2026-12-09 (Claude; backlog/docs/waiting-model.md, analysis/arm_predictions.json). Run the arms short. One cell of five prompts by eight runs learns almost nothing more from 1,000 states than from 150: the spread is between runs. At 150 states one cell detects a ratio of 1.17 in jitter, 1.26 in twin distance, 2.2 in tau0 and 1.5 in alpha. Across the panel's captioners a doubling of caption length goes with 1.21 times the jitter and 1.74 times the tau0, so a two-fold length contrast needs about 80 runs an arm to show in tau0, or the contrast should be four-fold. Cap captions at a sentence end: captions cut mid-sentence took larger steps (decision-01). JITTER-SOURCE PILOT (analysis/jitter_source.py, analysis/jitter_source.json; Flux2Klein with Gemma4 and with Moondream3, 40 steps at state 500): a step replayed unchanged repeats exactly; the same image stored at AVIF quality 40 moves the caption 0.96 and 0.80 of a jitter; a full stop toggled in the caption 1.08 and 1.17; a new seed 1.21 and 1.55. So the jitter is the captioner's response to small image differences, and the seed arm as written (does a fixed seed remove the jitter?) is already answered: it removes about a fifth. Still running: the Moondream3 fixed-seed passes and the stored-image control.
 <!-- SECTION:NOTES:END -->

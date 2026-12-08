@@ -7,7 +7,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T20:41:53Z'
+updated_date: '2026-12-08T23:37:25Z'
 labels:
   - analysis
   - paper
@@ -72,4 +72,6 @@ FEW CYCLES IN 150 STATES. One run of six repeats a caption (state 130 returns to
 Two prompts that share a seed sit slightly closer than two that do not (0.59 against 0.61-0.63).
 
 WHAT THIS CHANGES. (1) The hypothesis in AC#1 for this arm should be restated: the question is no longer what seed noise contributes, since removing it changes little, and becomes whether the deterministic loop has attractors and how long it takes to reach them. (2) A direct test of where the jitter comes from is cheaper than the arm: from one stored caption, generate with the same seed from a lightly reworded caption, and with a new seed from the same caption, and compare the two successors. (3) If the arm runs, pair Flux2Klein with Moondream3 as well as Gemma4, and size the runs from a pilot of time to first cycle.
+
+2026-12-09 (Claude): the seed arm's premise is answered by the pilot recorded on TASK-113. Jitter is the captioner's response to small differences between images, of which a new seed is one source; re-encoding the same image is enough. A fixed seed removes about a fifth of it (one network). What a seed arm could still show is whether the waits change (tau0, alpha), and one cell detects only a ratio of 2.2 and 1.5 there (backlog/docs/waiting-model.md).
 <!-- SECTION:NOTES:END -->
