@@ -147,14 +147,16 @@ Seven cheap analyses of December 2026, each with its JSON beside the script.
   waits is the candidate left (`minimal_model.py`, TASK-117).
 - **Jitter does not need a new seed.** With one seed held at every step the
   loop is a deterministic map, and it keeps about four-fifths of its jitter.
-  One run of six reaches a cycle in 150 states. One network
-  (`fixed_seed_check.py`).
+  One run of six reaches a cycle in 150 states. Measured on one network so
+  far (`fixed_seed_check.py`).
 - **Twin distance is mostly the single pair.** At the end of a run it splits
   10% prompt, 7% network, 13% prompt-on-network and 70% the pair itself, which
   sizes any test of what about a prompt predicts memory (`prompt_pilot.py`).
 - **Words fade and a style arrives.** Prompt words survive 0.14--0.50 at state
   149 and 0.04--0.35 at 999. The words that gain are colours and intensity
   words, particular to the captioner (`caption_words.py`).
+
+<!-- TODO(write-up): update the fixed-seed figures from `analysis/fixed_seed_check.json` once the Moondream3 passes are in -->
 
 ### The Markov state model had nothing to count
 
@@ -295,8 +297,10 @@ cover its region. The panel's own step times priced it. A cell of
 or ZImageTurbo. With Flux2Dev it costs 21 to 27, which is why Flux2Dev is not
 in it.
 
-Measured per-item times (the model predicted 14.9 days for the July panel,
-which took ~17):
+Measured per-item times (the model predicted 14.9 days for the earlier July
+panel, which took ~17; the 4x4 panel's own time is given below):
+
+<!-- TODO(write-up): recheck both run times: 14.9 predicted and ~17 taken for the July panel (`long-horizon-design.md`), 19.5 days for the 4x4 panel (first run inserted 2026-09-14, last invocation 2026-10-03) -->
 
 | scenario                                | GPU-days |
 | --------------------------------------- | -------- |

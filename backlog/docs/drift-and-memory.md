@@ -151,6 +151,8 @@ is 0.12. Single objects are at the top, and the abstraction and the
 transformation are at the bottom. The middle is not all where one would guess:
 "a man standing in a doorway" is fifth from last.
 
+<!-- TODO(write-up): recheck the panel's per-prompt memory and ranks against `analysis/drift_memory.json` (`prompts.by_prompt`) -->
+
 Across the 320 prompt-and-network pairs, the prompt accounts for 18% of the
 variation in end-of-run twin distance and the network for 10%. The rest
 belongs to the pair itself, which is a single twin distance and therefore
@@ -468,16 +470,20 @@ at 0.92--0.97 within a captioner across the full range of distances. The judge
 is one model, and sixty pairs are set aside for people to score
 (`checks-on-the-distances.md`).
 
-The red apple still remembers most, but below it the panel's order has not
-held. Averaged over the six networks, memory at the end is 0.33 for the red
-apple, 0.29 for the man in the doorway, 0.28 for the firefighters, 0.25 for
-the city turning into a forest and 0.10 for the train station. In the panel
-the doorway was second from bottom and the train station in the middle. The city had already
-fallen to 0.25 by state 150 and has not moved since. The train station was at
-0.35 at state 150 and is the one prompt still falling steadily
-(`analysis/long_follow_up/prompts.png`). Within a network a single prompt
-ranges widely: firefighters end at 0.86 in ZImageTurbo + Moondream3 and 0.00
-in Flux2Klein + Gemma4.
+The red apple still remembers most, but below it the panel's order has not held.
+Averaged over the six networks, memory at the end is 0.33 for the red apple,
+0.29 for the man in the doorway, 0.28 for the firefighters, 0.25 for the city
+turning into a forest and 0.10 for the train station. In the panel, over all 16
+networks, these five ranked apple, firefighters, train station, doorway, city
+(0.64, 0.52, 0.40, 0.24, 0.12), so the doorway has risen from fourth to second
+and the train station has fallen from third to last. The city had already fallen
+to 0.25 by state 150 and has not moved since. The train station was at 0.35 at
+state 150 and is the one prompt still falling steadily
+(`analysis/long_follow_up/prompts.png`). Within a network a single prompt ranges
+widely: firefighters end at 0.86 in ZImageTurbo + Moondream3 and 0.00 in
+Flux2Klein + Gemma4.
+
+<!-- TODO(write-up): recheck the panel ranks against `analysis/drift_memory.json` and the follow-up means against `analysis/long_follow_up.json` -->
 
 ### A run has not covered its prompt's region by 500 states
 
@@ -574,20 +580,25 @@ runs per prompt, which is noisy enough to account for that.
 
 Step size and jitter agree in the Gemma4 networks and not in all of the
 Moondream3 ones. In Flux2Klein + Moondream3 the panel's step is 0.027 against
-the follow-up's 0.037 (p = 0.001, jitter p = 0.001). In SD35Medium + Moondream3
+the follow-up's 0.037 (p < 0.001, jitter p = 0.001). In SD35Medium + Moondream3
 the panel's is higher, 0.061 against 0.050 (p = 0.02). In ZImageTurbo +
-Moondream3 it is higher by 0.009, which is within chance (p = 0.1). Checked and ruled
-out: the code that generates and captions is unchanged between the two
-launches, and the configs differ only in prompts, runs and length.
-Moondream3 captions one image at a time, so what shares its batch cannot touch
-it. Every generator pads its text to a fixed 512 tokens, so a batch's other
-captions cannot touch an image either. The differences point in opposite
-directions under different generators, which a change in Moondream3 itself
-would not do. One cell in six differing beyond chance on one quantity is left
-unexplained. The panel's runs in that cell repeat a caption on 4.2% of late
-steps against the follow-up's 2.3%, but repeats account for little of the
-gap: the panel's runs also move less between them.
-Nothing that depends on the size of a step is affected beyond that cell.
+Moondream3 it is higher by 0.009, which is within chance (p = 0.1). Checked and
+ruled out: the code that generates and captions is unchanged between the two
+launches, and the configs differ only in prompts, runs and length. Moondream3
+captions one image at a time, so what shares its batch cannot touch it. Every
+generator pads its text to a fixed 512 tokens, so a batch's other captions
+cannot touch an image either. The differences point in opposite directions under
+different generators, which a change in Moondream3 itself would not do. Six
+cells and seven quantities make 42 comparisons, of which about two would fall
+below p = 0.05 by chance, so SD35Medium + Moondream3's p = 0.02 on step and 0.04
+on jitter are within chance. Flux2Klein + Moondream3's step and jitter are
+beyond it and are left unexplained. The panel's runs in that cell repeat a
+caption on 4.2% of late steps against the follow-up's 2.3%, but repeats account
+for little of the gap: the panel's runs also move less between them. In the
+other five cells no quantity differs by more than 42 comparisons would produce
+by chance (smallest p = 0.02).
+
+<!-- TODO(write-up): recheck the p values and the count of comparisons against `analysis/long_follow_up.json` (`panel_comparison`) -->
 
 ### What is counted separately
 
@@ -626,11 +637,15 @@ displacement curve.
 
 The follow-up adds time. Over 1,000 text states no prompt is forgotten, and
 memory keeps falling, more slowly than at first. A run covers no more than
-two-thirds of its region in 500 states. Runs from different prompts begin to
-converge, by 5--8% in four of six networks. Some prompts have places that
-several runs go to and stay, which is the nearest thing in this data to a
-metastable state. They are particular to one prompt in one network and are
-not shared.
+two-thirds of its region in 500 states. A few runs from different prompts arrive
+at a common place: the stranger distance falls 5--8% in four of six networks
+under Qwen3Embed and by over 3% in one under BGE-M3, and a judge who reads the
+captions finds 8% of late pairs sharing a subject or setting against under 1%
+early, with the median pair unchanged. Some prompts have places that several
+runs go to and stay, which is the nearest thing in this data to a metastable
+state. They are particular to one prompt in one network and are not shared.
+
+<!-- TODO(write-up): recheck the convergence figures against `analysis/embedder_robustness.json` and `analysis/judged_similarity.json`, and replace the model judge's scores with people's when TASK-118 has them -->
 
 RQ2 asked whether the captioner dominates the generator. For where a caption
 ends up, neither dominates once the captioner's way of writing is set aside.

@@ -24,7 +24,8 @@ the partial copy was experiment `067ed16c` alone.
 | `clusteringresult`  | 3         |
 | `embeddingcluster`  | 328,800   |
 
-Every run is a full 1,000 invocations (500 text states), on the four SMC
+Every stored run is a full 1,000 invocations (500 text states; 3,092 of 3,092,
+counted 2026-12-09), on the four SMC
 networks FluxSchnell/BLIP2, FluxSchnell/Moondream, SDXLTurbo/BLIP2 and
 SDXLTurbo/Moondream. Embedding models: Nomic, STSBRoberta, STSBMpnet, plus
 NomicVision on the images.
@@ -40,7 +41,9 @@ NomicVision on the images.
 
 The five April experiments are the paper's 45 prompts. The paper reports 720
 runs, which is four repeats per prompt per network; the animal and portrait
-experiments hold more repeats than that.
+experiments hold more repeats than that. The May experiment stopped at 900 of
+its 1,200 planned runs (25 prompts, 12 repeats, four networks); the runs it
+stored are complete.
 
 A second database, `db/length_5000_experiment.sqlite` (26 GB, experiment
 `067efc98`, 2025-04-04), holds 128 runs of 5,000 invocations each: prompts
@@ -95,5 +98,9 @@ is why the cross-era comparison TASK-81 proposed was dropped: nothing spans
 both eras. Re-embedding the stored captions with Qwen3Embed remains a small
 job if a use appears.
 
-Captioner verbosity has grown four to five fold in one model generation, from
-10–22 words here to 45–290 in the v2 lineup (`caption-length-by-i2t-model.md`).
+Captioners have grown more verbose in one model generation: 10–22 words here
+against 51–216 in the 4x4 panel (mean per captioner late in a run: Moondream3
+51, Qwen25VL 88, JoyCaption 173, Gemma4 216), five-fold at the short end and
+ten-fold at the long end.
+
+<!-- TODO(write-up): recheck the panel's caption lengths against `analysis/arm_predictions.json` (text states 50, 100 and 149 of experiment `01a09e21`) -->

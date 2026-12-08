@@ -41,7 +41,10 @@ directed cycle starves the against-the-flow direction of crossings, and the
 crossing count is exactly what the guard measures. At the strongest asymmetry
 the 1->0 estimate is 2.3 times the true value --- and rests on a median of zero
 observed crossings, so the pipeline does not report it. Every pair that passes
-the guard is within 6% of exact under either estimator.
+the guard is within 9% of exact under either estimator (8.0% at worst with
+`reversible=True`, 8.5% with `reversible=False`).
+
+<!-- TODO(write-up): recheck the worst error among guard-passing pairs against `analysis/reversible_estimator.json` -->
 
 | flux asym | pair | exact | `rev=True` | `rev=False` | crossings | guard      |
 | --------- | ---- | ----- | ---------- | ----------- | --------- | ---------- |

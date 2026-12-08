@@ -76,7 +76,12 @@ predictable from the caption, so it is a partial cross-check and not an
 independent coordinate.
 
 This is one cell with five prompts, so the shares above carry no intervals. The
-comparison across generators has to wait for the SD35Medium and ZImageTurbo
-cells, the first of which is due about 11 October 2026; each generator's house
+SD35Medium and ZImageTurbo cells finished after this was written (the
+follow-up ended on 24 October 2026). `analysis/image_side.py` has since put
+size through the distance statistics on all six networks
+(`checks-on-the-distances.md`), but the variance split and the shares above
+have not been recomputed for the other generators; each generator's house
 style will shift the level. And size measures texture, so two images of
 different things can weigh the same.
+
+<!-- TODO(write-up): rerun `analysis/image_size.py` on the other five cells before quoting the variance split for more than Flux2Klein + Gemma4 -->

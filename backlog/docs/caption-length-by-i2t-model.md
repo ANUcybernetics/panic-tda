@@ -256,10 +256,11 @@ analysis entirely.
 
 So the answer is that truncation changed the dynamics, not merely the captions.
 A mid-sentence fragment is a noisier input than a complete description, and the
-loop driven by fragments takes visibly larger and less repeatable steps. That
-the FTLE is nonetheless unchanged is consistent with this:
-divergence between paired runs measures the rate at which nearby trajectories
-separate, which a roughly uniform change in step size need not affect.
+loop driven by fragments takes visibly larger and less repeatable steps. The
+FTLE comparison first reported here showed no change, but it was made on the
+mean-pooled vectors and was not recomputed, so nothing here rests on it.
+
+<!-- TODO(write-up): the FTLE result was never recomputed on the corrected vectors; leave it out of the paper or recompute it -->
 
 For the paper, `balanced_panel_5x5` has to be described as a truncated dataset
 for four of five captioners and for all five SD35Medium networks, with the

@@ -36,12 +36,13 @@ history rather than on the last output alone.
   0.17--0.22), and runs stay close to one another. Reddit threads matched for
   topic and length move 0.14 further.
 - **Thirteen interventions fail.** These were temperature, output budget,
-  diversity-seeking decoding, memory ablation, alternative prompts and
-  personas, mixing model families, uncensored fine-tunes, activation steering
-  against sycophancy, GRPO trained for diversity, population size, AutoGen and
-  AgentSociety, and injected noise. None raises semantic diversity
-  significantly after Bonferroni correction. Raising temperature from 0 to 2
-  multiplies vocabulary 20--36-fold and _lowers_ both diversities.
+  memory ablation, diversity-oriented memory retrieval, alternative prompts
+  and personas, mixing model families, uncensored fine-tunes, activation
+  steering against sycophancy, diversity-seeking decoding, GRPO trained for
+  diversity, population size, other frameworks (AutoGen and AgentSociety), and
+  injected noise. None raises semantic diversity significantly after
+  Bonferroni correction. Raising temperature from 0 to 2 multiplies vocabulary
+  20--36-fold and _lowers_ both diversities.
 - **Mechanism.** The tested biases (sycophancy, safety alignment) do not
   explain it. Attention-head diagnostics in Llama-3-8B-Instruct point to
   autoregressive feedback reinforcing historically dominant content. The data
@@ -51,6 +52,8 @@ history rather than on the last output alone.
   collapse (Shumailov et al.): the contraction happens at inference time with
   fixed parameters. They do not cite Hintze et al. (2025) or any loop between
   images and text.
+
+<!-- TODO(write-up): recheck the list of thirteen interventions against the published version (taken from arXiv v3, Methods) -->
 
 ## How it sits beside this repo's data
 

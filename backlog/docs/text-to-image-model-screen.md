@@ -26,7 +26,7 @@ download.
    captioners and reintroduces the per-model asymmetry TASK-82 removed.
 3. **No prompt-modifying default.** Read the `__call__` signature for anything
    matching instruction, template, system_prompt, rewrite or enhance. This
-   screen matters most and is the least visible: **five of the fifteen
+   screen matters most and is the least visible: **five of the sixteen
    candidates rewrite or augment the prompt by default.** GLM-Image's glyph
    branch was not a one-off.
 4. **Architecturally distinct from what the panel already has.** The panel's
@@ -34,6 +34,8 @@ download.
    Flux2 transformer and its Mistral3 encoder and differ only in distillation.
    Text encoder family is the axis worth varying, since it is how the generator
    reads the caption --- which is the paper's subject.
+
+<!-- TODO(write-up): recheck the count against the results table (16 rows; SANA, ERNIE, LongCat, Lumina and Cosmos3 rewrite the prompt) -->
 
 ## Results
 

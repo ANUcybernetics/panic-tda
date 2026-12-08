@@ -150,11 +150,13 @@ better conditioned, not that the numbers on it mean anything.
 
 Burn-in is paid once per trajectory, so the committed design spends roughly 40%
 of its frames reaching the stationary regime, against about 12% at 1,000
-invocations. That is the one argument for horizon over runs: 3.3 times the
-cost buys 4.25 times the stationary frames, and residences up to a few hundred
-states become observable whole. It is a ten-week panel rather than three, and
-it does not reach the thousands-of-states excursion rates the old data shows
+invocations. That is the one argument for horizon over runs: 3.3 times the cost
+buys 4.5 to 5.7 times the stationary frames, and residences up to a few hundred
+states become observable whole. It is a ten-week panel rather than three, and it
+does not reach the thousands-of-states excursion rates the old data shows
 either.
+
+<!-- TODO(write-up): recheck the ratio against the burn-in table above (450/100 at a burn-in of 50, 425/75 at 75) -->
 
 ## Also measured
 
