@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T10:40:29Z'
+updated_date: '2026-12-08T14:22:06Z'
 labels:
   - analysis
   - paper
@@ -57,4 +57,14 @@ WHERE RUNS END. The words that gain most between the first caption and the last 
 PEOPLE. For a man standing in a doorway, 0.69 of captions in the first ten states mention a man and none a woman; in the last twenty of 150, 0.59 and 0.06. For a woman reading beside a window, 0.76 mention a woman at the start, and 0.62 a woman and 0.06 a man at the end. Captions with anyone in them fall from 1.00 to 0.81-0.89 for these prompts by state 150, and to 0.66 by state 1,000 for the man in the doorway. For the prompts without people, mentions of a man go from 0.10 to 0.14 and of a woman from 0.08 to 0.11 in the panel. Skin tone is not read: its words mostly describe other things.
 
 FOR THE ANNOTATION. (1) The fields that need the annotator are counts, positions, medium and style, age and skin tone, setting, and whether a later word is a synonym of an earlier one. (2) Survival curves need about ten log-spaced states per run, not every caption: states 0, 1, 2, 5, 10, 20, 50, 100, 149 for the panel and 300, 600, 999 as well for the follow-up come to about 8,600 captions against 336,000. AC#2 as written annotates every caption; the sample should be the default unless a question needs every state. (3) The annotator's schema should have a field for intensity and evaluative language, since that is what the endings gain.
+
+ANNOTATOR PILOT, 2026-12-09 (Claude; analysis/annotation_pilot.py, numbers and twelve annotated captions in analysis/annotation_pilot.json). The schema of this task, as one JSON object, tried on 120 panel captions (Flux2Klein with each of the four captioners, ten prompts, states 0, 20 and 149) with the model already in the pipeline, gemma-4-E4B-it read as text only. No hand labels yet, so this says what is cheap to check, not how accurate the annotator is.
+
+What works. Every reply parses, and a caption annotated again in another batch gives the same reply. 99.5% of the objects and 99.7% of the colours it lists are words of the caption. On whether anyone is in the caption and whether a man or a woman is mentioned it agrees with the word lists in 95-100% of captions. It costs 1.4 seconds a caption: about 3.5 GPU-hours for the 8,600-caption sample proposed above and 5.4 GPU-days for all 336,000.
+
+What does not. 28% of replies list objects as bare names and so lose the counts, and this rises with caption length: every Moondream3 reply is complete, and 37% of JoyCaption's are. Where a count is given it is usually a 1 the caption did not state. A medium is named for 59% of captions that have no word for one, nearly always photograph. The relations field collects phrases that are not relations.
+
+What the captions do not hold. Skin tone is stated in 0-9% of captions by captioner, so that part of AC#5 cannot be answered from captions by any annotator; it would need the images. Age is stated where anyone is present in all of JoyCaption's captions, two thirds of Gemma4's, 8% of Moondream3's and none of Qwen25VL's, so age can be followed in two captioners of four.
+
+FOR AC#1. Keep objects, colours, setting and the people fields for gender and age. Drop counts and relations or give each its own simpler question. Ask for medium only as a yes or no on words the caption uses. Use constrained JSON output or a retry so that long captions return the full structure. The hand-labelled sample should weight JoyCaption and Gemma4, where the annotator is weakest, and a larger annotator is worth trying on that sample before choosing.
 <!-- SECTION:NOTES:END -->
