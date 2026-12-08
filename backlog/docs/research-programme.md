@@ -292,6 +292,12 @@ GPU-days estimated (`backlog/docs/long-horizon-design.md`).
 | TASK-93 seed recording            | closed                  | attributable within-condition variation; RQ2 rests on it        |
 | TASK-94 GLMImage removed          | closed                  | why the text-to-image side is four                              |
 | TASK-101 Qwen3VL replacement      | closed                  | why the captioner side is four: the 512-token ceiling           |
+| TASK-117 a model of the curves    | open, first             | one timescale fails; its predictions size TASK-113's arms       |
+| TASK-116 content of the captions  | open, first             | where runs go, set against Hintze's motifs                      |
+| TASK-118 embedder and judgement   | open                    | whether the distance results depend on Qwen3Embed               |
+| TASK-112, 113 seed and length     | open, after 117         | which ingredient sets how fast a prompt is forgotten            |
+| TASK-114, 115 predictors          | open                    | what about a prompt predicts how much is kept over 150 states   |
+| TASK-111 text-only and history    | deferred                | the arms that move toward Kong et al.'s design                  |
 
 Dependency order for the analysis tasks is **89 → 75 → 103 → (77)**. TASK-89
 came first because it decides how much of each step is deterministic drift and
@@ -310,6 +316,12 @@ sliding-window loops on 1,000-state runs are rewordings of one settled caption
 (`tda-keep-kill.md`). TASK-92 and TASK-93 gated TASK-90 rather than the analysis chain: both
 change what a recorded step means, and neither can be applied to a run after
 the fact.
+
+The open tasks ask why the loop does what the description says. TASK-117 and
+TASK-116 run first, on data already held, with TASK-118 beside them. TASK-113's
+arms wait on TASK-117, whose model says before any GPU time what each arm
+should show (`analysis/follow_up_premises.py` is the check that a single
+timescale does not fit).
 
 ## What is instrument, and why it took so long
 
