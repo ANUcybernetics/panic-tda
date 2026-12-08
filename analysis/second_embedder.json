@@ -1,0 +1,29 @@
+{
+  "model": "BAAI/bge-m3",
+  "revision": "5617a9f61b028005a4858fdac845db406aefb181",
+  "pooling": "first token, then unit length",
+  "dimension": 1024,
+  "experiments": [
+    "01a09e21",
+    "01a10613"
+  ],
+  "distinct_captions": 312000,
+  "tokens": {
+    "context_window": 8192,
+    "median": 222,
+    "p99": 509,
+    "max": 2037,
+    "over_context_window": 0
+  },
+  "checks": {
+    "sampled": 256,
+    "min_cosine_same_text_twice": 0.9999998807907104,
+    "min_cosine_same_text_other_batch": 0.9999998807907104,
+    "all_finite": true,
+    "norm_range": [
+      0.9999998807907104,
+      1.0000001192092896
+    ]
+  },
+  "seconds": 2447.8
+}
