@@ -34,7 +34,13 @@ a larger set built the same way. This builds a set in which they are crossed.
              here ranked within each network and averaged over the two. Then
              133 prompts, the panel's 20 and 113 from the pool, taken as evenly
              as the pool allows from a five-by-five table of concreteness by
-             typicality.
+             typicality. Typicality is cut into fifths of the pool.
+             Concreteness is cut at fixed ratings, because four fifths of the
+             pool are rated above 3.9 and fifths of it would leave the
+             abstract end of the scale to a handful of prompts. The list holds
+             families of prompts on one subject (Times Square, Times Square
+             during the day), and a candidate that shares three quarters of
+             its content words with a prompt already taken is passed over.
 
 The typicality here is a proxy measured from the loop's own models on one step.
 Whether it is the right measure, and the coding of complexity and of TASK-71's
@@ -47,8 +53,9 @@ matched pairs, are TASK-114's to settle.
 
 `pool` -> analysis/prompt_set/pool.json. `first` writes
 output/prompt_set/<network>/ (untracked). `choose` ->
-analysis/prompt_set/chosen.json, analysis/prompt_set/table.{png,pdf} and
-analysis/prompt_set.json.
+analysis/prompt_set/chosen.json, analysis/prompt_set/table.{png,pdf},
+analysis/prompt_set.json, and the experiment's configuration,
+config/many_prompts_2x133_300.json.
 """
 
 import argparse
@@ -82,6 +89,11 @@ RATED_WORDS, RATED_SHARE = 1, 2 / 3
 BATCH = 32
 LATE = (130, 150)
 PROMPTS, BINS = 133, 5
+CONCRETE_EDGES = (3.5, 4.0, 4.4, 4.7)
+ABSTRACT = (3.0, 3.5)
+SHARED = 0.75
+RUNS, LENGTH = 3, 300
+DATASET = HERE.parent / "config" / "many_prompts_2x133_300.json"
 SEED = 0
 TIERS = ("objects", "scenes", "people", "events", "abstractions")
 FUNCTION_WORDS = frozenset({
@@ -273,6 +285,16 @@ def first() -> None:
     print("FIRST DONE", flush=True)
 
 
+def content(prompt: str) -> frozenset[str]:
+    return frozenset(re.findall(r"[a-z]+", prompt.lower())) - FUNCTION_WORDS
+
+
+def same_subject(a: frozenset[str], b: frozenset[str]) -> bool:
+    """Two prompts of two content words or more, the shorter mostly inside the other."""
+    fewer = min(len(a), len(b))
+    return fewer >= 2 and len(a & b) >= SHARED * fewer
+
+
 def ranks(values: np.ndarray) -> np.ndarray:
     from scipy import stats
 
@@ -303,7 +325,7 @@ def choose(export_dir: pathlib.Path) -> None:
     proxy, check = {}, {}
     for generator, captioner in NETWORKS:
         name = f"{generator}+{captioner}"
-        x = next(v for k, v in cells.items() if tuple(k) == (generator, captioner))[order]  # fmt: skip
+        x = cells[json.dumps([generator, captioner], separators=(",", ":"))][order]
         late = x[:, :, LATE[0] : LATE[1]].mean(axis=(1, 2))
         centre = late.mean(axis=0)
         vectors = np.load(RAW / name / "vectors.npy").astype(np.float64)
@@ -320,15 +342,21 @@ def choose(export_dir: pathlib.Path) -> None:
     concrete = np.array([r["concreteness"] for r in rows])
     words = np.array([r["words"] for r in rows])
 
-    table = bins(concrete) * BINS + bins(atypical)
+    table = np.digitize(concrete, CONCRETE_EDGES) * BINS + bins(atypical)
     rng = np.random.default_rng(SEED)
     chosen = list(np.flatnonzero(is_panel))
     waiting = {c: list(rng.permutation(np.flatnonzero((table == c) & ~is_panel))) for c in range(BINS * BINS)}  # fmt: skip
+    subject = [content(r["prompt"]) for r in rows]
+    passed_over = 0
     while len(chosen) < PROMPTS:
         # the emptiest cell that still has a candidate takes the next prompt
         filled = np.bincount(table[chosen], minlength=BINS * BINS)
         cell = min((c for c in waiting if waiting[c]), key=lambda c: (filled[c], c))
-        chosen.append(waiting[cell].pop())
+        candidate = waiting[cell].pop()
+        if any(same_subject(subject[candidate], subject[i]) for i in chosen):
+            passed_over += 1
+            continue
+        chosen.append(candidate)
     chosen = np.array(sorted(chosen))
 
     def describe(idx: np.ndarray) -> dict:
@@ -343,10 +371,27 @@ def choose(export_dir: pathlib.Path) -> None:
             "atypicality_with_words_spearman": float(
                 stats.spearmanr(atypical[idx], words[idx]).statistic
             ),
+            # the table is cut on the two networks' mean rank; these are each alone
+            "concreteness_with_one_network_s_distance_spearman": {
+                k: float(stats.spearmanr(concrete[idx], proxy[k][idx]).statistic)
+                for k in names
+            },
+            "distance_between_the_two_networks_spearman": float(
+                stats.spearmanr(proxy[names[0]][idx], proxy[names[1]][idx]).statistic
+            ),
+            "distance_min_median_max": {
+                k: [float(v) for v in np.quantile(proxy[k][idx], [0, 0.5, 1])]
+                for k in names
+            },
             "concreteness_range": [
                 float(concrete[idx].min()),
                 float(concrete[idx].max()),
             ],
+            "concreteness_sd": float(concrete[idx].std()),
+            "prompts_rated_below": {
+                str(edge): int((concrete[idx] < edge).sum()) for edge in ABSTRACT
+            },
+            "one_word_prompts": int((words[idx] == 1).sum()),
             "table_concreteness_by_atypicality": np.bincount(
                 table[idx], minlength=BINS * BINS
             )
@@ -356,12 +401,20 @@ def choose(export_dir: pathlib.Path) -> None:
 
     result = {
         "networks": names,
+        "concreteness_cut_at": list(CONCRETE_EDGES),
+        "passed_over_as_the_same_subject": passed_over,
+        "dataset": {
+            "configuration": str(DATASET.relative_to(HERE.parent)),
+            "runs_per_prompt": RUNS,
+            "text_states": LENGTH // 2,
+            "invocations_per_network": PROMPTS * RUNS * LENGTH,
+        },
+        "concreteness_fifths_of_the_pool": [
+            float(v) for v in np.quantile(concrete, [0.2, 0.4, 0.6, 0.8])
+        ],
         "pool": describe(np.arange(n)),
         "panel": describe(np.flatnonzero(is_panel)),
         "chosen": describe(chosen),
-        "proxy_between_the_two_networks_spearman": float(
-            stats.spearmanr(proxy[names[0]], proxy[names[1]]).statistic
-        ),
         # the panel's prompts drawn again here, against their stored first captions
         "panel_proxy_redrawn_against_stored_spearman": check,
         "chosen_by_category": {
@@ -387,6 +440,19 @@ def choose(export_dir: pathlib.Path) -> None:
         + "\n"
     )
     OUT.write_text(json.dumps(result, indent=2) + "\n")
+    DATASET.write_text(
+        json.dumps(
+            {
+                "networks": [list(pair) for pair in NETWORKS],
+                "prompts": [rows[i]["prompt"] for i in chosen],
+                "embedding_models": [EMBEDDER],
+                "max_length": LENGTH,
+                "num_runs": RUNS,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
 
     fig, ax = plt.subplots(figsize=(6.4, 4.6))
     ax.scatter(concrete, atypical, s=5, color="0.75", label=f"pool ({n})")
