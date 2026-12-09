@@ -175,7 +175,8 @@ five at the 5% level, as a median over the six networks.
 A longer arm sharpens the wait parameters a little and nothing else. The
 spread is between runs, so more runs help and more states do not.
 
-Predictions for TASK-112's arms, written before those arms exist:
+Predictions for TASK-112's arms, written before those arms exist. The arms as
+designed, with a four-fold cut in caption length, are in `ablation-arms.md`:
 
 - **Caption length.** If length is what moves the parameters across
   captioners, capping Gemma4's captions at half their length takes its jitter

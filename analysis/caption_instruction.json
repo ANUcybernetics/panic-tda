@@ -1,0 +1,162 @@
+{
+  "experiment": "01a10613",
+  "network": [
+    "Flux2Klein",
+    "Gemma4"
+  ],
+  "images": 80,
+  "states": [
+    0,
+    500
+  ],
+  "default_instruction": "Describe this image.",
+  "distance_between_two_images_default_captions": {
+    "median": 0.28355982780534983,
+    "tenth": 0.08228427650456595,
+    "ninetieth": 0.6411160368463179,
+    "min": 0.024146969280857133,
+    "max": 0.7521230439747824
+  },
+  "by_instruction": {
+    "Describe this image.": {
+      "words": {
+        "median": 217.5,
+        "tenth": 168.5,
+        "ninetieth": 276.1,
+        "min": 88.0,
+        "max": 309.0
+      },
+      "words_over_default_median": 1.0,
+      "ends_at_a_sentence_end": 1.0,
+      "laid_out_with_markdown": 0.975,
+      "distance_to_default_caption_of_the_image": {
+        "median": 0.0,
+        "tenth": -4.440892098500626e-16,
+        "ninetieth": 3.3306690738754696e-16,
+        "min": -8.881784197001252e-16,
+        "max": 6.661338147750939e-16
+      },
+      "seconds_per_caption": 0.4656085789203644
+    },
+    "Describe this image in about 100 words.": {
+      "words": {
+        "median": 97.0,
+        "tenth": 87.0,
+        "ninetieth": 105.10000000000001,
+        "min": 81.0,
+        "max": 115.0
+      },
+      "words_over_default_median": 0.4459770114942529,
+      "ends_at_a_sentence_end": 1.0,
+      "laid_out_with_markdown": 0.0,
+      "distance_to_default_caption_of_the_image": {
+        "median": 0.11000244625234912,
+        "tenth": 0.07300831776714801,
+        "ninetieth": 0.174370527162787,
+        "min": 0.05272245086788119,
+        "max": 0.2202386981397073
+      },
+      "seconds_per_caption": 0.17165203094482423
+    },
+    "Describe this image in about 50 words.": {
+      "words": {
+        "median": 43.0,
+        "tenth": 37.9,
+        "ninetieth": 49.10000000000001,
+        "min": 36.0,
+        "max": 57.0
+      },
+      "words_over_default_median": 0.19770114942528735,
+      "ends_at_a_sentence_end": 1.0,
+      "laid_out_with_markdown": 0.0,
+      "distance_to_default_caption_of_the_image": {
+        "median": 0.16640335602918704,
+        "tenth": 0.11705797339242005,
+        "ninetieth": 0.24856609359679374,
+        "min": 0.08275071728253658,
+        "max": 0.3065449483698982
+      },
+      "seconds_per_caption": 0.1146533340215683
+    },
+    "Describe this image in three sentences.": {
+      "words": {
+        "median": 55.0,
+        "tenth": 47.0,
+        "ninetieth": 64.10000000000001,
+        "min": 41.0,
+        "max": 71.0
+      },
+      "words_over_default_median": 0.25287356321839083,
+      "ends_at_a_sentence_end": 1.0,
+      "laid_out_with_markdown": 0.0,
+      "distance_to_default_caption_of_the_image": {
+        "median": 0.1485305451898719,
+        "tenth": 0.11311742376624882,
+        "ninetieth": 0.2220640157015874,
+        "min": 0.06705883170038218,
+        "max": 0.29850773462738256
+      },
+      "seconds_per_caption": 0.1309659332036972
+    },
+    "Describe this image in two sentences.": {
+      "words": {
+        "median": 38.0,
+        "tenth": 30.0,
+        "ninetieth": 45.0,
+        "min": 27.0,
+        "max": 53.0
+      },
+      "words_over_default_median": 0.17471264367816092,
+      "ends_at_a_sentence_end": 1.0,
+      "laid_out_with_markdown": 0.0,
+      "distance_to_default_caption_of_the_image": {
+        "median": 0.1973453194142365,
+        "tenth": 0.1428474427168513,
+        "ninetieth": 0.2785018347432449,
+        "min": 0.12699276844803098,
+        "max": 0.3021364682366824
+      },
+      "seconds_per_caption": 0.11413693726062775
+    },
+    "Describe this image in one sentence.": {
+      "words": {
+        "median": 19.0,
+        "tenth": 13.0,
+        "ninetieth": 27.200000000000017,
+        "min": 11.0,
+        "max": 35.0
+      },
+      "words_over_default_median": 0.08735632183908046,
+      "ends_at_a_sentence_end": 1.0,
+      "laid_out_with_markdown": 0.0,
+      "distance_to_default_caption_of_the_image": {
+        "median": 0.26155991534683853,
+        "tenth": 0.20316783388706583,
+        "ninetieth": 0.32748852516776455,
+        "min": 0.14918412795554126,
+        "max": 0.3849205777840534
+      },
+      "seconds_per_caption": 0.09841140806674957
+    },
+    "Describe this image briefly.": {
+      "words": {
+        "median": 59.0,
+        "tenth": 30.6,
+        "ninetieth": 89.10000000000001,
+        "min": 18.0,
+        "max": 135.0
+      },
+      "words_over_default_median": 0.271264367816092,
+      "ends_at_a_sentence_end": 1.0,
+      "laid_out_with_markdown": 0.1125,
+      "distance_to_default_caption_of_the_image": {
+        "median": 0.14671610250575723,
+        "tenth": 0.09030184342339433,
+        "ninetieth": 0.20917455381810596,
+        "min": 0.05676203640245858,
+        "max": 0.26610545991435
+      },
+      "seconds_per_caption": 0.18221171498298644
+    }
+  }
+}

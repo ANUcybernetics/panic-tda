@@ -288,14 +288,15 @@ variants' (TASK-101).
 | TASK-117 a model of the curves    | written up              | a trap model passes the out-of-sample test; three misses listed |
 | TASK-116 content of the captions  | open, sample annotated  | survival and endings written up; hand labels are next           |
 | TASK-118 embedder and judgement   | open, people's scores   | holds under BGE-M3 and a model judge, but for convergence       |
-| TASK-112, 113 seed and length     | open, arms sized        | short arms with more runs; predictions are in the model note    |
-| TASK-114, 115 predictors          | open, design set        | 133 prompts by 3 runs on two networks, 8 GPU-days; not yet run  |
+| TASK-112, 113 seed and length     | open, arms designed     | three arms on Flux2Klein + Gemma4, about one GPU-day            |
+| TASK-114, 115 predictors          | open, design set        | 133 prompts by 3 runs on two networks, about 8 GPU-days         |
 | TASK-111 text-only and history    | deferred                | the arms that move toward Kong et al.'s design                  |
 
 The open tasks ask why the loop does what the description says. TASK-117's
 model says what each of TASK-113's arms should show and how large an arm has to
-be (`waiting-model.md`). TASK-116 and TASK-118 run beside it on data already
-held. TASK-115's design and prompt set are in `many-prompt-dataset.md`.
+be (`waiting-model.md`), and the arms' design is in `ablation-arms.md`. TASK-116
+and TASK-118 run beside it on data already held. TASK-115's design and prompt
+set are in `many-prompt-dataset.md`.
 
 ## What the instrument is
 

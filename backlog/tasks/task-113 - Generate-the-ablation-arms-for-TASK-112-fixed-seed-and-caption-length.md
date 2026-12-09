@@ -4,7 +4,7 @@ title: 'Generate the ablation arms for TASK-112: fixed seed and caption length'
 status: To Do
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-09T10:48:51Z'
+updated_date: '2026-12-09T12:31:14Z'
 labels:
   - experiment
   - gpu
@@ -15,6 +15,7 @@ references:
   - lib/panic_tda/models/genai.ex
   - backlog/docs/research-programme.md
   - backlog/docs/waiting-model.md
+  - backlog/docs/ablation-arms.md
 priority: high
 ---
 
@@ -34,7 +35,7 @@ Open choices, to settle with Sungyeon before GPU time: model pair; how many seed
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The design (model pair, arms, seeds, prompts, runs per prompt, horizon, caption lengths) is written down with its GPU-day cost and TASK-117's predictions for each arm, and agreed with Sungyeon
+- [x] #1 The design (model pair, arms, seeds, prompts, runs per prompt, horizon, caption lengths) is written down with its GPU-day cost and TASK-117's predictions for each arm, and agreed with Sungyeon
 - [x] #2 The pipeline supports a fixed seed per run and a caption length setting per experiment, with tests, and records every seed
 - [ ] #3 Each arm runs to completion, is exported, and passes the audit the follow-up passed
 <!-- AC:END -->
@@ -55,4 +56,6 @@ FIXED-SEED PASSES, BOTH CAPTIONERS, 2026-12-09 (Claude; analysis/fixed_seed_chec
 STORED-IMAGE CONTROL, 2026-12-09 (Claude; analysis/jitter_source.json, the_stored_image). Replayed on 2026-12-09 from the stored caption and seed, the generator gives an image that differs from the one the run stored in October in all 40 steps of both networks, by a pixel rms of 0.012 and 0.014 on a 0-1 scale. Its caption is 0.99 (Gemma4) and 0.78 (Moondream3) of a jitter from the caption of the stored image. Gemma4 gives the stored image its stored caption in 40 of 40; Moondream3 in 23 of 40. Within the session a replay repeats exactly, in other batch order too. The cause of the difference from October is not identified (library or driver versions, or how the engine formed its batches). Consequence for the arms: compare arms as distributions generated in one session; do not rely on regenerating a stored step.
 
 PIPELINE SUPPORT, 2026-12-09 (Claude; commit 'engine: let an experiment fix a seed per run and set the caption instruction'). AC#2 is met. An experiment's run_seeds gives each run number one text-to-image seed, used at every step and for every prompt, so seeds are crossed with prompts; the seed is stored on the run and on every invocation. i2t_instruction replaces the captioners' instruction ('Describe this image.'), which sets caption length without a token ceiling; Moondream3's caption() takes no instruction and raises if one is set. Both are exported (experiments.run_seeds, experiments.i2t_instruction, runs.seed). Tests: test/engine_test.exs, test/resume_test.exs, test/resource_validation_test.exs, test/data_export_test.exs.
+
+DESIGN SET, 2026-12-09 (Claude; backlog/docs/ablation-arms.md). With Sungyeon away, Ben asked for a scientific recommendation and accepted it, so AC#1 is ticked on his decision. Three arms on Flux2Klein + Gemma4, each the follow-up's five prompts by eight runs to 150 text states (12,000 invocations, about 8 hours): a baseline generated in the same session, a fixed seed (eight seeds crossed with the five prompts), and short captions set by the instruction 'Describe this image in three sentences.'. A pilot on 80 stored images (analysis/caption_instruction.py) gives 55 words under that instruction against 218 under the default, a four-fold cut, with every caption ending at a sentence end. The instruction also changes layout: 98% of default captions use bold headings and bullets, and none of the three-sentence ones do, so the arm measures the instruction's effect, of which length is one part. Predictions for a four-fold cut: jitter divided by 1.46, tau0 by 3.0, alpha by 1.34; one arm detects the first two. Left out: the nearby-prompt runs of TASK-112 AC#3, and a middle length. A tiny real experiment with run_seeds and i2t_instruction ran end to end before launch. mix experiment.delete failed on its first call for that experiment and succeeded on the second; not investigated.
 <!-- SECTION:NOTES:END -->
