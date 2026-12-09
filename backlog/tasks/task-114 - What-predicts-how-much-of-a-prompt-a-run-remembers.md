@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-09T09:09:53Z'
+updated_date: '2026-12-09T12:21:48Z'
 labels:
   - analysis
   - paper
@@ -72,4 +72,6 @@ PREDICTORS ON THE PANEL'S 20 PROMPTS (Spearman of prompt means over 16 networks;
 FOR TASK-115. Three runs per prompt rather than two (the same power, three pairs per prompt, and a prompt survives one failed run); two model pairs before more prompts on one; and a prompt set that crosses concreteness with typicality (concrete but atypical, abstract but typical), since the panel's tiers vary them together and a correlation of 0.7 between them roughly doubles what a predictor has to carry.
 
 PROMPT SET FOR TASK-115, 2026-12-09 (Claude; backlog/docs/many-prompt-dataset.md). A set of 133 prompts is built in which concreteness and the typicality proxy correlate at -0.08 (-0.57 in the panel's 20). On the proxy the two networks rank 1,228 candidate prompts at Spearman 0.23, so typicality is mostly a network's own and belongs in the model as a per-network predictor. The note lists what is left for this task to settle before the data are generated: the typicality measure, hand ratings for the 30 least concrete prompts, the short abstract prompts, complexity and matched pairs, and the second network.
+
+PROMPT SET REDRAWN, 2026-12-09 (Claude; backlog/docs/many-prompt-dataset.md, which replaces the figures in the note above). Networks: Flux2Klein with Gemma4 and with Moondream3. Concreteness and the typicality proxy correlate at -0.05 in the 133 prompts. Typicality is more the captioner's than the generator's (Spearman 0.59 between networks sharing a captioner, 0.39 sharing a generator, 0.20 sharing neither). Left for this task, in the note: the typicality measure (take where runs end from the panel, so the predictor is independent of the outcome); hand ratings for the 11 prompts rated 3.0-3.5; 13 of the 15 prompts below 3.0 are single words, so concreteness below 3.0 is estimated among short prompts; report twin distance at the first caption beside the end; complexity from length and PartiPrompts' challenge labels.
 <!-- SECTION:NOTES:END -->

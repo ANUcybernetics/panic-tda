@@ -1,8 +1,9 @@
-# A many-prompt dataset for what predicts memory: the proposed design
+# A many-prompt dataset for what predicts memory: the design
 
-TASK-115, the data for TASK-114. This is a proposal. One step of the loop has
-been run for each candidate prompt, to build the prompt set. The dataset itself
-has not been started and needs Sungyeon's agreement first.
+TASK-115, the data for TASK-114. One step of the loop has been run for each
+candidate prompt, to build the prompt set. The dataset itself has not been
+generated. Ben settled the design on 2026-12-09 with Sungyeon away, and the
+choices that belong to her analysis are listed at the end.
 
 | What | Script | Numbers |
 | --- | --- | --- |
@@ -13,16 +14,16 @@ has not been started and needs Sungyeon's agreement first.
 ## In short
 
 - 133 prompts, 3 runs each, 150 text states, on Flux2Klein + Gemma4 and
-  ZImageTurbo + Moondream3. That is 119,700 invocations per network and about 9
+  Flux2Klein + Moondream3. That is 119,700 invocations per network and about 8
   GPU-days.
 - The prompt set crosses concreteness with typicality. The two correlate at
-  -0.08 in the set, against -0.57 in the panel's 20 prompts.
-- How typical a prompt is belongs mostly to the network. The two networks rank
-  the 1,228 candidate prompts at Spearman 0.23.
+  -0.05 in the set, against -0.51 in the panel's 20 prompts.
+- How typical a prompt is belongs to the network, and more to its captioner
+  than to its generator. Two networks that share a captioner rank the
+  candidates at Spearman 0.59, two that share a generator at 0.39, and two that
+  share neither at 0.20.
 - Runs of 150 states measure how much of a prompt is kept early. Memory then is
   a weak guide to memory at 1,000 states (Spearman 0.41).
-- Five things are left to settle with Sungyeon before any GPU time. They are
-  listed at the end.
 
 ## The design
 
@@ -31,7 +32,7 @@ has not been started and needs Sungyeon's agreement first.
 | prompts | 133: the panel's 20 and 113 from PartiPrompts |
 | runs per prompt | 3 on each network |
 | horizon | 150 text states (300 invocations) |
-| networks | Flux2Klein + Gemma4, ZImageTurbo + Moondream3 |
+| networks | Flux2Klein + Gemma4, Flux2Klein + Moondream3 |
 | configuration | `config/many_prompts_2x133_300.json` |
 
 **Three runs per prompt.** At 400 runs per network, two, three and four runs
@@ -44,9 +45,13 @@ run still has a pair.
 one network's runs does as much. A predictor measured on each network, as
 typicality is, has to carry 0.16 of what repeats on a network.
 
-**These two networks.** Both are in the panel and the long follow-up, so where
-their runs end is already measured. They differ in generator and in captioner,
-so a difference between them cannot be assigned to either model.
+**These two networks.** They share a generator, so a difference between them is
+the captioner's, and the captioner is where jitter, the length of the waits and
+what a run ends up describing all differ (`waiting-model.md`,
+`caption-content.md`). Both are in the panel and the long follow-up, so where
+their runs end is already measured. Two networks with one generator are less
+independent than two that share nothing, and the figure of 0.20 was worked out
+from the follow-up's six networks, which mix both cases.
 
 **150 text states.** Across the follow-up's 30 prompt-and-network pairs, memory
 at state 150 and memory at state 1,000 rank at Spearman 0.41 (p = 0.025; Pearson
@@ -63,13 +68,17 @@ over the first 150 states and cannot say what predicts memory at 1,000. Runs of
 
 **The candidates.** PartiPrompts (Yu et al. 2022) lists 1,632 prompts. 1,328
 are 12 words or fewer, 1,275 of those do not ask for rendered writing, and
-1,208 of those have a concreteness rating for at least two thirds of their
-content words. With the panel's 20 that is 1,228 candidates.
+1,205 of those have a concreteness rating for at least two thirds of their
+content words. With the panel's 20 that is 1,225. The word ratings cannot score
+a name (Times Square would be rated by "times" and "square"), so the 169
+prompts that name a place, work, brand or person are left out, and one more has
+no first step on both networks. That leaves 1,055 candidates.
 
 **Concreteness** is the mean rating of a prompt's content words, from 1
 (abstract) to 5 (concrete), in the norms of Brysbaert, Warriner and Kuperman
-(2014). The panel's prompts keep the ratings made by hand for the pilot. On
-those 20 the rule and the hand ratings correlate at 0.98.
+(2014). A two-word expression the norms rate as one (living room, full moon)
+counts as one. The panel's prompts keep the ratings made by hand for the pilot.
+On those 20 the rule and the hand ratings correlate at 0.98.
 
 **Typicality** is measured from one step of the loop. Each candidate is drawn
 once on each network, at a seed fixed by the prompt, and captioned. The measure
@@ -78,35 +87,44 @@ are at states 130--149. A larger distance is a less typical prompt. A panel
 prompt is measured against the other 19. The distances are ranked within each
 network and the two ranks averaged. For the panel's prompts, the distance from
 the caption drawn here and the distance from the first captions the panel
-stored rank at 0.97 on Flux2Klein + Gemma4 and 0.85 on ZImageTurbo + Moondream3.
+stored rank at 0.97 on Flux2Klein + Gemma4 and 0.88 on Flux2Klein + Moondream3.
 
-**Typicality is mostly the network's own.** Over the 1,228 candidates the two
-networks' distances rank at Spearman 0.23 (0.49 over the panel's 20). A prompt
-that starts near one network's endings is not reliably near the other's, which
-agrees with `caption-content.md`: no ending is shared across networks. In
-TASK-114 typicality therefore has to be a predictor measured per network.
+**Typicality belongs to the network, and mostly to its captioner.** The
+candidates were also drawn on ZImageTurbo + Moondream3. Over the 1,055
+candidates the distances of two networks rank at:
+
+| The two networks | Spearman |
+| --- | --- |
+| share a captioner (Flux2Klein and ZImageTurbo, with Moondream3) | 0.59 |
+| share a generator (Flux2Klein, with Gemma4 and Moondream3) | 0.39 |
+| share neither (Flux2Klein + Gemma4, ZImageTurbo + Moondream3) | 0.20 |
+
+A prompt that starts near one network's endings is not reliably near
+another's, which agrees with `caption-content.md`: no ending is shared across
+networks. In TASK-114 typicality therefore has to be a predictor measured per
+network.
 
 **The table.** The 113 new prompts are taken as evenly as the candidates allow
 from a five-by-five table of concreteness by typicality, with the panel's 20
 counted first. Typicality is cut into fifths of the candidates. Concreteness is
 cut at ratings of 3.5, 4.0, 4.4 and 4.7, because four fifths of the candidates
-are rated above 3.9 and fifths of them would leave few prompts at the abstract
+are rated above 4.0 and fifths of them would leave few prompts at the abstract
 end. A candidate that shares three quarters of its content words with a prompt
-already taken is passed over (Times Square, Times Square during the day); 7
-were. Every cell of the table holds 5 or 6 prompts.
+already taken is passed over; 6 were. One cell of the table has only 2
+candidates and holds 2 prompts, and every other cell holds 5 or 6.
 
 | | Candidates | Panel | Chosen |
 | --- | --- | --- | --- |
-| prompts | 1,228 | 20 | 133 |
-| concreteness with distance, mean rank of the two networks (Spearman) | -0.26 | -0.57 | -0.08 |
-| the same on Flux2Klein + Gemma4 alone | -0.19 | -0.38 | -0.08 |
-| the same on ZImageTurbo + Moondream3 alone | -0.22 | -0.61 | -0.04 |
-| concreteness with length in words | -0.27 | 0.48 | 0.13 |
-| distance with length in words | 0.10 | 0.02 | 0.01 |
-| standard deviation of concreteness | 0.52 | 0.66 | 0.87 |
-| prompts rated below 3.5 | 68 | 2 | 30 |
-| prompts rated below 3.0 | 27 | 1 | 16 |
-| one-word prompts | 44 | 0 | 15 |
+| prompts | 1,055 | 20 | 133 |
+| concreteness with distance, mean rank of the two networks (Spearman) | -0.18 | -0.51 | -0.05 |
+| the same on Flux2Klein + Gemma4 alone | -0.19 | -0.38 | -0.07 |
+| the same on Flux2Klein + Moondream3 alone | -0.12 | -0.54 | -0.03 |
+| concreteness with length in words | -0.26 | 0.48 | 0.28 |
+| distance with length in words | 0.03 | 0.03 | -0.03 |
+| standard deviation of concreteness | 0.52 | 0.66 | 0.84 |
+| prompts rated below 3.5 | 42 | 2 | 26 |
+| prompts rated below 3.0 | 25 | 1 | 15 |
+| one-word prompts | 44 | 0 | 17 |
 
 The chosen prompts with both scores are in `analysis/prompt_set/chosen.json`,
 and `analysis/prompt_set/table.png` plots them against the candidates.
@@ -115,35 +133,38 @@ and `analysis/prompt_set/table.png` plots them against the candidates.
 
 ## Cost
 
-Each network is 133 x 3 x 300 = 119,700 invocations. In the panel the same two
-networks took 2.39 s and 4.21 s of wall time per invocation (2.41 s and 4.24 s
-in the follow-up), measured from the stored invocations' first start to last
-completion. At those rates Flux2Klein + Gemma4 takes 3.3 GPU-days and
-ZImageTurbo + Moondream3 takes 5.8, which is 9.1 in all on the one GPU.
-Embedding the captions is not included.
+Each network is 133 x 3 x 300 = 119,700 invocations. In the panel the two
+networks took 2.39 s and 3.25 s of wall time per invocation, measured from the
+stored invocations' first start to last completion. At those rates Flux2Klein +
+Gemma4 takes 3.3 GPU-days and Flux2Klein + Moondream3 takes 4.5, which is 7.8
+in all on the one GPU. Embedding the captions adds about 20 minutes a network,
+at the follow-up's rate of 40,000 captions in 15 minutes.
 
-## To settle before launch
+## Left for TASK-114
 
 - **The typicality measure.** The measure here is a stand-in taken from one
-  caption at one seed. TASK-114 owns the choice of measure. Whatever is chosen
-  can be recomputed afterwards from the dataset's own first captions, three per
-  prompt and network. A set crossed on this stand-in may be less well crossed
-  on another measure.
-- **Names rated as abstract.** The word ratings score a name by its common
-  words, so Times Square (3.2) and the Great Pyramid (3.4) sit in the lowest
-  concreteness band with gender and a present. The 30 prompts below 3.5 need
-  rating by hand, as the panel's were.
-- **Short abstract prompts.** Of the 16 prompts rated below 3.0, 11 are a single
-  word and 13 are one or two words, because that is how PartiPrompts writes
-  abstract prompts (hope, peace, imaginary numbers). Of the other 117, 4 are a
-  single word and 24 are one or two. At the abstract end the set cannot tell
-  concreteness from a very short prompt.
+  caption at one seed. Whatever TASK-114 chooses can be computed afterwards
+  from the dataset's own first captions, three per prompt and network. To keep
+  the predictor independent of the outcome, where runs end should come from the
+  panel and not from the new runs. A set crossed on this stand-in may be less
+  well crossed on another measure.
+- **The band from 3.0 to 3.5.** The word ratings undersell some concrete things
+  with an abstract word in their name: a power drill is 3.2, a present 3.4, a
+  massive modern windmill 3.5. The 11 prompts in this band need rating by hand
+  before concreteness is modelled.
+- **Short abstract prompts.** Of the 15 prompts rated below 3.0, 13 are a single
+  word, because that is how PartiPrompts writes abstract prompts (hope, peace,
+  inertia). Of the other 118, 4 are a single word and 14 are one or two. Among
+  one- and two-word prompts concreteness spans the whole scale, so its effect
+  can be estimated within them, and length's effect among concrete prompts.
+  Abstract and long is not in the set.
+- **The first step.** A one-word abstract prompt is likely to lose most of what
+  it loses at the first image. Twin distance at the first caption should be
+  reported beside twin distance at the end, to separate what is lost at the
+  first step from what is forgotten afterwards.
 - **Complexity and matched pairs.** TASK-114 also lists compositional
   complexity and TASK-71's kinds of prompt change as predictors. The set is not
-  built to vary complexity and holds no matched pairs. Pairs would be extra
-  prompts.
-- **The second network.** Flux2Klein + Moondream3 in place of ZImageTurbo +
-  Moondream3 would hold the generator fixed, so a difference between the two
-  networks would be the captioner's, and at the panel's 3.25 s per invocation it
-  would take 4.5 GPU-days in place of 5.8. Its typicality would need the first
-  step run again for that network, about two hours.
+  built to vary complexity, though length in words and PartiPrompts' own
+  challenge labels are recorded for every prompt. It holds no matched pairs:
+  with 70% of the variation in twin distance belonging to the single pair,
+  three runs a prompt could show only a large difference within a pair.

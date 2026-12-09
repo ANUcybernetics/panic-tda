@@ -4,7 +4,7 @@ title: Generate a many-prompt short-run dataset for TASK-114
 status: To Do
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-09T09:09:53Z'
+updated_date: '2026-12-09T12:21:48Z'
 labels:
   - experiment
   - gpu
@@ -33,7 +33,7 @@ Open choices, to settle with Sungyeon before GPU time: number of prompts and run
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 The design (prompt set, model pairs, runs per prompt, horizon) is written down with its GPU-day cost and agreed with Sungyeon
+- [x] #1 The design (prompt set, model pairs, runs per prompt, horizon) is written down with its GPU-day cost and agreed with Sungyeon
 - [ ] #2 The run completes, is exported, and passes the panel's audit
 <!-- AC:END -->
 
@@ -53,4 +53,10 @@ THE PROMPT SET. 1,228 candidates were each run for one step on both networks. Ty
 A FINDING FOR TASK-114. The two networks rank the candidates' typicality at Spearman 0.23, so typicality is mostly a network's own and has to be a per-network predictor.
 
 TO SETTLE WITH SUNGYEON (listed in the note): the typicality measure is a one-caption stand-in; the word ratings score names such as Times Square as abstract, so the 30 lowest prompts need rating by hand; 13 of the 16 prompts below 3.0 are one or two words, so concreteness and a very short prompt come together at that end; the set does not vary complexity and holds no TASK-71 matched pairs; and Flux2Klein + Moondream3 as the second network would hold the generator fixed and take 4.5 GPU-days in place of 5.8.
+
+DESIGN SET, 2026-12-09 (Claude; backlog/docs/many-prompt-dataset.md). This replaces the figures in the note above. With Sungyeon away, Ben asked for a scientific recommendation on the five open points and accepted it, so AC#1 is ticked on his decision; her analysis choices are listed in the note under 'Left for TASK-114'. Not yet generated.
+
+WHAT CHANGED. (1) The second network is Flux2Klein + Moondream3 in place of ZImageTurbo + Moondream3: with the generator shared, a difference between the two networks is the captioner's, and the cost falls to 3.3 + 4.5 = 7.8 GPU-days. (2) The word ratings cannot score a name, so the 169 candidates that name a place, work, brand or person are left out; two-word expressions the norms rate as one are rated as one; grammar words are dropped from the rating. 1,055 candidates are left. (3) The set is redrawn: concreteness and typicality correlate at -0.05 (-0.07 and -0.03 on each network; -0.51 in the panel's 20), 26 prompts are rated below 3.5 and 15 below 3.0.
+
+A FINDING. Typicality belongs more to the captioner than the generator: over the candidates, two networks that share a captioner rank it at Spearman 0.59, two that share a generator at 0.39, two that share neither at 0.20.
 <!-- SECTION:NOTES:END -->
