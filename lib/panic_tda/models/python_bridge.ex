@@ -52,6 +52,18 @@ defmodule PanicTda.Models.PythonBridge do
     end
   end
 
+  @doc """
+  Apply an experiment's image-to-text instruction to the Python model registry
+  (nil restores the default).
+  """
+  def set_i2t_instruction(env, value) when is_nil(value) or is_binary(value) do
+    with :ok <- ensure_setup(env),
+         {:ok, nil} <-
+           Snex.pyeval(env, "panic_models.set_i2t_instruction(value)", %{"value" => value}) do
+      :ok
+    end
+  end
+
   def ensure_model_loaded(env, model_name) do
     case Snex.pyeval(
            env,

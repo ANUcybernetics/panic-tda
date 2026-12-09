@@ -124,16 +124,24 @@ defmodule PanicTda.Engine do
         run_number: run_number,
         max_length: experiment.max_length,
         initial_prompt: prompt,
+        seed: run_seed(experiment, run_number),
         experiment_id: experiment.id
       })
     end
   end
 
-  # The experiment's image-to-text ceiling is Python-side state, so it is
-  # re-applied through `on_start` whenever the session boots a fresh
-  # interpreter — including after a retry restarts one mid-run.
+  defp run_seed(%{run_seeds: nil}, _run_number), do: nil
+  defp run_seed(%{run_seeds: seeds}, run_number), do: Enum.at(seeds, run_number)
+
+  # The experiment's image-to-text ceiling and instruction are Python-side
+  # state, so they are re-applied through `on_start` whenever the session boots
+  # a fresh interpreter — including after a retry restarts one mid-run.
   defp session_from_opts(opts, experiment) do
-    on_start = &PythonBridge.set_i2t_max_new_tokens(&1, experiment.i2t_max_new_tokens)
+    on_start = fn env ->
+      with :ok <- PythonBridge.set_i2t_max_new_tokens(env, experiment.i2t_max_new_tokens) do
+        PythonBridge.set_i2t_instruction(env, experiment.i2t_instruction)
+      end
+    end
 
     case Keyword.get(opts, :env) do
       nil -> PythonSession.start(on_start)
@@ -162,6 +170,7 @@ defmodule PanicTda.Engine do
           run_number: run_number,
           max_length: experiment.max_length,
           initial_prompt: prompt,
+          seed: run_seed(experiment, run_number),
           experiment_id: experiment.id
         })
       end

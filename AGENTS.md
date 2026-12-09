@@ -66,6 +66,13 @@ The task handles database setup and runs the full pipeline (runs → embeddings)
 - **num_runs**: number of runs per prompt per network (optional, default 1)
 - **i2t_max_new_tokens**: uniform generation ceiling for every image-to-text
   model (optional; default is each model's own limit in `panic_models.py`)
+- **i2t_instruction**: the instruction given to every image-to-text model
+  (optional; default "Describe this image."). Moondream3 takes none, so an
+  experiment that sets one cannot include it
+- **run_seeds**: one text-to-image seed per run number, used at every step of
+  that run and for every prompt (optional; default is a fresh seed for every
+  invocation). Never pool a fixed-seed experiment with one that draws fresh
+  seeds
 
 ### Available models
 

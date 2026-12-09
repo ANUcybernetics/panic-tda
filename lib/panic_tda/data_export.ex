@@ -174,6 +174,8 @@ defmodule PanicTda.DataExport do
          {"embedding_models", &json(&1.embedding_models), :string},
          {"max_length", & &1.max_length, {:s, 64}},
          {"i2t_max_new_tokens", & &1.i2t_max_new_tokens, {:s, 64}},
+         {"i2t_instruction", & &1.i2t_instruction, :string},
+         {"run_seeds", &(&1.run_seeds && json(&1.run_seeds)), :string},
          {"started_at", &iso(&1.started_at), :string},
          {"completed_at", &iso(&1.completed_at), :string},
          {"inserted_at", &iso(&1.inserted_at), :string},
@@ -187,6 +189,7 @@ defmodule PanicTda.DataExport do
          {"run_number", & &1.run_number, {:s, 64}},
          {"max_length", & &1.max_length, {:s, 64}},
          {"initial_prompt", & &1.initial_prompt, :string},
+         {"seed", & &1.seed, {:s, 64}},
          {"inserted_at", &iso(&1.inserted_at), :string},
          {"updated_at", &iso(&1.updated_at), :string}
        ]},

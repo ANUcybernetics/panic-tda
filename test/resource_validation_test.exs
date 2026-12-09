@@ -91,6 +91,27 @@ defmodule ResourceValidationTest do
       assert create_experiment(%{i2t_max_new_tokens: 512}).i2t_max_new_tokens == 512
     end
 
+    test "accepts run_seeds holding one seed per run" do
+      assert create_experiment(%{num_runs: 2, run_seeds: [0, 4_294_967_295]}).run_seeds ==
+               [0, 4_294_967_295]
+    end
+
+    test "rejects run_seeds of another length than num_runs" do
+      assert_raise Ash.Error.Invalid, fn ->
+        create_experiment(%{num_runs: 2, run_seeds: [1]})
+      end
+    end
+
+    test "rejects a run seed outside 32 bits" do
+      assert_raise Ash.Error.Invalid, fn ->
+        create_experiment(%{run_seeds: [4_294_967_296]})
+      end
+
+      assert_raise Ash.Error.Invalid, fn ->
+        create_experiment(%{run_seeds: [-1]})
+      end
+    end
+
     test "accepts num_runs of 1" do
       experiment = create_experiment(%{num_runs: 1})
       assert experiment.num_runs == 1

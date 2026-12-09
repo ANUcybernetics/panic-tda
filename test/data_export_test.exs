@@ -31,6 +31,24 @@ defmodule PanicTda.DataExportTest do
     dir
   end
 
+  test "exports a fixed-seed experiment's seeds and caption instruction" do
+    experiment =
+      run_experiment(%{num_runs: 2, run_seeds: [3, 5], i2t_instruction: "Describe it briefly."})
+
+    {:ok, results} = PanicTda.DataExport.export([experiment.id], tmp_dir())
+
+    rows = fn table ->
+      {^table, path, _} = List.keyfind(results, table, 0)
+      path |> Explorer.DataFrame.from_parquet!() |> Explorer.DataFrame.to_rows()
+    end
+
+    assert [%{"run_seeds" => "[3,5]", "i2t_instruction" => "Describe it briefly."}] =
+             rows.(:experiments)
+
+    assert rows.(:runs) |> Enum.map(&{&1["run_number"], &1["seed"]}) |> Enum.sort() ==
+             [{0, 3}, {1, 5}]
+  end
+
   test "exports every table to parquet, dropping image bytes" do
     experiment = run_experiment()
     dir = tmp_dir()

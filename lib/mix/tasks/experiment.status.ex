@@ -33,6 +33,8 @@ defmodule Mix.Tasks.Experiment.Status do
       Embedding models: #{inspect(experiment.embedding_models)}
       Max length:       #{experiment.max_length}
       I2T token ceiling: #{experiment.i2t_max_new_tokens || "model default"}
+      I2T instruction:   #{experiment.i2t_instruction || "default"}
+      Run seeds:         #{if experiment.run_seeds, do: inspect(experiment.run_seeds), else: "fresh per invocation"}
 
     Timestamps:
       Created:       #{format_time(experiment.inserted_at)}

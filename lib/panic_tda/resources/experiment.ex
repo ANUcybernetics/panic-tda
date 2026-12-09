@@ -52,6 +52,22 @@ defmodule PanicTda.Experiment do
       public?(true)
     end
 
+    # The instruction given to every instruction-driven image-to-text model;
+    # nil keeps the default in panic_models.py. It is how an experiment asks
+    # for shorter or longer captions without a token ceiling (decision-01).
+    attribute :i2t_instruction, :string do
+      public?(true)
+    end
+
+    # One text-to-image seed per run number, used at every step of that run
+    # and shared across prompts and networks, so seeds are crossed with
+    # prompts. nil draws a fresh seed for every invocation, which is the
+    # programme's standing rule; a fixed-seed experiment is never pooled with
+    # one that follows it.
+    attribute :run_seeds, {:array, :integer} do
+      public?(true)
+    end
+
     attribute :started_at, :utc_datetime_usec do
       public?(true)
     end
@@ -87,8 +103,12 @@ defmodule PanicTda.Experiment do
         :prompts,
         :embedding_models,
         :max_length,
-        :i2t_max_new_tokens
+        :i2t_max_new_tokens,
+        :i2t_instruction,
+        :run_seeds
       ])
+
+      validate({PanicTda.Validations.RunSeeds, []})
     end
 
     update :update do
@@ -98,9 +118,12 @@ defmodule PanicTda.Experiment do
         :prompts,
         :embedding_models,
         :max_length,
-        :i2t_max_new_tokens
+        :i2t_max_new_tokens,
+        :i2t_instruction,
+        :run_seeds
       ])
 
+      validate({PanicTda.Validations.RunSeeds, []})
       require_atomic?(false)
     end
 

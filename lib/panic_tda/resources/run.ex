@@ -40,6 +40,12 @@ defmodule PanicTda.Run do
       constraints(min_length: 1)
     end
 
+    # The run's fixed text-to-image seed, from its experiment's `run_seeds`;
+    # nil when every invocation draws its own.
+    attribute :seed, :integer do
+      public?(true)
+    end
+
     create_timestamp(:inserted_at)
     update_timestamp(:updated_at)
   end
@@ -68,7 +74,7 @@ defmodule PanicTda.Run do
     defaults([:read, :destroy])
 
     create :create do
-      accept([:network, :run_number, :max_length, :initial_prompt, :experiment_id])
+      accept([:network, :run_number, :max_length, :initial_prompt, :seed, :experiment_id])
     end
 
     update :update do

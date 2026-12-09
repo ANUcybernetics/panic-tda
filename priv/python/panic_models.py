@@ -664,6 +664,25 @@ def _i2t_max_new_tokens() -> int:
     return _I2T_MAX_NEW_TOKENS_OVERRIDE
 
 
+# The instruction every instruction-driven captioner is given. It is the same
+# for all of them so that captioner and prompt stay unconfounded. An experiment
+# can replace it via its i2t_instruction config key, which is how one asks for
+# shorter or longer captions without a token ceiling (decision-01).
+_I2T_INSTRUCTION_DEFAULT = "Describe this image."
+_I2T_INSTRUCTION_OVERRIDE: str | None = None
+
+
+def set_i2t_instruction(value: str | None) -> None:
+    global _I2T_INSTRUCTION_OVERRIDE
+    _I2T_INSTRUCTION_OVERRIDE = value
+
+
+def _i2t_instruction() -> str:
+    if _I2T_INSTRUCTION_OVERRIDE is None:
+        return _I2T_INSTRUCTION_DEFAULT
+    return _I2T_INSTRUCTION_OVERRIDE
+
+
 # Every captioner decodes greedily (decision-02), leaving the text-to-image
 # seed as the loop's only source of randomness. Qwen25VL, Qwen3VL and
 # JoyCaption ship generation configs with do_sample=True and would otherwise
@@ -706,6 +725,10 @@ def invoke_i2t_batch(name: str, b64_list: list[str]) -> list[str]:
 # caption() is left at its default length="normal" (decision-01); the SMC 2025
 # runs used length="short", which is a brevity instruction, not a ceiling.
 def _moondream_settings() -> dict[str, Any]:
+    # caption() takes no instruction, so an experiment that sets one cannot
+    # include Moondream3
+    if _I2T_INSTRUCTION_OVERRIDE is not None:
+        raise ValueError("Moondream3's caption() takes no instruction")
     return {"temperature": 0.0, "max_tokens": _i2t_max_new_tokens()}
 
 
@@ -738,7 +761,7 @@ _CHAT_TEMPLATE_CONFIGS: dict[str, dict[str, Any]] = {
     "JoyCaption": {
         "message_fn": lambda _img: [
             {"role": "system", "content": "You are a helpful image captioner."},
-            {"role": "user", "content": "Describe this image."},
+            {"role": "user", "content": _i2t_instruction()},
         ],
         "processor_call": lambda proc, text, img: proc(
             text=[text], images=[img], padding=True, return_tensors="pt"
@@ -826,7 +849,7 @@ def _invoke_qwen_vl(name: str, img: Image.Image) -> str:
             "role": "user",
             "content": [
                 {"type": "image", "image": img},
-                {"type": "text", "text": "Describe this image."},
+                {"type": "text", "text": _i2t_instruction()},
             ],
         }
     ]
@@ -863,7 +886,7 @@ def _invoke_qwen_vl_batch(name: str, images: list[Image.Image]) -> list[str]:
                 "role": "user",
                 "content": [
                     {"type": "image", "image": img},
-                    {"type": "text", "text": "Describe this image."},
+                    {"type": "text", "text": _i2t_instruction()},
                 ],
             }
         ]
@@ -901,7 +924,7 @@ def _invoke_gemma(name: str, img: Image.Image) -> str:
             "role": "user",
             "content": [
                 {"type": "image", "image": img},
-                {"type": "text", "text": "Describe this image."},
+                {"type": "text", "text": _i2t_instruction()},
             ],
         }
     ]
@@ -938,7 +961,7 @@ def _invoke_gemma_batch(name: str, images: list[Image.Image]) -> list[str]:
                     "role": "user",
                     "content": [
                         {"type": "image", "image": img},
-                        {"type": "text", "text": "Describe this image."},
+                        {"type": "text", "text": _i2t_instruction()},
                     ],
                 }
             ]

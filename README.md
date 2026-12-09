@@ -68,6 +68,10 @@ Fields:
 - **num_runs** (optional, default 1): how many runs to create per prompt
 - **i2t_max_new_tokens** (optional): uniform generation ceiling for every
   image-to-text model; defaults to each model's own limit
+- **i2t_instruction** (optional): the instruction given to every image-to-text
+  model; defaults to "Describe this image."
+- **run_seeds** (optional): one text-to-image seed per run number, used at
+  every step of that run; by default every invocation draws its own seed
 
 Then, to run the experiment:
 

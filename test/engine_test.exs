@@ -171,6 +171,61 @@ defmodule PanicTda.EngineTest do
       assert length(Enum.uniq(seeds)) == length(seeds)
     end
 
+    test "run_seeds fix one seed per run number, at every step and for every prompt" do
+      experiment =
+        PanicTda.create_experiment!(%{
+          networks: [["DummyT2I", "DummyI2T"]],
+          prompts: ["A beautiful sunset", "A quiet harbour"],
+          embedding_models: ["DummyText"],
+          max_length: 6,
+          num_runs: 2,
+          run_seeds: [11, 4_294_967_295]
+        })
+
+      {:ok, completed} = Engine.perform_experiment(experiment.id)
+      completed = Ash.load!(completed, runs: [:invocations])
+
+      assert length(completed.runs) == 4
+
+      for run <- completed.runs do
+        assert run.seed == Enum.at(experiment.run_seeds, run.run_number)
+
+        {images, texts} = Enum.split_with(run.invocations, &(&1.type == :image))
+        assert length(images) == 3
+        assert Enum.all?(images, &(&1.seed == run.seed)), "every T2I step uses the run's seed"
+        assert Enum.all?(texts, &is_nil(&1.seed))
+      end
+    end
+
+    test "applies i2t_instruction to the Python model registry" do
+      {:ok, interpreter} = PythonInterpreter.start_link()
+      {:ok, env} = Snex.make_env(interpreter)
+      on_exit(fn -> if Process.alive?(interpreter), do: GenServer.stop(interpreter) end)
+
+      instruction = fn ->
+        {:ok, value} = Snex.pyeval(env, "return panic_models._i2t_instruction()", %{})
+        value
+      end
+
+      config = %{
+        networks: [["DummyT2I", "DummyI2T"]],
+        prompts: ["A beautiful sunset"],
+        embedding_models: ["DummyText"],
+        max_length: 2
+      }
+
+      brief =
+        PanicTda.create_experiment!(
+          Map.put(config, :i2t_instruction, "Describe this image in one sentence.")
+        )
+
+      {:ok, _} = Engine.perform_experiment(brief.id, env: env)
+      assert instruction.() == "Describe this image in one sentence."
+
+      {:ok, _} = Engine.perform_experiment(PanicTda.create_experiment!(config).id, env: env)
+      assert instruction.() == "Describe this image."
+    end
+
     test "captioners decode greedily by default" do
       # decision-02: the text-to-image seed is the loop's only source of
       # randomness. Three captioners ship do_sample=True and would otherwise

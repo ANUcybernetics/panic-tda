@@ -120,7 +120,9 @@ defmodule PanicTda.Engine.RunExecutor do
     output_type = GenAI.output_type(model_name)
     inputs = Enum.map(states, & &1.input)
 
-    seeds = if GenAI.seeded?(model_name), do: Enum.map(inputs, fn _ -> GenAI.draw_seed() end)
+    seeds =
+      if GenAI.seeded?(model_name),
+        do: Enum.map(states, &(&1.run.seed || GenAI.draw_seed()))
 
     started_at = DateTime.utc_now()
 
@@ -175,7 +177,7 @@ defmodule PanicTda.Engine.RunExecutor do
     model_name = Enum.at(run.network, rem(seq, length(run.network)))
     output_type = GenAI.output_type(model_name)
 
-    seed = if GenAI.seeded?(model_name), do: GenAI.draw_seed()
+    seed = if GenAI.seeded?(model_name), do: run.seed || GenAI.draw_seed()
 
     started_at = DateTime.utc_now()
 

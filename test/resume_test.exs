@@ -106,6 +106,23 @@ defmodule PanicTda.ResumeTest do
       assert invocations_after == 4
     end
 
+    test "a resumed run keeps its fixed seed", %{session: session} do
+      experiment = create_started_experiment(%{max_length: 6, run_seeds: [7]})
+      [run] = Engine.init_runs(experiment)
+
+      RunExecutor.execute(session, %{run | max_length: 2})
+      :ok = RunExecutor.resume(session, run)
+
+      seeds =
+        PanicTda.Invocation
+        |> Ash.Query.filter(run_id == ^run.id and type == :image)
+        |> Ash.Query.sort(sequence_number: :asc)
+        |> Ash.read!()
+        |> Enum.map(& &1.seed)
+
+      assert seeds == [7, 7, 7]
+    end
+
     test "skips already-complete runs", %{session: session} do
       experiment = create_started_experiment(%{max_length: 4})
       [run] = Engine.init_runs(experiment)

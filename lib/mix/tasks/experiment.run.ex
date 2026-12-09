@@ -19,6 +19,10 @@ defmodule Mix.Tasks.Experiment.Run do
     - `num_runs` - number of runs per prompt (default: 1)
     - `i2t_max_new_tokens` - uniform generation ceiling for every image-to-text
       model (default: each model's own hardcoded limit)
+    - `i2t_instruction` - the instruction given to every instruction-driven
+      image-to-text model (default: the one in `panic_models.py`)
+    - `run_seeds` - one text-to-image seed per run number, used at every step of
+      that run (default: a fresh seed for every invocation)
 
   The task ensures the database is created and migrated before running.
   """
@@ -64,7 +68,9 @@ defmodule Mix.Tasks.Experiment.Run do
 
   @optional_keys %{
     "num_runs" => {:num_runs, 1},
-    "i2t_max_new_tokens" => {:i2t_max_new_tokens, nil}
+    "i2t_max_new_tokens" => {:i2t_max_new_tokens, nil},
+    "i2t_instruction" => {:i2t_instruction, nil},
+    "run_seeds" => {:run_seeds, nil}
   }
 
   defp read_config(path) do
