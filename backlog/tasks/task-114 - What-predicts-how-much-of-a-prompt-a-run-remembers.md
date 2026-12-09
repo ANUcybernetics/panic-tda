@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T10:37:29Z'
+updated_date: '2026-12-09T09:09:53Z'
 labels:
   - analysis
   - paper
@@ -19,6 +19,7 @@ references:
     Design-sensitivity-to-initial-conditions-experiment-with-semantic-prompt-variants.md
   - analysis/drift_memory.py
   - analysis/follow_up_premises.py
+  - backlog/docs/many-prompt-dataset.md
 priority: medium
 ---
 
@@ -69,4 +70,6 @@ WHAT 400 RUNS PER NETWORK CAN FIND, at 80% power. Two, three or four runs per pr
 PREDICTORS ON THE PANEL'S 20 PROMPTS (Spearman of prompt means over 16 networks; these choose predictors and show nothing). With twin distance: tier +0.62, concreteness -0.53 (Brysbaert et al. 2014), length in words -0.12, and a typicality proxy +0.18 (how far the prompt's first caption is from where the network's other prompts end). With the prompt's distance to the others: the proxy +0.61, words -0.54, tier +0.26, concreteness -0.27. So on this proxy typicality goes with where a prompt ends up and concreteness with how far its runs spread, which is not what the iterated-learning reading expects of spread. The predictors are tangled in this prompt set: tier with concreteness -0.86, tier with the proxy +0.64, concreteness with the proxy -0.62.
 
 FOR TASK-115. Three runs per prompt rather than two (the same power, three pairs per prompt, and a prompt survives one failed run); two model pairs before more prompts on one; and a prompt set that crosses concreteness with typicality (concrete but atypical, abstract but typical), since the panel's tiers vary them together and a correlation of 0.7 between them roughly doubles what a predictor has to carry.
+
+PROMPT SET FOR TASK-115, 2026-12-09 (Claude; backlog/docs/many-prompt-dataset.md). A set of 133 prompts is built in which concreteness and the typicality proxy correlate at -0.08 (-0.57 in the panel's 20). On the proxy the two networks rank 1,228 candidate prompts at Spearman 0.23, so typicality is mostly a network's own and belongs in the model as a per-network predictor. The note lists what is left for this task to settle before the data are generated: the typicality measure, hand ratings for the 30 least concrete prompts, the short abstract prompts, complexity and matched pairs, and the second network.
 <!-- SECTION:NOTES:END -->

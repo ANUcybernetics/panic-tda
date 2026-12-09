@@ -166,6 +166,11 @@ Each has its JSON beside the script.
 - **Twin distance is mostly the single pair.** At the end of a run it splits
   10% prompt, 7% network, 13% prompt-on-network and 70% the pair itself, which
   sizes any test of what about a prompt predicts memory (`prompt_pilot.py`).
+- **How typical a prompt is belongs mostly to the network.** Typicality here
+  is how near a prompt's first caption is to where the network's runs end. Two
+  networks rank 1,228 candidate prompts at Spearman 0.23 on it. In the panel's
+  20 prompts it is tangled with concreteness (-0.57), and a set of 133 is built
+  in which the two are crossed (-0.08) (`many-prompt-dataset.md`).
 - **Objects fade about as fast as memory, and no ending is shared.** A
   quarter of a first caption's objects are left at state 149. What runs drift
   toward is particular to the network (sky and lightning, a galaxy, a plain
@@ -282,7 +287,7 @@ variants' (TASK-101).
 | TASK-116 content of the captions  | open, sample annotated  | survival and endings written up; hand labels are next           |
 | TASK-118 embedder and judgement   | open, people's scores   | holds under BGE-M3 and a model judge, but for convergence       |
 | TASK-112, 113 seed and length     | open, arms sized        | short arms with more runs; predictions are in the model note    |
-| TASK-114, 115 predictors          | open                    | what about a prompt predicts how much is kept over 150 states   |
+| TASK-114, 115 predictors          | open, design proposed   | 133 prompts by 3 runs on two networks, 9 GPU-days; not agreed   |
 | TASK-111 text-only and history    | deferred                | the arms that move toward Kong et al.'s design                  |
 
 The open tasks ask why the loop does what the description says. TASK-117's
