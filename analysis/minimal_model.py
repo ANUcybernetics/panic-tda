@@ -8,15 +8,15 @@
 #   "matplotlib>=3.9",
 # ]
 # ///
-"""What a minimal model of the loop has to reproduce (TASK-117, first pass)
+"""What a minimal model of the loop has to reproduce (TASK-117)
 
 `drift-and-memory.md` describes a caption as its prompt's centre, plus the
 run's own offset, plus jitter. TASK-117 asks for the smallest stochastic
-model of how the offset moves. This measures, on the panel (01a09e21) and the
-long follow-up (01a10613), the facts such a model is fitted to, and scores four
-candidate forms for the one function they all have to supply.
+model of how the offset moves. This measures, on the long follow-up
+(01a10613), the facts such a model has to reproduce; `waiting_model.py` fits
+the models.
 
-That function is the two-time semivariogram of a run, less the nugget:
+The central one is the two-time semivariogram of a run, less the nugget:
 
     G(t0, k) = mean cosine distance between states t0 and t0 + k of one run,
                less the jitter
@@ -53,19 +53,7 @@ process gives a `G` that depends on the lag `k` alone.
    the run is. The share of the displacement at a lag of 50 that the tenth of
    runs which moved furthest carries says the same thing from the other side.
 
-5. Four forms for `G`, each fitted to the panel's 150 states and carried to the
-   follow-up's later ages and longer lags:
-
-       one timescale     a (1 - exp(-k / tau))
-       two timescales    a1 (1 - exp(-k / tau1)) + a2 (1 - exp(-k / tau2))
-       power law         a k^h
-       ageing power law  a k^h (1 + t0 + k / 2)^-g
-
-   The first three are stationary. Fits are least squares on log `G`, once on
-   every start age the panel has and once from state 40 on, past its fast first
-   states.
-
-    ./analysis/minimal_model.py 01a09e21_parquet 01a10613_parquet
+    ./analysis/minimal_model.py 01a10613_parquet
 
 Results -> analysis/minimal_model.json, summary to stdout.
 """
@@ -76,7 +64,6 @@ import pathlib
 import sys
 
 import numpy as np
-from scipy.optimize import least_squares
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import drift_memory as panel
@@ -97,8 +84,6 @@ AGE_FIT_WINDOWS, AGE_FIT_LAGS = ((40, 100), *LATE_WINDOWS), (5, 20, 50)
 STARTS = (0, 150)
 AHEAD = (5, 20, 50, 150, 400, 800)
 RUN_LAG = 50
-# where the panel's own description takes a run to have settled
-SETTLED = 40
 # two captions of one place are within this many nuggets of each other
 STILL = 2.0
 
@@ -251,86 +236,7 @@ def by_run(x: np.ndarray) -> dict:
     }
 
 
-FORMS = {
-    "one timescale": (
-        lambda k, t, a, tau: a * (1 - np.exp(-k / tau)),
-        [0.1, 30.0],
-        ([1e-4, 1.0], [2.0, 1e6]),
-    ),
-    "two timescales": (
-        lambda k, t, a1, tau1, a2, tau2: (
-            a1 * (1 - np.exp(-k / tau1)) + a2 * (1 - np.exp(-k / tau2))
-        ),
-        [0.03, 5.0, 0.2, 100.0],
-        ([1e-4, 1.0, 1e-4, 20.0], [2.0, 20.0, 2.0, 1e6]),
-    ),
-    "power law": (
-        lambda k, t, a, h: a * k**h,
-        [0.01, 0.5],
-        ([1e-5, 0.05], [1.0, 2.0]),
-    ),
-    "ageing power law": (
-        lambda k, t, a, h, g: a * k**h * (1 + t) ** -g,
-        [0.05, 0.5, 0.3],
-        ([1e-5, 0.05, 0.0], [5.0, 2.0, 2.0]),
-    ),
-}
-
-
-def cells(g: np.ndarray, windows: tuple, lags: tuple, keep) -> tuple:
-    """Lag, age and value of every measured cell of a surface that `keep` admits."""
-    rows = [
-        (k, age(w, k), g[i, j])
-        for i, w in enumerate(windows)
-        for j, k in enumerate(lags)
-        if np.isfinite(g[i, j]) and g[i, j] > 0 and keep(w, k)
-    ]
-    k, t, v = (np.array(col, dtype=float) for col in zip(*rows, strict=True))
-    return k, t, v
-
-
-def score(form, params, k, t, v) -> dict:
-    error = np.log(form(k, t, *params)) - np.log(v)
-    return {
-        "cells": int(v.size),
-        "rms_log_error": float(np.sqrt(np.mean(error**2))),
-        "median_predicted_over_observed": float(np.exp(np.median(error))),
-    }
-
-
-def fitted(form, start, bounds, k, t, v) -> np.ndarray:
-    return least_squares(
-        lambda p: np.log(form(k, t, *p)) - np.log(v), start, bounds=bounds
-    ).x
-
-
-def candidates(panel_g: np.ndarray, follow_g: np.ndarray) -> dict:
-    """Fit each form to the panel's surface; score it past the panel's reach.
-
-    Twice: on every start age the panel has, and on its settled part alone, so
-    that a stationary form is not marked down for the fast first states.
-    """
-    beyond = cells(
-        follow_g, FOLLOW_WINDOWS, FOLLOW_LAGS, lambda w, k: w in LATE_WINDOWS
-    )
-    out = {}
-    for label, keep in (
-        ("fitted_from_state_0", lambda w, k: True),
-        (f"fitted_from_state_{SETTLED}", lambda w, k: w[0] >= SETTLED),
-    ):
-        fit_on = cells(panel_g, PANEL_WINDOWS, PANEL_LAGS, keep)
-        out[label] = {}
-        for name, (form, start, bounds) in FORMS.items():
-            params = fitted(form, start, bounds, *fit_on)
-            out[label][name] = {
-                "parameters": [float(p) for p in params],
-                "on_the_panel": score(form, params, *fit_on),
-                "on_the_follow_up_from_state_100": score(form, params, *beyond),
-            }
-    return out
-
-
-def analyse(follow: np.ndarray, panel_x: np.ndarray | None) -> dict:
+def analyse(follow: np.ndarray) -> dict:
     s = nugget(follow)
     g = surface(follow, FOLLOW_WINDOWS, FOLLOW_LAGS, s)
     out = {
@@ -358,28 +264,19 @@ def analyse(follow: np.ndarray, panel_x: np.ndarray | None) -> dict:
         },
         "by_run": by_run(follow),
     }
-    if panel_x is not None:
-        panel_s = nugget(panel_x)
-        panel_g = surface(panel_x, PANEL_WINDOWS, PANEL_LAGS, panel_s)
-        out["panel_nugget"] = panel_s
-        out["candidates"] = candidates(panel_g, g)
     return out
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("panel_export", type=pathlib.Path)
     parser.add_argument("follow_up_export", type=pathlib.Path)
     args = parser.parse_args()
-    panel_cells, _, _ = panel.load_cells(args.panel_export)
     follow_cells, prompts, _ = panel.load_cells(args.follow_up_export)
 
     networks = {
-        " + ".join(json.loads(name)): analyse(x, panel_cells.get(name))
-        for name, x in follow_cells.items()
+        " + ".join(json.loads(name)): analyse(x) for name, x in follow_cells.items()
     }
     result = {
-        "panel_export": args.panel_export.name,
         "follow_up_export": args.follow_up_export.name,
         "prompts": prompts,
         "networks": networks,
@@ -405,19 +302,6 @@ def main() -> None:
             f"{late['shared_share_of_displacement']:8.2f}"
             f"{late['start_offset_undone']:8.2f}"
         )
-    print()
-    for label in next(iter(networks.values()))["candidates"]:
-        print(f"Each form {label.replace('_', ' ')} of the panel, scored on the")
-        print("follow-up from state 100: median predicted over observed, rms log error")
-        print(f"{'network':26}" + "".join(f"{name:>18}" for name in FORMS))
-        for name, r in networks.items():
-            row = "".join(
-                f"{c['on_the_follow_up_from_state_100']['median_predicted_over_observed']:11.2f}"
-                f"{c['on_the_follow_up_from_state_100']['rms_log_error']:7.2f}"
-                for c in r["candidates"][label].values()
-            )
-            print(f"{name:26}{row}")
-        print()
     print()
     shown = [FOLLOW_WINDOWS.index(w) for w in ((5, 15), (40, 100), *LATE_WINDOWS)]
     print(
