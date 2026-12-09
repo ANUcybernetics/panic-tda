@@ -156,17 +156,19 @@ Each has its JSON beside the script.
   captioner sets them more than the generator does (`waiting-model.md`).
 - **Jitter is the captioner's response to small differences between images.**
   Re-encoding one image at another quality moves its caption by 0.8--1.0 of a
-  jitter, and a new seed by 1.2--1.6. With one seed held at every step the
-  loop keeps about four-fifths of its jitter, measured on one network so far
-  (`drift-and-memory.md`, "Where the jitter comes from").
+  jitter, and a new seed by 1.2--1.6 (`drift-and-memory.md`, "Where the
+  jitter comes from").
+- **With the seed held fixed, a Moondream3 run stops and a Gemma4 run does
+  not.** The loop is then a deterministic map. All six Moondream3 runs are on
+  a cycle within 26 states. Five of six Gemma4 runs never repeat a caption in
+  150 states and keep four-fifths of their jitter. Two networks, six runs
+  each (`drift-and-memory.md`, "With the seed held fixed").
 - **Twin distance is mostly the single pair.** At the end of a run it splits
   10% prompt, 7% network, 13% prompt-on-network and 70% the pair itself, which
   sizes any test of what about a prompt predicts memory (`prompt_pilot.py`).
 - **Words fade and a style arrives.** Prompt words survive 0.14--0.50 at state
   149 and 0.04--0.35 at 999. The words that gain are colours and intensity
   words, particular to the captioner (`caption_words.py`).
-
-<!-- TODO(write-up): update the fixed-seed figures from `analysis/fixed_seed_check.json` once the Moondream3 passes are in -->
 
 ### The old deep runs: a run covers its region, given long enough
 

@@ -187,12 +187,13 @@ Predictions for TASK-112's arms, written before those arms exist:
   than complete ones, which were 13% smaller
   (`caption-length-by-i2t-model.md`), so the cap has to end captions at a
   sentence.
-- **A fixed seed.** The pilot on Flux2Klein + Gemma4 found the jitter at about
-  four-fifths of its fresh-seed size (`drift-and-memory.md`), which is a ratio
-  of 1.2 and at the edge of what one cell can show. The model has no term for
-  what starts a jump. If jumps are started by the same small differences
-  between images that make the jitter, a fixed seed leaves `tau0` and `alpha`
-  where they are, within the 2.2 and 1.5 one cell can detect.
+- **A fixed seed.** The pilot has answered this for Moondream3
+  (`drift-and-memory.md`, "With the seed held fixed"): all six runs are on a
+  cycle within 26 states, so a fixed-seed arm there has no waits to fit. With
+  Gemma4 five of six runs keep moving, with four-fifths of the jitter, a ratio
+  of 1.2 that is at the edge of what one cell can show. Six runs cannot say
+  whether Gemma4's waits change. One cell detects a ratio of 2.2 in `tau0` and
+  1.5 in `alpha`.
 
 <!-- TODO(write-up): recheck the table against `analysis/arm_predictions.json` and the predictions against `analysis/waiting_model.json`; replace the predictions with results when TASK-113's arms have run -->
 
@@ -202,4 +203,8 @@ Predictions for TASK-112's arms, written before those arms exist:
   and does not yet predict better.
 - Whether a run has a limited set of places it returns to.
 - What starts a jump. The waits are fitted from mean distances; no jump has
-  been identified in a run.
+  been identified in a run. With Moondream3 it needs a new seed: with the
+  seed held, every run stops on a cycle within 26 states
+  (`drift-and-memory.md`, "With the seed held fixed"). Each seed's map then
+  has its own resting captions, 0.19 apart for two seeds of one prompt, and a
+  fresh-seed run moves among them.

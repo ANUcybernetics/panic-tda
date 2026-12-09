@@ -140,13 +140,44 @@ Storing the same pixels at another quality is enough. Moondream3's captions
 are 54 words against Gemma4's 213, so a dropped sentence is a large part of
 one, and it moves the image as far as a new seed does.
 
-Holding the seed fixed therefore removes little. `analysis/fixed_seed_check.py`
-(TASK-112) ran Flux2Klein + Gemma4 with one seed held at every step. Its
-jitter is 0.034--0.038, against 0.041--0.044 for the follow-up's fresh-seed
-runs of the same prompts, so about four-fifths of it remains. That is one
-network and six runs.
+### With the seed held fixed
 
-<!-- TODO(write-up): recheck against `analysis/jitter_source.json` and `analysis/fixed_seed_check.json`, and add the Moondream3 fixed-seed passes when they are in -->
+`analysis/fixed_seed_check.py` (TASK-112) holds one seed at every step, for
+three prompts at two seeds each, over 150 text states, on the same two
+networks. The loop is then a deterministic map: a second process, and a pass
+in which each image shared its batch with a different run, gave the same
+captions at all 30 states compared in all twelve runs. What the map does
+depends on the captioner.
+
+| | Flux2Klein + Gemma4 | Flux2Klein + Moondream3 |
+| --- | --- | --- |
+| runs on a cycle by state 150 | 1 of 6, from state 124, period 6 | 6 of 6, from states 4--25, periods 1, 1, 1, 2, 4, 4 |
+| step, states 50--150 | 0.040 | 0.004 |
+| the same with a fresh seed | 0.047--0.050 | 0.034--0.036 |
+| jitter, all states | 0.034--0.038 | not defined on a cycle |
+| the same with a fresh seed | 0.041--0.044 | 0.026--0.033 |
+| two seeds of a prompt, states 100--150 | 0.44 | 0.19 |
+| two fresh-seed runs of a prompt, states 100--150 | 0.35 | 0.34 |
+| two prompts with a fixed seed, states 100--150 | 0.59--0.63 | 0.60--0.62 |
+
+With Moondream3 every run is on a cycle within 26 states, after 5 to 26
+distinct captions, and half of them repeat a single caption from then on. Its
+two seeds of a prompt end 0.19 apart and stay there, where fresh-seed twins
+are 0.34 apart and separating. So with Moondream3 a new seed at each step is
+what keeps a run moving. With Gemma4 the map keeps moving without one: five
+of six runs never repeat a caption in 150 states, the jitter is four-fifths of
+its fresh-seed size, and the two seeds of a prompt separate at least as fast
+as fresh-seed twins do.
+
+The replays give a reason for the difference. A Moondream3 caption sometimes
+comes back unchanged from a slightly different image (7 of 40 after
+re-encoding, 4 of 40 after a full stop), and a caption that reproduces itself
+through its own image is a cycle of period 1. A Gemma4 caption of 213 words
+came back unchanged from a changed image in none of 320 replays.
+
+This is two networks, six runs each, and one generator.
+
+<!-- TODO(write-up): recheck against `analysis/jitter_source.json` and `analysis/fixed_seed_check.json` -->
 
 ## A run moves away from its twin, and memory falls slowly
 
