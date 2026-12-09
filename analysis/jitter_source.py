@@ -2,9 +2,10 @@
 """Where does the jitter come from? (TASK-113 pilot, GPU)
 
 Jitter is the part of a step that the next step does not keep. Redrawing a
-caption at a new seed produces it (`seed_resample.py`), and a loop with its
-seed held fixed keeps about four fifths of it (`fixed_seed_check.py`). So the
-seed is one way in and there is at least one other. This asks how small a
+caption at a new seed produces it (`seed_resample.py`), and with Gemma4 a
+loop with its seed held fixed keeps about four fifths of it
+(`fixed_seed_check.py`). So the seed is one way in and there is at least one
+other. This asks how small a
 change to a step's input gives a full-size change in its output, and which
 half of the step, the generator or the captioner, makes it large.
 

@@ -324,9 +324,11 @@ experiment that was not the loop's own doing.
 - **Seeds are random and must be recorded.** Fixing the seed would turn the
   chain into one seed's deterministic map and change what RQ1 means, so every
   text-to-image invocation draws its own. Storing it is what makes
-  within-condition variation attributable and any step regenerable. A run
-  cannot be given seeds afterwards, which is why this landed before TASK-90
-  (TASK-93).
+  within-condition variation attributable. It regenerates a step only
+  approximately: two months on, the image comes back 0.012 from the stored one
+  and its caption a jitter away (`drift-and-memory.md`, "Where the jitter comes
+  from"). A run cannot be given seeds afterwards, which is why this landed
+  before TASK-90 (TASK-93).
 - **At least two runs per prompt, in every network.** The twin is what
   separates a run's own offset from where its prompt sits, and everything in
   TASK-103 that is not jitter rests on it. More runs per prompt would give each

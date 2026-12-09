@@ -33,7 +33,21 @@
           0.07232640768218329
         ]
       },
-      "the_stored_image": null,
+      "the_stored_image": {
+        "captioned_again_gives_the_stored_caption": 40,
+        "captioned_again_distance_from_the_stored_caption": -6.661338147750939e-17,
+        "captioned_twice_gives_one_caption": 40,
+        "replayed_image_is_the_stored_bytes": 0,
+        "replayed_image_against_stored_pixel_rms": {
+          "mean": 0.011577491008210927,
+          "median": 0.011150635313242674,
+          "quartiles": [
+            0.008563007228076458,
+            0.012959868181496859
+          ]
+        },
+        "replay_caption_distance_from_stored_image_captioned_again": 0.042382063251686766
+      },
       "conditions": {
         "replay again": {
           "caption_distance_from_replay": {
@@ -264,7 +278,21 @@
           0.0415923709262318
         ]
       },
-      "the_stored_image": null,
+      "the_stored_image": {
+        "captioned_again_gives_the_stored_caption": 23,
+        "captioned_again_distance_from_the_stored_caption": 0.011537242676375167,
+        "captioned_twice_gives_one_caption": 40,
+        "replayed_image_is_the_stored_bytes": 0,
+        "replayed_image_against_stored_pixel_rms": {
+          "mean": 0.013561133772600441,
+          "median": 0.01244864147156477,
+          "quartiles": [
+            0.009070066036656499,
+            0.017786044161766768
+          ]
+        },
+        "replay_caption_distance_from_stored_image_captioned_again": 0.017627187874887696
+      },
       "conditions": {
         "replay again": {
           "caption_distance_from_replay": {

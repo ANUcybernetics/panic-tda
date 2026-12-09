@@ -126,6 +126,7 @@ as the root mean square difference in pixel values on a scale of 0 to 1.
 | What changed | Gemma4: caption | Gemma4: image | Moondream3: caption | Moondream3: image |
 | --- | --- | --- | --- | --- |
 | nothing | 0 | 0 | 0 | 0 |
+| nothing, against the image the run stored two months before | 0.99 | 0.012 | 0.78 | 0.014 |
 | the same image, stored at AVIF quality 40 in place of 50 | 0.96 | | 0.80 | |
 | a full stop added to or taken off the caption | 1.08 | 0.048 | 1.17 | 0.090 |
 | one word dropped from the caption | 1.03 | 0.060 | 1.40 | 0.137 |
@@ -133,8 +134,14 @@ as the root mean square difference in pixel values on a scale of 0 to 1.
 | a new seed | 1.21 | 0.233 | 1.55 | 0.282 |
 
 With nothing changed the caption repeats exactly, in all 40 steps of both, so
-a step is deterministic given its inputs. Any change to the image moves the
-caption by about one jitter. With Gemma4 the size of the change makes little
+within a session a step is deterministic given its inputs. Against the run
+itself it is not. From the stored caption and seed the generator now gives an
+image 0.012 from the stored one, about 3 levels in 255, in every step of both
+networks, and that is enough to move the caption by 0.99 and 0.78 of a jitter.
+Gemma4 gives the stored image its stored caption in all 40 steps and
+Moondream3 in 23 of 40. What changed between the run and the replay has not
+been identified. Any change to the image moves the caption by about one
+jitter. With Gemma4 the size of the change makes little
 difference: an image 0.048 away gives 1.08 and one 0.233 away gives 1.21.
 Storing the same pixels at another quality is enough. Moondream3's captions
 are 54 words against Gemma4's 213, so a dropped sentence is a large part of
