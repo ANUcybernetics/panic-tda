@@ -22,7 +22,11 @@ a larger set built the same way. This builds a set in which they are crossed.
              2022, Apache 2.0) of 12 words or fewer, less the prompts that ask
              for rendered writing. Each gets the mean concreteness rating of
              its content words (Brysbaert, Warriner & Kuperman 2014), and is
-             kept if two thirds of its content words are rated. The one- and
+             kept if two thirds of its content words are rated. A two-word
+             expression the norms rate as one (living room, full moon) counts
+             as one. The ratings cannot score a name (Times Square is rated by
+             "times" and "square"), so a prompt that names a place, work, brand
+             or person is marked and `choose` leaves it out. The one- and
              two-word prompts stay in: they hold nearly all of the list's
              abstract prompts (peace, gravity, hope) and as many concrete ones
              (wood, a dog), so length does not stand in for concreteness.
@@ -80,7 +84,10 @@ NORMS = (
     "https://static-content.springer.com/esm/art%3A10.3758%2Fs13428-013-0403-5/"
     "MediaObjects/13428_2013_403_MOESM1_ESM.xlsx"
 )
-NETWORKS = (("Flux2Klein", "Gemma4"), ("ZImageTurbo", "Moondream3"))
+NETWORKS = (("Flux2Klein", "Gemma4"), ("Flux2Klein", "Moondream3"))
+# drawn as well, to see what typicality belongs to: it shares a captioner with
+# one of the two and a generator with neither
+OTHER = ("ZImageTurbo", "Moondream3")
 EMBEDDER = "Qwen3Embed"
 QUALITY = 50
 WORDS = (1, 12)
@@ -107,8 +114,9 @@ FUNCTION_WORDS = frozenset({
     "near", "next", "up", "down", "out", "off", "about", "than", "then", "so", "very",
     "not", "no", "each", "every", "some", "any", "all", "both", "other", "another",
     "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
-    "s",
+    "s", "t", "because", "too", "just", "how", "if", "also", "only", "can", "will",
 })  # fmt: skip
+NAMED = "World Knowledge"
 
 
 def stem(word: str, norms: dict[str, float]) -> str | None:
@@ -130,16 +138,34 @@ def stem(word: str, norms: dict[str, float]) -> str | None:
 
 
 def rate(prompt: str, norms: dict[str, float]) -> dict:
-    content = [
-        w for w in re.findall(r"[a-z]+", prompt.lower()) if w not in FUNCTION_WORDS
+    words = re.findall(r"[a-z]+", prompt.lower())
+    content, at = [], 0
+    while at < len(words):
+        pair = words[at : at + 2]
+        if len(pair) == 2 and " ".join(pair) in norms and not FUNCTION_WORDS & set(pair):  # fmt: skip
+            content.append(" ".join(pair))
+            at += 2
+            continue
+        if words[at] not in FUNCTION_WORDS:
+            content.append(words[at])
+        at += 1
+    rated = [
+        norms[s]
+        for w in content
+        if (s := w if " " in w else stem(w, norms)) is not None
     ]
-    rated = [norms[s] for w in content if (s := stem(w, norms)) is not None]
     return {
         "words": len(prompt.split()),
         "content_words": len(content),
         "rated_words": len(rated),
         "concreteness": float(np.mean(rated)) if rated else None,
     }
+
+
+def names_something(prompt: str, category: str) -> bool:
+    """PartiPrompts files it under world knowledge, or a later word is capitalised."""
+    later = [w.strip("\"'.,") for w in prompt.split()[1:]]
+    return category == NAMED or any(w[:1].isupper() and w != "I" for w in later)
 
 
 def fetch(url: str, name: str) -> pathlib.Path:
@@ -169,6 +195,7 @@ def pool() -> None:
             "source": "panel",
             "category": TIERS[i // 4],
             "challenge": None,
+            "names_something": False,
             **rate(p, norms),
             # by hand, with the lemma in US spelling, as the pilot rated them
             "concreteness": prompt_pilot.concreteness(p),
@@ -202,6 +229,7 @@ def pool() -> None:
                 "source": "PartiPrompts",
                 "category": category,
                 "challenge": challenge,
+                "names_something": names_something(prompt, category),
                 **rated,
             }
         )
@@ -315,7 +343,24 @@ def choose(export_dir: pathlib.Path) -> None:
     import matplotlib.pyplot as plt
 
     kept = json.loads((KEPT / "pool.json").read_text())
-    rows = kept["prompts"]
+    # the first step is matched to the pool by prompt, and a candidate needs one
+    # on every network
+    drawn = {
+        f"{g}+{c}": {
+            r["prompt"]: i
+            for i, r in enumerate(
+                json.loads((RAW / f"{g}+{c}" / "captions.json").read_text())
+            )
+        }
+        for g, c in (*NETWORKS, OTHER)
+    }
+    design = [f"{g}+{c}" for g, c in NETWORKS]
+    listed = kept["prompts"]
+    rows = [
+        r
+        for r in listed
+        if not r["names_something"] and all(r["prompt"] in drawn[k] for k in design)
+    ]
     cells, panel_prompts, _ = panel.load_cells(export_dir)
     n = len(rows)
     is_panel = np.array([r["source"] == "panel" for r in rows])
@@ -323,13 +368,14 @@ def choose(export_dir: pathlib.Path) -> None:
     order = [panel_prompts.index(r["prompt"]) for r in rows[:20]]
 
     proxy, check = {}, {}
-    for generator, captioner in NETWORKS:
+    for generator, captioner in (*NETWORKS, OTHER):
         name = f"{generator}+{captioner}"
         x = cells[json.dumps([generator, captioner], separators=(",", ":"))][order]
         late = x[:, :, LATE[0] : LATE[1]].mean(axis=(1, 2))
         centre = late.mean(axis=0)
         vectors = np.load(RAW / name / "vectors.npy").astype(np.float64)
-        assert vectors.shape == (n, x.shape[-1]), (vectors.shape, x.shape)
+        assert vectors.shape == (len(drawn[name]), x.shape[-1]), vectors.shape
+        vectors = vectors[[drawn[name][r["prompt"]] for r in rows]]
         distance = 1.0 - vectors @ centre
         # a panel prompt is measured against where the other 19 end, as the pilot does
         others = (late.sum(axis=0) - late) / (len(late) - 1)
@@ -337,7 +383,8 @@ def choose(export_dir: pathlib.Path) -> None:
         proxy[name] = distance
         stored = 1.0 - np.einsum("pd,pd->p", x[:, :, 0].mean(axis=1), others)
         check[name] = float(stats.spearmanr(distance[:20], stored).statistic)
-    names = list(proxy)
+    names = design
+    other = "+".join(OTHER)
     atypical = np.mean([ranks(proxy[k]) for k in names], axis=0)
     concrete = np.array([r["concreteness"] for r in rows])
     words = np.array([r["words"] for r in rows])
@@ -412,11 +459,30 @@ def choose(export_dir: pathlib.Path) -> None:
         "concreteness_fifths_of_the_pool": [
             float(v) for v in np.quantile(concrete, [0.2, 0.4, 0.6, 0.8])
         ],
+        "candidates": {
+            "in the pool": len(listed),
+            "naming something": sum(r["names_something"] for r in listed),
+            "without a first step on both networks": sum(
+                not all(r["prompt"] in drawn[k] for k in design) for r in listed
+            ),
+            "left": n,
+        },
         "pool": describe(np.arange(n)),
         "panel": describe(np.flatnonzero(is_panel)),
         "chosen": describe(chosen),
         # the panel's prompts drawn again here, against their stored first captions
         "panel_proxy_redrawn_against_stored_spearman": check,
+        "distance_between_networks_spearman_over_the_candidates": {
+            "same generator, another captioner": float(
+                stats.spearmanr(proxy[names[0]], proxy[names[1]]).statistic
+            ),
+            "same captioner, another generator": float(
+                stats.spearmanr(proxy[names[1]], proxy[other]).statistic
+            ),
+            "another generator and captioner": float(
+                stats.spearmanr(proxy[names[0]], proxy[other]).statistic
+            ),
+        },
         "chosen_by_category": {
             c: int(sum(rows[i]["category"] == c for i in chosen))
             for c in sorted({rows[i]["category"] for i in chosen})

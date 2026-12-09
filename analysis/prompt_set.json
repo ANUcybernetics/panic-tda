@@ -1,7 +1,7 @@
 {
   "networks": [
     "Flux2Klein+Gemma4",
-    "ZImageTurbo+Moondream3"
+    "Flux2Klein+Moondream3"
   ],
   "concreteness_cut_at": [
     3.5,
@@ -9,7 +9,7 @@
     4.4,
     4.7
   ],
-  "passed_over_as_the_same_subject": 7,
+  "passed_over_as_the_same_subject": 6,
   "dataset": {
     "configuration": "config/many_prompts_2x133_300.json",
     "runs_per_prompt": 3,
@@ -17,101 +17,107 @@
     "invocations_per_network": 119700
   },
   "concreteness_fifths_of_the_pool": [
-    3.9280000000000004,
-    4.237900000000001,
-    4.458857142857143,
-    4.6915000000000004
+    4.055000000000001,
+    4.3100000000000005,
+    4.524666666666667,
+    4.75
   ],
+  "candidates": {
+    "in the pool": 1225,
+    "naming something": 169,
+    "without a first step on both networks": 1,
+    "left": 1055
+  },
   "pool": {
-    "prompts": 1228,
-    "concreteness_with_atypicality_spearman": -0.2567584492857607,
-    "concreteness_with_words_spearman": -0.2667618708817045,
-    "atypicality_with_words_spearman": 0.1011905669652193,
+    "prompts": 1055,
+    "concreteness_with_atypicality_spearman": -0.18124832246408376,
+    "concreteness_with_words_spearman": -0.26148465232604723,
+    "atypicality_with_words_spearman": 0.03337648288685213,
     "concreteness_with_one_network_s_distance_spearman": {
-      "Flux2Klein+Gemma4": -0.18739526227818942,
-      "ZImageTurbo+Moondream3": -0.22168834648635272
+      "Flux2Klein+Gemma4": -0.18649705925173896,
+      "Flux2Klein+Moondream3": -0.1208978813441053
     },
-    "distance_between_the_two_networks_spearman": 0.2316615273190348,
+    "distance_between_the_two_networks_spearman": 0.38801464763192595,
     "distance_min_median_max": {
       "Flux2Klein+Gemma4": [
         0.5226508623865074,
-        0.6357441912514226,
+        0.6324605755944583,
         0.8584750931522274
       ],
-      "ZImageTurbo+Moondream3": [
-        0.4705873418715296,
-        0.5815347030035583,
-        0.7929957568523509
+      "Flux2Klein+Moondream3": [
+        0.47781455013759966,
+        0.5882260325965194,
+        0.8328585325970195
       ]
     },
     "concreteness_range": [
       1.25,
       5.0
     ],
-    "concreteness_sd": 0.5223253669148673,
+    "concreteness_sd": 0.5169038272111515,
     "prompts_rated_below": {
-      "3.0": 27,
-      "3.5": 68
+      "3.0": 25,
+      "3.5": 42
     },
     "one_word_prompts": 44,
     "table_concreteness_by_atypicality": [
       [
-        8,
-        12,
+        9,
+        2,
+        10,
+        7,
+        14
+      ],
+      [
+        22,
         17,
-        11,
-        20
-      ],
-      [
-        25,
         31,
-        39,
-        47,
-        74
+        32,
+        43
       ],
       [
-        64,
-        72,
-        79,
-        88,
-        78
+        57,
+        71,
+        60,
+        69,
+        72
       ],
       [
-        74,
-        69,
-        69,
+        56,
+        57,
         63,
-        45
+        68,
+        50
       ],
       [
-        75,
-        61,
-        42,
-        36,
-        29
+        66,
+        65,
+        47,
+        35,
+        32
       ]
     ]
   },
   "panel": {
     "prompts": 20,
-    "concreteness_with_atypicality_spearman": -0.5714285714285714,
+    "concreteness_with_atypicality_spearman": -0.5084618637124805,
     "concreteness_with_words_spearman": 0.47513502856800827,
-    "atypicality_with_words_spearman": 0.022209984640908564,
+    "atypicality_with_words_spearman": 0.02618589950103844,
     "concreteness_with_one_network_s_distance_spearman": {
       "Flux2Klein+Gemma4": -0.37744360902255636,
-      "ZImageTurbo+Moondream3": -0.6075187969924812
+      "Flux2Klein+Moondream3": -0.5428571428571428
     },
-    "distance_between_the_two_networks_spearman": 0.4857142857142857,
+    "distance_between_the_two_networks_spearman": 0.7112781954887217,
     "distance_min_median_max": {
       "Flux2Klein+Gemma4": [
         0.5683711869016859,
         0.6166313330827096,
         0.682122037022572
       ],
-      "ZImageTurbo+Moondream3": [
-        0.5260161457163992,
-        0.5933389117947245,
-        0.6760249951053693
+      "Flux2Klein+Moondream3": [
+        0.5208180652246844,
+        0.5889368658495469,
+        0.6847707584119472
       ]
     },
     "concreteness_range": [
@@ -126,30 +132,30 @@
     "one_word_prompts": 0,
     "table_concreteness_by_atypicality": [
       [
+        1,
         0,
-        2,
-        0,
+        1,
         0,
         0
       ],
       [
         0,
         0,
-        0,
-        4,
+        1,
+        3,
         1
       ],
       [
         0,
-        0,
         2,
         0,
-        4
+        1,
+        3
       ],
       [
-        3,
+        4,
         1,
-        1,
+        0,
         0,
         0
       ],
@@ -164,37 +170,44 @@
   },
   "chosen": {
     "prompts": 133,
-    "concreteness_with_atypicality_spearman": -0.07597448474012168,
-    "concreteness_with_words_spearman": 0.13430912068078812,
-    "atypicality_with_words_spearman": 0.0062662865276989594,
+    "concreteness_with_atypicality_spearman": -0.0512244359239496,
+    "concreteness_with_words_spearman": 0.27975615888725575,
+    "atypicality_with_words_spearman": -0.03091322751664989,
     "concreteness_with_one_network_s_distance_spearman": {
-      "Flux2Klein+Gemma4": -0.07580360081110368,
-      "ZImageTurbo+Moondream3": -0.043577952405992985
+      "Flux2Klein+Gemma4": -0.07182207713085456,
+      "Flux2Klein+Moondream3": -0.027032748420096855
     },
-    "distance_between_the_two_networks_spearman": 0.219146917497271,
+    "distance_between_the_two_networks_spearman": 0.4492302669836056,
     "distance_min_median_max": {
       "Flux2Klein+Gemma4": [
         0.5456020378872202,
-        0.6384663322759463,
+        0.6381790439942183,
         0.8340689778384137
       ],
-      "ZImageTurbo+Moondream3": [
-        0.49598236328294454,
-        0.5802658473451713,
-        0.7929957568523509
+      "Flux2Klein+Moondream3": [
+        0.48447189360964993,
+        0.5842934462599101,
+        0.753807429923107
       ]
     },
     "concreteness_range": [
       1.25,
       5.0
     ],
-    "concreteness_sd": 0.8694681224901135,
+    "concreteness_sd": 0.8393983316673481,
     "prompts_rated_below": {
-      "3.0": 16,
-      "3.5": 30
+      "3.0": 15,
+      "3.5": 26
     },
-    "one_word_prompts": 15,
+    "one_word_prompts": 17,
     "table_concreteness_by_atypicality": [
+      [
+        6,
+        2,
+        6,
+        6,
+        6
+      ],
       [
         6,
         6,
@@ -205,13 +218,6 @@
       [
         6,
         6,
-        6,
-        5,
-        5
-      ],
-      [
-        5,
-        5,
         5,
         5,
         5
@@ -234,20 +240,26 @@
   },
   "panel_proxy_redrawn_against_stored_spearman": {
     "Flux2Klein+Gemma4": 0.9684210526315788,
+    "Flux2Klein+Moondream3": 0.8796992481203006,
     "ZImageTurbo+Moondream3": 0.8526315789473683
   },
+  "distance_between_networks_spearman_over_the_candidates": {
+    "same generator, another captioner": 0.38801464763192595,
+    "same captioner, another generator": 0.5887068875304843,
+    "another generator and captioner": 0.19912483332202388
+  },
   "chosen_by_category": {
-    "Abstract": 17,
-    "Animals": 16,
-    "Artifacts": 23,
-    "Arts": 1,
-    "Food & Beverage": 5,
+    "Abstract": 18,
+    "Animals": 23,
+    "Artifacts": 22,
+    "Arts": 4,
+    "Food & Beverage": 4,
     "Illustrations": 10,
-    "Outdoor Scenes": 4,
-    "People": 17,
-    "Produce & Plants": 4,
-    "Vehicles": 4,
-    "World Knowledge": 12,
+    "Indoor Scenes": 1,
+    "Outdoor Scenes": 8,
+    "People": 10,
+    "Produce & Plants": 5,
+    "Vehicles": 8,
     "abstractions": 4,
     "events": 4,
     "objects": 4,
