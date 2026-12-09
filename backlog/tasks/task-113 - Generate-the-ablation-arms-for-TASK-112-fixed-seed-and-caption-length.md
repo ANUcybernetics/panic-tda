@@ -4,7 +4,7 @@ title: 'Generate the ablation arms for TASK-112: fixed seed and caption length'
 status: To Do
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-09T05:02:08Z'
+updated_date: '2026-12-09T10:48:51Z'
 labels:
   - experiment
   - gpu
@@ -35,7 +35,7 @@ Open choices, to settle with Sungyeon before GPU time: model pair; how many seed
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The design (model pair, arms, seeds, prompts, runs per prompt, horizon, caption lengths) is written down with its GPU-day cost and TASK-117's predictions for each arm, and agreed with Sungyeon
-- [ ] #2 The pipeline supports a fixed seed per run and a caption length setting per experiment, with tests, and records every seed
+- [x] #2 The pipeline supports a fixed seed per run and a caption length setting per experiment, with tests, and records every seed
 - [ ] #3 Each arm runs to completion, is exported, and passes the audit the follow-up passed
 <!-- AC:END -->
 
@@ -53,4 +53,6 @@ ARM SIZING FROM TASK-117, 2026-12-09 (Claude; backlog/docs/waiting-model.md, ana
 FIXED-SEED PASSES, BOTH CAPTIONERS, 2026-12-09 (Claude; analysis/fixed_seed_check.json; backlog/docs/drift-and-memory.md, With the seed held fixed). This corrects the note above, which said a fixed seed removes about a fifth of the jitter: that holds for Gemma4 only. Flux2Klein + Moondream3, three prompts by two seeds, 150 states: all six runs are on a cycle within 26 states (periods 1, 1, 1, 2, 4, 4; 5 to 26 distinct captions), step 0.004 against 0.034-0.036 with a fresh seed, and the two seeds of a prompt end 0.19 apart and stay there. Flux2Klein + Gemma4: one of six runs cycles (from state 124, period 6), jitter 0.034-0.038 against 0.041-0.044. In both, another process and other batch mates give identical captions over 30 states. So with Moondream3 the seed is what keeps a run moving, and with Gemma4 the deterministic map moves without it. For the arms: a fixed-seed arm on a Moondream3 network needs no long runs, since it stops within 30 states; many prompts and seeds at 30 states would instead map each seed's resting captions. A fixed-seed arm on a Gemma4 network is the one whose waits are unknown.
 
 STORED-IMAGE CONTROL, 2026-12-09 (Claude; analysis/jitter_source.json, the_stored_image). Replayed on 2026-12-09 from the stored caption and seed, the generator gives an image that differs from the one the run stored in October in all 40 steps of both networks, by a pixel rms of 0.012 and 0.014 on a 0-1 scale. Its caption is 0.99 (Gemma4) and 0.78 (Moondream3) of a jitter from the caption of the stored image. Gemma4 gives the stored image its stored caption in 40 of 40; Moondream3 in 23 of 40. Within the session a replay repeats exactly, in other batch order too. The cause of the difference from October is not identified (library or driver versions, or how the engine formed its batches). Consequence for the arms: compare arms as distributions generated in one session; do not rely on regenerating a stored step.
+
+PIPELINE SUPPORT, 2026-12-09 (Claude; commit 'engine: let an experiment fix a seed per run and set the caption instruction'). AC#2 is met. An experiment's run_seeds gives each run number one text-to-image seed, used at every step and for every prompt, so seeds are crossed with prompts; the seed is stored on the run and on every invocation. i2t_instruction replaces the captioners' instruction ('Describe this image.'), which sets caption length without a token ceiling; Moondream3's caption() takes no instruction and raises if one is set. Both are exported (experiments.run_seeds, experiments.i2t_instruction, runs.seed). Tests: test/engine_test.exs, test/resume_test.exs, test/resource_validation_test.exs, test/data_export_test.exs.
 <!-- SECTION:NOTES:END -->

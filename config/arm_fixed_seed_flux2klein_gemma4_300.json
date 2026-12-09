@@ -1,0 +1,30 @@
+{
+  "networks": [
+    [
+      "Flux2Klein",
+      "Gemma4"
+    ]
+  ],
+  "prompts": [
+    "a red apple on a wooden table",
+    "a train station with travellers carrying colourful luggage",
+    "a man standing in a doorway",
+    "firefighters responding to a building fire",
+    "a city slowly turning into a forest"
+  ],
+  "embedding_models": [
+    "Qwen3Embed"
+  ],
+  "max_length": 300,
+  "num_runs": 8,
+  "run_seeds": [
+    3017407251,
+    1759052130,
+    1346347254,
+    1609086334,
+    1258801341,
+    2640015247,
+    3227727946,
+    4230051651
+  ]
+}
