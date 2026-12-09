@@ -293,7 +293,8 @@ variants' (TASK-101).
 The open tasks ask why the loop does what the description says. TASK-117's
 model says what each of TASK-113's arms should show and how large an arm has to
 be (`waiting-model.md`). TASK-116 and TASK-118 run beside it on data already
-held.
+held. TASK-115's design and prompt set are in `many-prompt-dataset.md`, and the
+dataset waits on Sungyeon's agreement.
 
 ## What the instrument is
 
