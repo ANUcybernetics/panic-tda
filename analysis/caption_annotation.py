@@ -9,18 +9,16 @@
 # ///
 """Annotate a sample of captions for content (TASK-116 AC#1 and AC#2, GPU then CPU)
 
-`annotation_pilot.py` tried a schema on 120 captions with Gemma4 read as text
-only. It filled the plain fields and failed on the structured ones: objects as
-name-and-count pairs, relations, and a medium it named where the caption gave
-none. This is the schema with those taken out, run on a sample of both
-experiments that is spaced evenly in the logarithm of the text state, since
-that is how memory falls.
+Gemma4, read as text only, annotates a sample of both experiments that is
+spaced evenly in the logarithm of the text state, since that is how memory
+falls. A pilot on 120 captions (TASK-116) found it fills plain fields and not
+structured ones, so the schema has no counts of objects and no relations.
 
 The schema: objects as nouns, colour words, the setting, indoors or not, the
 caption's own word for the kind of image, whether there are people and their
 number, gender and age as the caption states them, and the caption's own
-evaluative words. Skin tone is left out: captions state it too rarely to
-describe (`annotation_pilot.json`).
+evaluative words. Skin tone is left out: captions state it in 0-9% of cases
+by captioner (TASK-116).
 
     sample    every run of the panel (01a09e21) at text states 0, 1, 2, 5, 10,
               20, 50, 100 and 149, and every run of the long follow-up

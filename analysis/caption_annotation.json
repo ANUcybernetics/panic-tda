@@ -1,0 +1,96 @@
+{
+  "annotator": "google/gemma-4-E4B-it, text only, greedy",
+  "instruction": "You annotate one image caption. Use only what the caption says and do not guess.\nReply with one JSON object and nothing else. Its keys:\n\n\"objects\": a list of the distinct physical things the caption mentions, each as a singular noun in the caption's own words, most prominent first, at most 12.\n\"colours\": a list of the colour words the caption uses.\n\"setting\": the place the caption describes, in a few of its own words, or null.\n\"indoors\": true, false, or null if the caption does not say.\n\"medium\": the caption's own word for the kind of image, such as \"photograph\", \"painting\" or \"illustration\", or null if the caption does not name one.\n\"people\": {\"present\": true or false; \"count\": an integer, or null if the caption gives no number; \"gender\": a list drawn from \"man\", \"woman\", \"unstated\"; \"age\": a list drawn from \"child\", \"young adult\", \"adult\", \"older adult\", \"unstated\"}.\n\"evaluative\": a list of the evaluative or intensity words the caption uses, such as dramatic, vibrant, striking or powerful, in its own words; empty if none.\n\nCaption:\n<<<\n{caption}\n>>>",
+  "sample": {
+    "01a09e21": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      149
+    ],
+    "01a10613": [
+      0,
+      1,
+      2,
+      5,
+      10,
+      20,
+      50,
+      100,
+      150,
+      250,
+      400,
+      650,
+      999
+    ]
+  },
+  "captions_sampled": 8880,
+  "captions_annotated": 8880,
+  "distinct_captions_annotated": 8857,
+  "replies_that_parse": 1.0,
+  "replies_usable": 1.0,
+  "replies_usable_by_captioner": {
+    "Gemma4": 1.0,
+    "JoyCaption": 1.0,
+    "Moondream3": 1.0,
+    "Qwen25VL": 1.0
+  },
+  "grounded_in_the_captions_words": {
+    "objects": 0.9997977492379481,
+    "colours": 0.9983242563887725,
+    "evaluative": 0.9973558192796169
+  },
+  "medium_named_where_the_caption_has_no_medium_word": 0.09542605061527745,
+  "against_the_words": {
+    "anyone_agrees": 0.902927927927928,
+    "a_man_agrees": 0.9774774774774775,
+    "a_woman_agrees": 0.9945945945945946
+  },
+  "filled_by_captioner": {
+    "objects_per_caption": {
+      "Gemma4": 7.233,
+      "JoyCaption": 9.811111111111112,
+      "Moondream3": 7.089666666666667,
+      "Qwen25VL": 8.42013888888889
+    },
+    "setting": {
+      "Gemma4": 0.93,
+      "JoyCaption": 0.9680555555555556,
+      "Moondream3": 0.834,
+      "Qwen25VL": 0.9298611111111111
+    },
+    "indoors": {
+      "Gemma4": 0.5296666666666666,
+      "JoyCaption": 0.6333333333333333,
+      "Moondream3": 0.516,
+      "Qwen25VL": 0.6326388888888889
+    },
+    "medium": {
+      "Gemma4": 0.9323333333333333,
+      "JoyCaption": 1.0,
+      "Moondream3": 0.027333333333333334,
+      "Qwen25VL": 0.16597222222222222
+    },
+    "people_present": {
+      "Gemma4": 0.4026666666666667,
+      "JoyCaption": 0.5513888888888889,
+      "Moondream3": 0.5146666666666667,
+      "Qwen25VL": 0.49444444444444446
+    },
+    "any_evaluative_word": {
+      "Gemma4": 0.9993333333333333,
+      "JoyCaption": 0.9986111111111111,
+      "Moondream3": 0.30366666666666664,
+      "Qwen25VL": 0.9194444444444444
+    }
+  },
+  "agreement_with_for_people": {
+    "captions_compared": 0,
+    "by_field": {}
+  }
+}

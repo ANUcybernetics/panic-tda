@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T20:59:13Z'
+updated_date: '2026-12-09T05:01:44Z'
 labels:
   - analysis
   - paper
@@ -39,10 +39,10 @@ QUESTIONS:
 <!-- AC:BEGIN -->
 - [ ] #1 Annotation schema, annotator model and prompt are fixed, and agreement with a hand-labelled sample is reported per field
 - [ ] #2 Every caption of the panel and the follow-up is annotated, stored alongside the existing exports, and the annotation is reproducible
-- [ ] #3 Survival of each content type from the prompt is reported against time, by network, against what the same captioner mentions in its first caption
-- [ ] #4 The most common endpoints are reported with their spread across prompts and networks, and set against Hintze et al.'s motifs
-- [ ] #5 Attributes of people are reported for the prompts that have them as a description, with the prompt set a claim of consistent drift would need
-- [ ] #6 A write-up in backlog/docs/
+- [x] #3 Survival of each content type from the prompt is reported against time, by network, against what the same captioner mentions in its first caption
+- [x] #4 The most common endpoints are reported with their spread across prompts and networks, and set against Hintze et al.'s motifs
+- [x] #5 Attributes of people are reported for the prompts that have them as a description, with the prompt set a claim of consistent drift would need
+- [x] #6 A write-up in backlog/docs/
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -69,4 +69,6 @@ What the captions do not hold. Skin tone is stated in 0-9% of captions by captio
 FOR AC#1. Keep objects, colours, setting and the people fields for gender and age. Drop counts and relations or give each its own simpler question. Ask for medium only as a yes or no on words the caption uses. Use constrained JSON output or a retry so that long captions return the full structure. The hand-labelled sample should weight JoyCaption and Gemma4, where the annotator is weakest, and a larger annotator is worth trying on that sample before choosing.
 
 AGREED WITH BEN 2026-12-09. AC#2 is read as a log-spaced sample of text states (about 8,600 captions, 3.5 GPU-hours) in place of every caption (5.4 GPU-days), with a trimmed schema: objects as names, no counts, no relations, medium only where the caption states it, and a field for intensity language. Skin tone is dropped: captions state it in 0-9% of cases. Hand labels come before the annotator is chosen, weighted toward JoyCaption and Gemma4.
+
+SAMPLE ANNOTATED AND READ, 2026-12-09 (Claude; analysis/caption_annotation.py and caption_content.py with their JSON; write-up backlog/docs/caption-content.md). Gemma4 annotated 8,880 captions, every run of both experiments at log-spaced states. Every reply is usable; 99.7% or more of the words it lists are in the caption. SURVIVAL of a first caption's objects, chance-corrected within a network: 0.67 after one step, 0.40 at state 20, 0.23 at 149 (0.09-0.33), 0.11 at 999. Colours 0.15 at 149. Whether anyone is present 0.73 at 149 and 0.46 at 999. ENDINGS are particular to the network and none is shared: no object is common at state 149 in more than 7 of 16 networks; the largest gains (sky and lightning in Flux2Dev + Gemma4, a galaxy in SD35Medium + Gemma4, a plain background in SD35Medium + Moondream3) reach 4-12 of 20 prompts. People leave with Gemma4 and stay with JoyCaption. PEOPLE: for the four prompts with people as subject, a man 0.45 to 0.39 and a woman 0.44 to 0.41 over 150 states. NOT DONE: AC#1's agreement with a hand-labelled sample (the sheet of 100 is analysis/caption_annotation/for_people.json and nobody has labelled it), so AC#3-5 are reported from an unchecked annotator. AC#2 as written asks for every caption; a sample was annotated (output/caption_annotation/annotations.jsonl, 13 MB, untracked like the exports). The annotator pilot's script and JSON are deleted; its findings are in the note above.
 <!-- SECTION:NOTES:END -->

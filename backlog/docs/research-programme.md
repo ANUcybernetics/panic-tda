@@ -166,9 +166,12 @@ Each has its JSON beside the script.
 - **Twin distance is mostly the single pair.** At the end of a run it splits
   10% prompt, 7% network, 13% prompt-on-network and 70% the pair itself, which
   sizes any test of what about a prompt predicts memory (`prompt_pilot.py`).
-- **Words fade and a style arrives.** Prompt words survive 0.14--0.50 at state
-  149 and 0.04--0.35 at 999. The words that gain are colours and intensity
-  words, particular to the captioner (`caption_words.py`).
+- **Objects fade about as fast as memory, and no ending is shared.** A
+  quarter of a first caption's objects are left at state 149. What runs drift
+  toward is particular to the network (sky and lightning, a galaxy, a plain
+  background) and reaches about half the prompts at most. The gender a
+  caption states does not shift. The annotator is not yet checked against
+  people's labels (`caption-content.md`).
 
 ### The old deep runs: a run covers its region, given long enough
 
@@ -276,7 +279,7 @@ variants' (TASK-101).
 | TASK-92 captioner decoding        | closed                  | why the captioner contributes no noise (decision-02)            |
 | TASK-93 seed recording            | closed                  | attributable within-condition variation; RQ2 rests on it        |
 | TASK-117 a model of the curves    | written up              | a trap model passes the out-of-sample test; three misses listed |
-| TASK-116 content of the captions  | open, pilots done       | where runs go, set against Hintze's motifs; a sample is next    |
+| TASK-116 content of the captions  | open, sample annotated  | survival and endings written up; hand labels are next           |
 | TASK-118 embedder and judgement   | open, people's scores   | holds under BGE-M3 and a model judge, but for convergence       |
 | TASK-112, 113 seed and length     | open, arms sized        | short arms with more runs; predictions are in the model note    |
 | TASK-114, 115 predictors          | open                    | what about a prompt predicts how much is kept over 150 states   |
