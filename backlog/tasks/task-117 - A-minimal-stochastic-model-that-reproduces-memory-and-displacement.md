@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T23:37:25Z'
+updated_date: '2026-12-09T05:02:08Z'
 labels:
   - analysis
   - paper
@@ -15,6 +15,7 @@ references:
   - analysis/drift_memory.py
   - analysis/follow_up_premises.py
   - analysis/long_follow_up.py
+  - backlog/docs/waiting-model.md
 priority: high
 ---
 

@@ -5,13 +5,13 @@ title: >-
   pictures
 status: To Do
 assignee: []
-created_date: '2026-10-04 23:15'
+created_date: '2026-10-04T23:15:00Z'
+updated_date: '2026-12-09T05:02:07Z'
 labels:
   - video
 dependencies: []
 references:
   - backlog/docs/drift-and-memory.md
-  - backlog/docs/long-follow-up-design.md
   - analysis/drift_memory.py
 priority: low
 ---

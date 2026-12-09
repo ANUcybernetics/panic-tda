@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-11-19T12:00:00Z'
-updated_date: '2026-12-08T03:37:54Z'
+updated_date: '2026-12-09T05:02:07Z'
 labels:
   - experiment
   - paper
@@ -14,7 +14,6 @@ dependencies: []
 references:
   - backlog/docs/kong-2026-semantic-collapse.md
   - backlog/docs/drift-and-memory.md
-  - backlog/docs/long-follow-up-design.md
   - lib/panic_tda/models/genai.ex
   - lib/panic_tda/engine/run_executor.ex
 priority: low

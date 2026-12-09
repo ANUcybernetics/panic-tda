@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-09T05:01:44Z'
+updated_date: '2026-12-09T05:02:08Z'
 labels:
   - analysis
   - paper
@@ -15,6 +15,7 @@ references:
   - >-
     backlog/tasks/task-108 -
     Image-compressed-size-as-an-image-side-observable-of-a-run.md
+  - backlog/docs/caption-content.md
 priority: high
 ---
 

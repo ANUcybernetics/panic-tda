@@ -4,15 +4,15 @@ title: Generate a many-prompt short-run dataset for TASK-114
 status: To Do
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-08T20:59:13Z'
+updated_date: '2026-12-09T05:02:08Z'
 labels:
   - experiment
   - gpu
 dependencies: []
 references:
-  - backlog/docs/long-horizon-design.md
   - config/long_horizon_panel_4x4_300.json
   - analysis/follow_up_premises.py
+  - backlog/docs/research-programme.md
 priority: medium
 ---
 

@@ -7,7 +7,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-09T02:42:31Z'
+updated_date: '2026-12-09T05:02:07Z'
 labels:
   - analysis
   - paper
@@ -17,7 +17,6 @@ dependencies:
 references:
   - backlog/docs/kong-2026-semantic-collapse.md
   - backlog/docs/drift-and-memory.md
-  - backlog/docs/long-follow-up-design.md
   - >-
     backlog/completed/task-71 -
     Design-sensitivity-to-initial-conditions-experiment-with-semantic-prompt-variants.md
@@ -27,6 +26,7 @@ references:
   - >-
     backlog/decisions/decision-01 -
     Let-every-model-output-run-to-its-natural-length-no-caption-or-prompt-truncation-anywhere-in-the-loop.md
+  - backlog/docs/waiting-model.md
 priority: high
 ---
 

@@ -4,17 +4,17 @@ title: 'Generate the ablation arms for TASK-112: fixed seed and caption length'
 status: To Do
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-09T02:45:53Z'
+updated_date: '2026-12-09T05:02:08Z'
 labels:
   - experiment
   - gpu
 dependencies:
   - TASK-117
 references:
-  - backlog/docs/long-follow-up-design.md
   - lib/panic_tda/engine/run_executor.ex
   - lib/panic_tda/models/genai.ex
   - backlog/docs/research-programme.md
+  - backlog/docs/waiting-model.md
 priority: high
 ---
 
