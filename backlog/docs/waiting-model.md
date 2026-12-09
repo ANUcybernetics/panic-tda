@@ -205,6 +205,6 @@ Predictions for TASK-112's arms, written before those arms exist:
 - What starts a jump. The waits are fitted from mean distances; no jump has
   been identified in a run. With Moondream3 it needs a new seed: with the
   seed held, every run stops on a cycle within 26 states
-  (`drift-and-memory.md`, "With the seed held fixed"). Each seed's map then
-  has its own resting captions, 0.19 apart for two seeds of one prompt, and a
-  fresh-seed run moves among them.
+  (`drift-and-memory.md`, "With the seed held fixed"). Each seed's map has its
+  own resting captions, 0.19 apart for the two seeds of a prompt. Whether a
+  fresh-seed run spends its waits near such captions has not been checked.
