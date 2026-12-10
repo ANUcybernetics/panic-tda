@@ -144,6 +144,9 @@ at the follow-up's rate of 40,000 captions in 15 minutes.
 
 ## Left for TASK-114
 
+How the analysis takes each of these is set in `prompt-predictors.md`, which
+was written before the dataset was read.
+
 - **The typicality measure.** The measure here is a stand-in taken from one
   caption at one seed. Whatever TASK-114 chooses can be computed afterwards
   from the dataset's own first captions, three per prompt and network. To keep

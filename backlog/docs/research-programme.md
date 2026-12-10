@@ -303,7 +303,8 @@ The open tasks ask why the loop does what the description says. TASK-117's
 model says what each of TASK-113's arms should show and how large an arm has to
 be (`waiting-model.md`), and the arms' design is in `ablation-arms.md`. TASK-116
 and TASK-118 run beside it on data already held. TASK-115's design and prompt
-set are in `many-prompt-dataset.md`.
+set are in `many-prompt-dataset.md`, and the analysis TASK-114 will run on it,
+set before the data, is in `prompt-predictors.md`.
 
 ## What the instrument is
 
