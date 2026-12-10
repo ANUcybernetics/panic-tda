@@ -151,6 +151,7 @@
   }
  ],
  "people": {},
+ "between_people": {},
  "raters_mean_with_the_word_norms_on_the_sample": {
   "spearman": 0.7345433119486724,
   "pearson": 0.9350436502277323,

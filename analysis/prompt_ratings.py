@@ -13,8 +13,10 @@ in the norms of Brysbaert, Warriner and Kuperman (2014), which undersells a
 concrete thing with an abstract word in its name. Here three raters, each a
 separate session of a language model shown only the prompts and the
 instructions in analysis/prompt_set/ratings/instructions.txt, rate every prompt
-as a whole from 1 to 5, and a person rates the 20 prompts of
-person_sample.json without seeing either score.
+as a whole from 1 to 5, and each person rates the 20 prompts of
+person_sample.json from the same instructions without seeing either score
+(copy template.json to person_<name>.json and fill it in). The raters were
+shown the instructions with "each of 133 short phrases" in the first line.
 
 This reports how well the raters agree with each other and with the word
 norms, where the two measures differ most, and how the whole-prompt rating
@@ -129,6 +131,20 @@ def main() -> None:
             "with_the_word_norms": agreement(person, norms[at]),
         }
     result["people"] = people
+    given = {
+        name: np.array(
+            [
+                json.loads((RATINGS / f"person_{name}.json").read_text())["ratings"][p]
+                for p in sample
+            ],
+            dtype=float,
+        )
+        for name in people
+    }
+    result["between_people"] = {
+        f"{a} with {b}": agreement(given[a], given[b])
+        for a, b in itertools.combinations(given, 2)
+    }
     result["raters_mean_with_the_word_norms_on_the_sample"] = agreement(
         mean[at], norms[at]
     )

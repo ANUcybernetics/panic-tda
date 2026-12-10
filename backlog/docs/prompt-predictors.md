@@ -52,8 +52,12 @@ as wholes, by a language model with a person's ratings as the check:
   instructions reworded for phrases, rate every prompt from 1 to 5. None is told
   what the ratings are for. A prompt's rating is the mean of the three.
 - **A person's rating.** Ben rates 20 prompts, five from each of four bands of
-  the word-norm score, without seeing the raters' ratings or the norms' scores
-  for them.
+  the word-norm score, from the instructions the raters had
+  (`analysis/prompt_set/ratings/instructions.txt`) and without seeing the
+  raters' ratings or the norms' scores for them. Sungyeon rates the same 20
+  independently, which gives the agreement of two people to set beside the
+  agreement of a person with the raters. The rule below uses Ben's ratings
+  only.
 - **The rule, set before the two are compared.** If the raters' mean and Ben's
   ratings rank the 20 prompts at Spearman 0.8 or above, the predictor is the
   raters' mean rating of the whole prompt, and the word norms are a check.

@@ -1,4 +1,4 @@
-You are one of several independent raters in a word-norming study. Rate how concrete each of 133 short phrases is.
+You are one of several independent raters in a word-norming study. Rate how concrete each short phrase is.
 
 The scale, adapted from the instructions of Brysbaert, Warriner and Kuperman (2014) for single words:
 - A concrete phrase refers to something that exists in reality and that you can experience directly through your senses (see, hear, touch, smell, taste) or by doing it. The easiest way to explain it is to point at it or show it.
