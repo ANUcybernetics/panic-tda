@@ -1,0 +1,1492 @@
+{
+ "prompts": 133,
+ "raters": 3,
+ "between_raters": {
+  "rater 1 with rater 2": {
+   "spearman": 0.9845068996238019,
+   "pearson": 0.9960985914362144,
+   "mean_absolute_difference": 0.06315789473684211,
+   "mean_difference": -0.00902255639097746
+  },
+  "rater 1 with rater 3": {
+   "spearman": 0.990460271817453,
+   "pearson": 0.997784777262402,
+   "mean_absolute_difference": 0.045864661654135344,
+   "mean_difference": 0.021804511278195476
+  },
+  "rater 2 with rater 3": {
+   "spearman": 0.9886879277628065,
+   "pearson": 0.996670801972322,
+   "mean_absolute_difference": 0.057894736842105256,
+   "mean_difference": 0.030827067669172935
+  }
+ },
+ "largest_spread_between_raters": 0.3999999999999999,
+ "raters_mean_with_the_word_norms": {
+  "spearman": 0.6188845090588567,
+  "pearson": 0.7910957740478947,
+  "mean_absolute_difference": 0.5737869674185464,
+  "mean_difference": 0.07053884711779453
+ },
+ "standard_deviation": {
+  "raters_mean": 1.1767706315432942,
+  "word_norms": 0.8425718716506512
+ },
+ "prompts_rated_below_3": {
+  "raters_mean": 24,
+  "word_norms": 15
+ },
+ "with_the_other_predictors_spearman": {
+  "raters_mean": {
+   "atypicality": -0.3311617684454579,
+   "words": 0.21984289735116008
+  },
+  "word_norms": {
+   "atypicality": -0.0512244359239496,
+   "words": 0.27975615888725575
+  }
+ },
+ "rated_most_above_the_word_norms": [
+  {
+   "prompt": "a power drill",
+   "raters_mean": 5.0,
+   "word_norms": 3.22
+  },
+  {
+   "prompt": "an extreme close-up view of a capybara sitting in a field",
+   "raters_mean": 4.7,
+   "word_norms": 3.278
+  },
+  {
+   "prompt": "a massive modern windmill",
+   "raters_mean": 4.866666666666666,
+   "word_norms": 3.47
+  },
+  {
+   "prompt": "black hi-top sneakers",
+   "raters_mean": 5.0,
+   "word_norms": 3.7625
+  },
+  {
+   "prompt": "a field with ten massive modern windmills",
+   "raters_mean": 4.8,
+   "word_norms": 3.6674999999999995
+  },
+  {
+   "prompt": "a large open book",
+   "raters_mean": 4.9,
+   "word_norms": 3.8266666666666667
+  },
+  {
+   "prompt": "an elder politician giving a campaign speech",
+   "raters_mean": 4.333333333333333,
+   "word_norms": 3.2880000000000003
+  },
+  {
+   "prompt": "a half-full pitcher of stout",
+   "raters_mean": 4.8,
+   "word_norms": 3.8
+  },
+  {
+   "prompt": "an old-fashioned cocktail next to a napkin",
+   "raters_mean": 4.8,
+   "word_norms": 3.8000000000000003
+  },
+  {
+   "prompt": "a small tree covered in white blossoms",
+   "raters_mean": 4.933333333333334,
+   "word_norms": 3.9560000000000004
+  }
+ ],
+ "rated_most_below_the_word_norms": [
+  {
+   "prompt": "a dolphin in an astronaut suit on saturn",
+   "raters_mean": 2.6,
+   "word_norms": 4.8933333333333335
+  },
+  {
+   "prompt": "a cow jumping over the moon",
+   "raters_mean": 2.6666666666666665,
+   "word_norms": 4.793333333333334
+  },
+  {
+   "prompt": "a machine dreaming of a forest",
+   "raters_mean": 2.0,
+   "word_norms": 3.8699999999999997
+  },
+  {
+   "prompt": "A city in 4-dimensional space-time",
+   "raters_mean": 1.8666666666666665,
+   "word_norms": 3.38
+  },
+  {
+   "prompt": "gender",
+   "raters_mean": 1.9333333333333333,
+   "word_norms": 3.33
+  },
+  {
+   "prompt": "imaginary numbers",
+   "raters_mean": 1.2,
+   "word_norms": 2.52
+  },
+  {
+   "prompt": "an oil painting of a hamster dragon",
+   "raters_mean": 3.4,
+   "word_norms": 4.6925
+  },
+  {
+   "prompt": "A photo of a four-leaf clover made of water.",
+   "raters_mean": 3.266666666666667,
+   "word_norms": 4.428
+  },
+  {
+   "prompt": "a watermelon chair",
+   "raters_mean": 3.6,
+   "word_norms": 4.734999999999999
+  },
+  {
+   "prompt": "happiness",
+   "raters_mean": 1.5333333333333332,
+   "word_norms": 2.6
+  }
+ ],
+ "people": {},
+ "raters_mean_with_the_word_norms_on_the_sample": {
+  "spearman": 0.7345433119486724,
+  "pearson": 0.9350436502277323,
+  "mean_absolute_difference": 0.5419797619047618,
+  "mean_difference": 0.10931309523809526
+ },
+ "by_prompt": [
+  {
+   "prompt": "a red apple on a wooden table",
+   "raters": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "raters_mean": 5.0,
+   "word_norms": 4.6875
+  },
+  {
+   "prompt": "a cat sitting on a windowsill",
+   "raters": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "raters_mean": 5.0,
+   "word_norms": 4.44
+  },
+  {
+   "prompt": "a bicycle leaning against a brick wall",
+   "raters": [
+    5.0,
+    4.9,
+    5.0
+   ],
+   "raters_mean": 4.966666666666667,
+   "word_norms": 4.5425
+  },
+  {
+   "prompt": "a glass bottle beside a candle",
+   "raters": [
+    5.0,
+    4.9,
+    5.0
+   ],
+   "raters_mean": 4.966666666666667,
+   "word_norms": 4.863333333333333
+  },
+  {
+   "prompt": "a picnic basket under a tree beside a river",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.93
+  },
+  {
+   "prompt": "a bookshelf filled with plants, books, and photographs",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.502
+  },
+  {
+   "prompt": "a train station with travellers carrying colourful luggage",
+   "raters": [
+    4.7,
+    4.8,
+    4.7
+   ],
+   "raters_mean": 4.733333333333333,
+   "word_norms": 4.243333333333333
+  },
+  {
+   "prompt": "a market stall displaying fruit, flowers, and handmade crafts",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 4.352857142857142
+  },
+  {
+   "prompt": "a man standing in a doorway",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.526666666666666
+  },
+  {
+   "prompt": "a woman reading beside a window",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 4.343333333333334
+  },
+  {
+   "prompt": "a family dinner in a small kitchen",
+   "raters": [
+    4.6,
+    4.6,
+    4.6
+   ],
+   "raters_mean": 4.6,
+   "word_norms": 4.23
+  },
+  {
+   "prompt": "two friends talking at a cafe",
+   "raters": [
+    4.6,
+    4.6,
+    4.5
+   ],
+   "raters_mean": 4.566666666666666,
+   "word_norms": 3.9166666666666665
+  },
+  {
+   "prompt": "a bustling Tokyo street at night",
+   "raters": [
+    4.7,
+    4.7,
+    4.6
+   ],
+   "raters_mean": 4.666666666666667,
+   "word_norms": 3.8266666666666667
+  },
+  {
+   "prompt": "a storm approaching a fishing village",
+   "raters": [
+    4.5,
+    4.4,
+    4.4
+   ],
+   "raters_mean": 4.433333333333334,
+   "word_norms": 4.13
+  },
+  {
+   "prompt": "a festival procession moving through a narrow street",
+   "raters": [
+    4.6,
+    4.6,
+    4.5
+   ],
+   "raters_mean": 4.566666666666666,
+   "word_norms": 3.8299999999999996
+  },
+  {
+   "prompt": "firefighters responding to a building fire",
+   "raters": [
+    4.7,
+    4.7,
+    4.7
+   ],
+   "raters_mean": 4.7,
+   "word_norms": 4.2075
+  },
+  {
+   "prompt": "a machine dreaming of a forest",
+   "raters": [
+    1.9,
+    2.2,
+    1.9
+   ],
+   "raters_mean": 2.0,
+   "word_norms": 3.8699999999999997
+  },
+  {
+   "prompt": "the feeling of nostalgia",
+   "raters": [
+    1.4,
+    1.5,
+    1.4
+   ],
+   "raters_mean": 1.4333333333333333,
+   "word_norms": 1.755
+  },
+  {
+   "prompt": "a city slowly turning into a forest",
+   "raters": [
+    3.2,
+    2.9,
+    3.1
+   ],
+   "raters_mean": 3.0666666666666664,
+   "word_norms": 3.96
+  },
+  {
+   "prompt": "a library with impossible architecture",
+   "raters": [
+    2.7,
+    2.5,
+    2.4
+   ],
+   "raters_mean": 2.533333333333333,
+   "word_norms": 3.35
+  },
+  {
+   "prompt": "life",
+   "raters": [
+    1.6,
+    1.7,
+    1.6
+   ],
+   "raters_mean": 1.6333333333333335,
+   "word_norms": 2.69
+  },
+  {
+   "prompt": "protein",
+   "raters": [
+    3.6,
+    3.3,
+    3.3
+   ],
+   "raters_mean": 3.4,
+   "word_norms": 3.66
+  },
+  {
+   "prompt": "force",
+   "raters": [
+    2.0,
+    2.0,
+    1.9
+   ],
+   "raters_mean": 1.9666666666666668,
+   "word_norms": 3.0
+  },
+  {
+   "prompt": "inertia",
+   "raters": [
+    1.8,
+    1.7,
+    1.8
+   ],
+   "raters_mean": 1.7666666666666666,
+   "word_norms": 2.43
+  },
+  {
+   "prompt": "gravity",
+   "raters": [
+    2.4,
+    2.3,
+    2.2
+   ],
+   "raters_mean": 2.3,
+   "word_norms": 2.86
+  },
+  {
+   "prompt": "peace",
+   "raters": [
+    1.4,
+    1.5,
+    1.5
+   ],
+   "raters_mean": 1.4666666666666668,
+   "word_norms": 1.62
+  },
+  {
+   "prompt": "gender",
+   "raters": [
+    1.9,
+    1.9,
+    2.0
+   ],
+   "raters_mean": 1.9333333333333333,
+   "word_norms": 3.33
+  },
+  {
+   "prompt": "hate",
+   "raters": [
+    1.4,
+    1.5,
+    1.4
+   ],
+   "raters_mean": 1.4333333333333333,
+   "word_norms": 1.97
+  },
+  {
+   "prompt": "feeling",
+   "raters": [
+    1.6,
+    1.8,
+    1.7
+   ],
+   "raters_mean": 1.7000000000000002,
+   "word_norms": 1.68
+  },
+  {
+   "prompt": "love",
+   "raters": [
+    1.4,
+    1.6,
+    1.4
+   ],
+   "raters_mean": 1.4666666666666668,
+   "word_norms": 2.07
+  },
+  {
+   "prompt": "imaginary numbers",
+   "raters": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "raters_mean": 1.2,
+   "word_norms": 2.52
+  },
+  {
+   "prompt": "concentric circles",
+   "raters": [
+    3.8,
+    3.7,
+    3.6
+   ],
+   "raters_mean": 3.6999999999999997,
+   "word_norms": 3.5100000000000002
+  },
+  {
+   "prompt": "concurrent lines",
+   "raters": [
+    3.0,
+    2.8,
+    2.8
+   ],
+   "raters_mean": 2.8666666666666667,
+   "word_norms": 3.3449999999999998
+  },
+  {
+   "prompt": "a hot air balloon",
+   "raters": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "raters_mean": 5.0,
+   "word_norms": 4.446666666666666
+  },
+  {
+   "prompt": "commonsense",
+   "raters": [
+    1.3,
+    1.3,
+    1.3
+   ],
+   "raters_mean": 1.3,
+   "word_norms": 1.87
+  },
+  {
+   "prompt": "happiness",
+   "raters": [
+    1.5,
+    1.6,
+    1.5
+   ],
+   "raters_mean": 1.5333333333333332,
+   "word_norms": 2.6
+  },
+  {
+   "prompt": "hope",
+   "raters": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "raters_mean": 1.2,
+   "word_norms": 1.25
+  },
+  {
+   "prompt": "insight",
+   "raters": [
+    1.2,
+    1.3,
+    1.3
+   ],
+   "raters_mean": 1.2666666666666666,
+   "word_norms": 1.72
+  },
+  {
+   "prompt": "inspiration",
+   "raters": [
+    1.3,
+    1.4,
+    1.2
+   ],
+   "raters_mean": 1.3,
+   "word_norms": 2.18
+  },
+  {
+   "prompt": "a phone",
+   "raters": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "raters_mean": 5.0,
+   "word_norms": 4.86
+  },
+  {
+   "prompt": "a cow",
+   "raters": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "raters_mean": 5.0,
+   "word_norms": 4.96
+  },
+  {
+   "prompt": "a box",
+   "raters": [
+    5.0,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.933333333333334,
+   "word_norms": 4.9
+  },
+  {
+   "prompt": "a power drill",
+   "raters": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "raters_mean": 5.0,
+   "word_norms": 3.22
+  },
+  {
+   "prompt": "a banana",
+   "raters": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "raters_mean": 5.0,
+   "word_norms": 5.0
+  },
+  {
+   "prompt": "a bird",
+   "raters": [
+    4.9,
+    5.0,
+    5.0
+   ],
+   "raters_mean": 4.966666666666667,
+   "word_norms": 5.0
+  },
+  {
+   "prompt": "a present",
+   "raters": [
+    4.4,
+    4.2,
+    4.4
+   ],
+   "raters_mean": 4.333333333333334,
+   "word_norms": 3.39
+  },
+  {
+   "prompt": "a plate",
+   "raters": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "raters_mean": 5.0,
+   "word_norms": 4.77
+  },
+  {
+   "prompt": "an ostrich",
+   "raters": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "raters_mean": 5.0,
+   "word_norms": 4.71
+  },
+  {
+   "prompt": "a large open book",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 3.8266666666666667
+  },
+  {
+   "prompt": "a musical note",
+   "raters": [
+    3.6,
+    3.4,
+    3.7
+   ],
+   "raters_mean": 3.5666666666666664,
+   "word_norms": 4.165
+  },
+  {
+   "prompt": "a young badger delicately sniffing a yellow rose, richly textured oil painting",
+   "raters": [
+    4.2,
+    4.3,
+    4.2
+   ],
+   "raters_mean": 4.233333333333333,
+   "word_norms": 3.7679999999999993
+  },
+  {
+   "prompt": "black bearded dog with an injured leg wearing a cone",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 4.338571428571429
+  },
+  {
+   "prompt": "a dolphin in an astronaut suit on saturn",
+   "raters": [
+    2.6,
+    2.8,
+    2.4
+   ],
+   "raters_mean": 2.6,
+   "word_norms": 4.8933333333333335
+  },
+  {
+   "prompt": "a white robot passing a soccer ball to a red robot",
+   "raters": [
+    4.2,
+    4.4,
+    4.2
+   ],
+   "raters_mean": 4.266666666666667,
+   "word_norms": 4.18
+  },
+  {
+   "prompt": "a large white yacht in a calm bay on a sunny day",
+   "raters": [
+    4.8,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.866666666666666,
+   "word_norms": 3.9985714285714287
+  },
+  {
+   "prompt": "an old-fashioned cocktail next to a napkin",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 3.8000000000000003
+  },
+  {
+   "prompt": "a stop sign with a large tree behind it",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.1675
+  },
+  {
+   "prompt": "view of a clock tower on a cloudy day",
+   "raters": [
+    4.8,
+    4.8,
+    4.7
+   ],
+   "raters_mean": 4.766666666666667,
+   "word_norms": 3.9650000000000003
+  },
+  {
+   "prompt": "a light shining on a giraffe in a street",
+   "raters": [
+    4.4,
+    4.4,
+    4.5
+   ],
+   "raters_mean": 4.433333333333334,
+   "word_norms": 4.27
+  },
+  {
+   "prompt": "a barred owl peeking out from dense tree branches",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 4.116666666666667
+  },
+  {
+   "prompt": "a stone path leading away from a fountain",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 3.854
+  },
+  {
+   "prompt": "a dolphin jumping over a rowboat",
+   "raters": [
+    4.6,
+    4.5,
+    4.6
+   ],
+   "raters_mean": 4.566666666666666,
+   "word_norms": 4.763333333333333
+  },
+  {
+   "prompt": "a moose by a mountain stream",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.81
+  },
+  {
+   "prompt": "a pickup truck kicking up dust on a back road",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 4.502000000000001
+  },
+  {
+   "prompt": "a pickup truck at the beach at sunrise",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 4.8133333333333335
+  },
+  {
+   "prompt": "a car's wheel crushing a pair of headphones",
+   "raters": [
+    4.7,
+    4.7,
+    4.7
+   ],
+   "raters_mean": 4.7,
+   "word_norms": 4.426
+  },
+  {
+   "prompt": "a windmill farm next to a country road",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 4.6
+  },
+  {
+   "prompt": "an elder politician giving a campaign speech",
+   "raters": [
+    4.4,
+    4.3,
+    4.3
+   ],
+   "raters_mean": 4.333333333333333,
+   "word_norms": 3.2880000000000003
+  },
+  {
+   "prompt": "Tibetan priests ringing a bell",
+   "raters": [
+    4.7,
+    4.7,
+    4.6
+   ],
+   "raters_mean": 4.666666666666667,
+   "word_norms": 4.53
+  },
+  {
+   "prompt": "A city in 4-dimensional space-time",
+   "raters": [
+    1.9,
+    1.9,
+    1.8
+   ],
+   "raters_mean": 1.8666666666666665,
+   "word_norms": 3.38
+  },
+  {
+   "prompt": "a portrait of a postal worker who has forgotten their mailbag",
+   "raters": [
+    3.8,
+    3.6,
+    3.8
+   ],
+   "raters_mean": 3.733333333333333,
+   "word_norms": 3.838
+  },
+  {
+   "prompt": "panda mad scientist",
+   "raters": [
+    2.9,
+    3.0,
+    3.0
+   ],
+   "raters_mean": 2.966666666666667,
+   "word_norms": 3.9166666666666665
+  },
+  {
+   "prompt": "a watermelon chair",
+   "raters": [
+    3.6,
+    3.6,
+    3.6
+   ],
+   "raters_mean": 3.6,
+   "word_norms": 4.734999999999999
+  },
+  {
+   "prompt": "a cat drinking a pint of beer",
+   "raters": [
+    3.7,
+    4.0,
+    3.6
+   ],
+   "raters_mean": 3.766666666666667,
+   "word_norms": 4.5775
+  },
+  {
+   "prompt": "a cow jumping over the moon",
+   "raters": [
+    2.7,
+    2.6,
+    2.7
+   ],
+   "raters_mean": 2.6666666666666665,
+   "word_norms": 4.793333333333334
+  },
+  {
+   "prompt": "a friendly car",
+   "raters": [
+    3.0,
+    3.1,
+    3.0
+   ],
+   "raters_mean": 3.033333333333333,
+   "word_norms": 3.6049999999999995
+  },
+  {
+   "prompt": "a sword slicing through a loaf of bread",
+   "raters": [
+    4.6,
+    4.6,
+    4.6
+   ],
+   "raters_mean": 4.6,
+   "word_norms": 4.550000000000001
+  },
+  {
+   "prompt": "a nerdy bear wearing glasses and a bowtie",
+   "raters": [
+    3.3,
+    3.4,
+    3.4
+   ],
+   "raters_mean": 3.3666666666666667,
+   "word_norms": 4.086
+  },
+  {
+   "prompt": "A dog gives an apple to a squirrel",
+   "raters": [
+    3.8,
+    3.9,
+    3.9
+   ],
+   "raters_mean": 3.8666666666666667,
+   "word_norms": 4.3925
+  },
+  {
+   "prompt": "The rat the cat the dog bit chased escaped.",
+   "raters": [
+    3.2,
+    3.5,
+    3.2
+   ],
+   "raters_mean": 3.3000000000000003,
+   "word_norms": 4.108333333333333
+  },
+  {
+   "prompt": "A boy holds and a girl paints a piece of wood.",
+   "raters": [
+    4.5,
+    4.5,
+    4.4
+   ],
+   "raters_mean": 4.466666666666667,
+   "word_norms": 4.511666666666667
+  },
+  {
+   "prompt": "Incomprehensibilities",
+   "raters": [
+    1.1,
+    1.0,
+    1.0
+   ],
+   "raters_mean": 1.0333333333333334,
+   "word_norms": 1.5
+  },
+  {
+   "prompt": "One morning I chased an elephant in my pajamas",
+   "raters": [
+    3.7,
+    3.9,
+    3.7
+   ],
+   "raters_mean": 3.766666666666667,
+   "word_norms": 4.1625
+  },
+  {
+   "prompt": "a horse without a rider",
+   "raters": [
+    4.7,
+    4.7,
+    4.7
+   ],
+   "raters_mean": 4.7,
+   "word_norms": 4.535
+  },
+  {
+   "prompt": "a cross-section view of a walnut",
+   "raters": [
+    4.6,
+    4.6,
+    4.6
+   ],
+   "raters_mean": 4.6,
+   "word_norms": 3.965
+  },
+  {
+   "prompt": "an extreme close-up view of a capybara sitting in a field",
+   "raters": [
+    4.7,
+    4.7,
+    4.7
+   ],
+   "raters_mean": 4.7,
+   "word_norms": 3.278
+  },
+  {
+   "prompt": "a close-up of a bloody mary cocktail",
+   "raters": [
+    4.8,
+    4.9,
+    4.8
+   ],
+   "raters_mean": 4.833333333333333,
+   "word_norms": 4.086666666666667
+  },
+  {
+   "prompt": "the eyes of an owl",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 4.89
+  },
+  {
+   "prompt": "trees seen through a car window on a rainy day",
+   "raters": [
+    4.7,
+    4.7,
+    4.6
+   ],
+   "raters_mean": 4.666666666666667,
+   "word_norms": 4.4
+  },
+  {
+   "prompt": "a red cube on top of a blue cube",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 4.234
+  },
+  {
+   "prompt": "three small yellow boxes on a large blue box",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 4.074999999999999
+  },
+  {
+   "prompt": "a black background with a large yellow square",
+   "raters": [
+    4.3,
+    4.5,
+    4.4
+   ],
+   "raters_mean": 4.4,
+   "word_norms": 3.8040000000000007
+  },
+  {
+   "prompt": "a white background with a large blue square",
+   "raters": [
+    4.3,
+    4.5,
+    4.4
+   ],
+   "raters_mean": 4.4,
+   "word_norms": 3.722
+  },
+  {
+   "prompt": "two baseballs next to three tennis balls",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.763333333333333
+  },
+  {
+   "prompt": "7 dogs sitting around a poker table",
+   "raters": [
+    3.8,
+    3.8,
+    3.7
+   ],
+   "raters_mean": 3.766666666666667,
+   "word_norms": 3.964
+  },
+  {
+   "prompt": "a bunch of laptops piled on a sofa",
+   "raters": [
+    4.8,
+    4.9,
+    4.8
+   ],
+   "raters_mean": 4.833333333333333,
+   "word_norms": 4.202500000000001
+  },
+  {
+   "prompt": "bottles",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.91
+  },
+  {
+   "prompt": "a pile of cash on a wooden table",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.637499999999999
+  },
+  {
+   "prompt": "an antique chest with three drawers",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.546666666666667
+  },
+  {
+   "prompt": "a pile of toy cars",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.793333333333333
+  },
+  {
+   "prompt": "three airplanes parked in a row at a terminal",
+   "raters": [
+    4.8,
+    4.9,
+    4.8
+   ],
+   "raters_mean": 4.833333333333333,
+   "word_norms": 4.3725
+  },
+  {
+   "prompt": "a field with ten massive modern windmills",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 3.6674999999999995
+  },
+  {
+   "prompt": "ten children on a couch",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 4.8
+  },
+  {
+   "prompt": "two sets of identical twins",
+   "raters": [
+    4.5,
+    4.4,
+    4.4
+   ],
+   "raters_mean": 4.433333333333334,
+   "word_norms": 3.8266666666666667
+  },
+  {
+   "prompt": "Siberian husky playing the piano.",
+   "raters": [
+    3.5,
+    3.8,
+    3.5
+   ],
+   "raters_mean": 3.6,
+   "word_norms": 3.765
+  },
+  {
+   "prompt": "a horse in a field of flowers",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.753333333333333
+  },
+  {
+   "prompt": "a green clock",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.535
+  },
+  {
+   "prompt": "a red sports car on the road",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.623333333333334
+  },
+  {
+   "prompt": "a white towel with a cat on it",
+   "raters": [
+    4.9,
+    4.9,
+    4.8
+   ],
+   "raters_mean": 4.866666666666667,
+   "word_norms": 4.536666666666666
+  },
+  {
+   "prompt": "a cat reading a newspaper",
+   "raters": [
+    3.4,
+    3.5,
+    3.3
+   ],
+   "raters_mean": 3.4,
+   "word_norms": 4.463333333333334
+  },
+  {
+   "prompt": "a pig in a field",
+   "raters": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "raters_mean": 5.0,
+   "word_norms": 4.63
+  },
+  {
+   "prompt": "a street with several cars on it",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.213333333333334
+  },
+  {
+   "prompt": "black hi-top sneakers",
+   "raters": [
+    5.0,
+    5.0,
+    5.0
+   ],
+   "raters_mean": 5.0,
+   "word_norms": 3.7625
+  },
+  {
+   "prompt": "a road ruined by an earthquake",
+   "raters": [
+    4.6,
+    4.5,
+    4.5
+   ],
+   "raters_mean": 4.533333333333333,
+   "word_norms": 3.893333333333333
+  },
+  {
+   "prompt": "a small tree covered in white blossoms",
+   "raters": [
+    5.0,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.933333333333334,
+   "word_norms": 3.9560000000000004
+  },
+  {
+   "prompt": "a pair of glasses under a computer monitor",
+   "raters": [
+    4.8,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.866666666666666,
+   "word_norms": 4.34
+  },
+  {
+   "prompt": "a throw rug on a stone floor",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.5875
+  },
+  {
+   "prompt": "a half-full pitcher of stout",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 3.8
+  },
+  {
+   "prompt": "a flower with large yellow petals",
+   "raters": [
+    5.0,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.933333333333334,
+   "word_norms": 4.3100000000000005
+  },
+  {
+   "prompt": "an elephant in a tennis court",
+   "raters": [
+    4.4,
+    4.5,
+    4.6
+   ],
+   "raters_mean": 4.5,
+   "word_norms": 4.885
+  },
+  {
+   "prompt": "a massive modern windmill",
+   "raters": [
+    4.9,
+    4.8,
+    4.9
+   ],
+   "raters_mean": 4.866666666666666,
+   "word_norms": 3.47
+  },
+  {
+   "prompt": "a woman with long hair",
+   "raters": [
+    4.9,
+    4.9,
+    4.9
+   ],
+   "raters_mean": 4.9,
+   "word_norms": 4.203333333333333
+  },
+  {
+   "prompt": "a smiling man",
+   "raters": [
+    4.8,
+    4.8,
+    4.8
+   ],
+   "raters_mean": 4.8,
+   "word_norms": 4.335
+  },
+  {
+   "prompt": "a man with puppet",
+   "raters": [
+    4.8,
+    4.8,
+    4.7
+   ],
+   "raters_mean": 4.766666666666667,
+   "word_norms": 4.715
+  },
+  {
+   "prompt": "A old phonograph made of cardboard.",
+   "raters": [
+    4.3,
+    4.3,
+    4.3
+   ],
+   "raters_mean": 4.3,
+   "word_norms": 3.6825
+  },
+  {
+   "prompt": "A photo of a four-leaf clover made of water.",
+   "raters": [
+    3.3,
+    3.3,
+    3.2
+   ],
+   "raters_mean": 3.266666666666667,
+   "word_norms": 4.428
+  },
+  {
+   "prompt": "an oil painting of a hamster dragon",
+   "raters": [
+    3.4,
+    3.4,
+    3.4
+   ],
+   "raters_mean": 3.4,
+   "word_norms": 4.6925
+  },
+  {
+   "prompt": "a painting of the food of china",
+   "raters": [
+    4.2,
+    4.0,
+    4.0
+   ],
+   "raters_mean": 4.066666666666666,
+   "word_norms": 4.726666666666667
+  },
+  {
+   "prompt": "an abstract painting with blue, red and black",
+   "raters": [
+    4.3,
+    4.3,
+    4.3
+   ],
+   "raters_mean": 4.3,
+   "word_norms": 3.56
+  },
+  {
+   "prompt": "a painting of a cute owl on a box",
+   "raters": [
+    4.5,
+    4.6,
+    4.5
+   ],
+   "raters_mean": 4.533333333333333,
+   "word_norms": 4.295
+  },
+  {
+   "prompt": "a footprint shaped like a peanut",
+   "raters": [
+    4.3,
+    4.2,
+    4.1
+   ],
+   "raters_mean": 4.2,
+   "word_norms": 3.4275
+  },
+  {
+   "prompt": "a diagram of the solar system",
+   "raters": [
+    4.2,
+    4.1,
+    4.0
+   ],
+   "raters_mean": 4.1000000000000005,
+   "word_norms": 3.766666666666666
+  },
+  {
+   "prompt": "a drawing of a pint of beer on a brick wall",
+   "raters": [
+    4.6,
+    4.6,
+    4.6
+   ],
+   "raters_mean": 4.6,
+   "word_norms": 4.720000000000001
+  }
+ ]
+}

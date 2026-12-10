@@ -25,8 +25,10 @@ middle of the set scores lower whatever its runs do.
 
 Predictors, each put on a standard scale within a network:
 
-- concreteness: the mean rating of the prompt's content words (Brysbaert,
-  Warriner & Kuperman 2014), as stored with the prompt set;
+- concreteness: either the mean rating of the prompt's content words
+  (Brysbaert, Warriner & Kuperman 2014), as stored with the prompt set, or the
+  mean of three raters' ratings of the prompt as a whole. `prompt_ratings.py`
+  holds the ratings and the rule that chooses between them;
 - atypicality: the distance from the prompt's first caption to where the
   network's panel runs end, as measured for the prompt set from one caption at
   a seed of its own (`prompt_set.py`), so it shares no run with the outcome;
@@ -45,14 +47,9 @@ predicts. Beside it, the share that is noise in a mean over three runs' pairs
 (from the follow-up's pairs, `prompt_pilot.json`), which bounds what any
 property of the prompt can predict.
 
-The word ratings undersell concrete things with an abstract word in their name
-(a power drill is 3.2), so the prompts they rate 3.0 to 3.5 take a rating made
-by hand, of the prompt as a whole on the same scale, from
-analysis/prompt_set/hand_ratings.json.
-
 Checks on the fit, each a refit of the model: atypicality from the dataset's
-own first captions; without the prompts rated by hand, and with the norms'
-ratings for them; without one-word prompts; without the panel's 20 prompts; and
+own first captions; with the measure of concreteness the rule left out;
+without one-word prompts; without the panel's 20 prompts; and
 on ranks. Looked at and not tested: a slope for each network, twin distance at
 the first caption as an outcome and as a fourth predictor, and the outcomes by
 PartiPrompts category.
@@ -84,7 +81,7 @@ HERE = pathlib.Path(__file__).parent
 OUT = pathlib.Path(__file__).with_suffix(".json")
 CHOSEN = HERE / "prompt_set" / "chosen.json"
 PILOT = HERE / "prompt_pilot.json"
-HAND = HERE / "prompt_set" / "hand_ratings.json"
+RATINGS = HERE / "prompt_ratings.json"
 PANEL = HERE.parent / "01a09e21_parquet"
 
 NETWORKS = (("Flux2Klein", "Gemma4"), ("Flux2Klein", "Moondream3"))
@@ -96,7 +93,6 @@ SHUFFLES = 5000
 FOLDS = 5
 REPEATS = 50
 SEED = 0
-BAND = (3.0, 3.5)
 MODELS = {
     "words": ("words",),
     "concreteness": ("concreteness",),
@@ -268,14 +264,13 @@ def main() -> None:
     jitter = np.array([m["jitter"].mean() for m in per_network])[:, None]
     memory = (outcome["position"] - outcome["spread"]) / (outcome["position"] - jitter)
 
-    by_norms = np.array([rows[p]["concreteness"] for p in prompts])
-    by_hand = (by_norms >= BAND[0]) & (by_norms < BAND[1])
-    assert HAND.exists(), f"rate the prompts the norms put in {BAND} first: {HAND}"
-    hand = json.loads(HAND.read_text())["ratings"]
-    concreteness = np.array(
-        [hand[p] if rated else v for p, v, rated in zip(prompts, by_norms, by_hand)],
-        dtype=float,
-    )
+    rated = json.loads(RATINGS.read_text())
+    assert "rule" in rated, "the person's ratings are not in: run prompt_ratings.py"
+    chosen = rated["rule"]["concreteness_in_the_fit"]
+    other = ({"raters_mean", "word_norms"} - {chosen}).pop()
+    measures = {r["prompt"]: r for r in rated["by_prompt"]}
+    concreteness = np.array([measures[p][chosen] for p in prompts])
+    left_out = np.array([measures[p][other] for p in prompts])
     words = np.array([rows[p]["words"] for p in prompts])
     stored = np.stack(
         [
@@ -309,7 +304,6 @@ def main() -> None:
 
     everything = np.ones(len(prompts), dtype=bool)
     subsets = {
-        "without the prompts rated by hand": ~by_hand,
         "without one-word prompts": words > 1,
         "without the panel's prompts": np.array(
             [rows[p]["source"] != "panel" for p in prompts]
@@ -321,6 +315,7 @@ def main() -> None:
         "prompts": len(prompts),
         "runs_per_prompt": runs,
         "networks": [panel.short(n) for n in names],
+        "concreteness_from": chosen,
         "text_states": list(WINDOW),
         "resamples": RESAMPLES,
         "shuffles": SHUFFLES,
@@ -381,8 +376,8 @@ def main() -> None:
                     for label, keep in subsets.items()
                     if keep.sum() > len(PREDICTORS) + 1
                 },
-                "with the norms' ratings for the prompts rated by hand": fitted(
-                    columns(PREDICTORS, everything, concreteness=by_norms * both),
+                f"concreteness from the {other.replace('_', ' ')}": fitted(
+                    columns(PREDICTORS, everything, concreteness=left_out * both),
                     scaled,
                     PREDICTORS,
                 ),
@@ -440,8 +435,7 @@ def main() -> None:
             "prompt": p,
             "category": rows[p]["category"],
             "concreteness": float(concreteness[i]),
-            "concreteness by the norms": float(by_norms[i]),
-            "rated by hand": bool(by_hand[i]),
+            f"concreteness, {other.replace('_', ' ')}": float(left_out[i]),
             "words": int(words[i]),
             **{
                 panel.short(n): {
