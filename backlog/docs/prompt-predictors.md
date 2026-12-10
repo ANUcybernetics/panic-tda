@@ -5,7 +5,7 @@ TASK-114, on the dataset of TASK-115 (`many-prompt-dataset.md`). This note and
 was being generated and before any of it was read. The script has been run on
 the panel's 20 prompts to check that it runs, and on made-up data with a known
 effect, which it recovers. Ben accepted the plan on 2026-12-11 with Sungyeon
-away, adding the hand ratings described under the predictors.
+away, changing how concreteness is measured as described under the predictors.
 
 | What | Script | Numbers |
 | --- | --- | --- |
@@ -41,11 +41,23 @@ network's level and its jitter. Memory is reported per prompt and not modelled.
 | atypicality | distance from one caption of the prompt, drawn at a seed of its own for the prompt set, to where the network's panel runs are at states 130--149 | prompt and network |
 | words | logarithm of the prompt's length in words | prompt |
 
-The word ratings undersell concrete things with an abstract word in their
-name: a power drill is 3.2 and a present 3.4. The 11 prompts the norms rate
-3.0--3.5 are rated by hand before the export is read, each prompt as a whole on
-the norms' scale of 1 to 5, and the hand rating replaces the norms' for those
-prompts (`analysis/prompt_set/hand_ratings.json`).
+The word ratings undersell a concrete thing with an abstract word in its
+name: power is rated 2.0 and drill 4.4, so a power drill is 3.2. The rule does
+this across the whole set. Ben proposed on 2026-12-11 that the prompts be rated
+as wholes, by a language model with a person's ratings as the check:
+
+- **The raters' rating.** Three raters, each a separate session of Claude Fable
+  5.2 given only the list of prompts in its own shuffled order and the norms'
+  instructions reworded for phrases, rate every prompt from 1 to 5. None is told
+  what the ratings are for. A prompt's rating is the mean of the three.
+- **A person's rating.** Ben rates 20 prompts, five from each of four bands of
+  the word-norm score, without seeing the raters' ratings or the norms' scores
+  for them.
+- **The rule, set before the two are compared.** If the raters' mean and Ben's
+  ratings rank the 20 prompts at Spearman 0.8 or above, the predictor is the
+  raters' mean rating of the whole prompt, and the word norms are a check.
+  Below 0.8, the predictor stays the word norms and the raters' mean is the
+  check.
 
 Atypicality comes from a caption that is not in the dataset and from the
 panel's endings, so it shares no run with either outcome. Each predictor is put
@@ -109,7 +121,8 @@ Each is the same model refitted:
 
 - atypicality measured from the dataset's own three first captions per prompt
   and network, in place of the stored one;
-- without the 11 prompts rated by hand, and with the norms' ratings for them;
+- with the other measure of concreteness, the word norms or the whole-prompt
+  rating, whichever the rule above leaves out;
 - without the 17 one-word prompts, since 13 of the 15 prompts rated below 3.0
   are single words;
 - without the panel's 20 prompts, whose concreteness was rated by hand and
