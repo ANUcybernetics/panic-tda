@@ -1,0 +1,295 @@
+{
+  "experiment": "01a25e2a",
+  "runs": 40,
+  "images": {
+    "images": 6000,
+    "decode_failures": 0,
+    "dimensions": {
+      "1024x1024": 6000
+    },
+    "modes": {
+      "RGB": 6000
+    },
+    "flat": {
+      "threshold_luma_std": 2.0,
+      "total": 0,
+      "runs": 0,
+      "by_kind": {},
+      "by_network": {},
+      "caption_does_not_ask_for_it": []
+    },
+    "low_detail": {
+      "rule": "an image under 5000 bytes; a run with 50 or more",
+      "images": 21,
+      "runs": 0,
+      "runs_ending_there": 0,
+      "by_run": []
+    },
+    "pure_black": {
+      "total": 0,
+      "runs": 0,
+      "by_network": {}
+    },
+    "first_flat_image_per_run": [],
+    "byte_identical": {
+      "groups": 0,
+      "images": 0,
+      "groups_that_are_not_flat": 0,
+      "groups_spanning_runs": 0
+    },
+    "by_model": [
+      {
+        "model": "Flux2Klein",
+        "images": 6000,
+        "luma_median": 117.87808990478516,
+        "dark_pct": 0.4,
+        "flat_pct": 0.0,
+        "roughness_median": 3.754854202270508,
+        "roughness_p999": 29.484960556030273,
+        "roughness_max": 37.122215270996094,
+        "bytes_median": 45406.5
+      }
+    ],
+    "luma_and_saturation_by_hundred_steps": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "third": 0,
+        "luma": 115.0678158082962,
+        "saturation": 36.82389539051056
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "third": 1,
+        "luma": 118.52452124023438,
+        "saturation": 37.518167716026305
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "third": 2,
+        "luma": 116.76343030834198,
+        "saturation": 36.70091304111481
+      }
+    ]
+  },
+  "captions": {
+    "captions": 6000,
+    "empty_placeholder": 0,
+    "by_model": [
+      {
+        "model": "Gemma4",
+        "captions": 6000,
+        "words_median": 54.0,
+        "words_p99": 72.0,
+        "words_max": 78,
+        "chars_max": 509,
+        "chars_min": 217,
+        "unterminated": 0,
+        "looping": 0,
+        "special_tokens": 0,
+        "refusals": 0,
+        "with_non_latin_script": 0,
+        "with_ten_or_more_non_latin_characters": 0,
+        "addresses_the_user": 0,
+        "with_markdown_bold": 0
+      }
+    ],
+    "unterminated_examples": [],
+    "longest": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25e58-67e4-7576-9117-0dc366004be7",
+        "sn": 27,
+        "words": 77,
+        "text": " perspective draws the viewer down the center of the tracks toward a bright, distant archway, emphasizing the grand scale and architectural beauty of the space."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25e5b-0d6c-71db-8b04-ac87d3c36a38",
+        "sn": 29,
+        "words": 77,
+        "text": "reaming through the glass roof illuminates the long walkway, highlighting the architectural details of the vaulted ceiling and the symmetry of the station hall."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25e68-4262-7c08-90e4-8e71e8f66e3e",
+        "sn": 39,
+        "words": 78,
+        "text": "er, a set of train tracks runs down the length of the station, with a train visible in the distance, emphasizing the scale and historical grandeur of the space."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25e6a-e601-7b92-8208-273068d13258",
+        "sn": 41,
+        "words": 77,
+        "text": "ther side. The bright light at the far end of the tunnel creates a strong focal point, lending the image a sense of monumental scale and architectural grandeur."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25e72-cecc-7937-b96a-72d68d921e62",
+        "sn": 47,
+        "words": 77,
+        "text": "ant, golden light pouring through the glass and the deep shadows of the surrounding architecture lends the image a moody, epic, and almost cinematic atmosphere."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25edc-5abd-7381-8d73-0666c5b7e17d",
+        "sn": 127,
+        "words": 77,
+        "text": "draws the viewer's eye down the long, symmetrical corridor toward a dark archway in the distance, creating a sense of deep architectural grandeur and solemnity."
+      }
+    ],
+    "looping": {
+      "rule": ">= 60 words and < 0.5 distinct 4-grams",
+      "total": 0,
+      "runs": 0,
+      "by_network": {},
+      "examples": []
+    },
+    "special_tokens": {},
+    "special_token_examples": [],
+    "refusal_examples": [],
+    "non_latin_examples": [],
+    "same_caption_in_different_runs": {
+      "distinct_captions": 51,
+      "occurrences": 142,
+      "by_network": {
+        "[\"Flux2Klein\",\"Gemma4\"]": 142
+      },
+      "most_common": [
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "text": "A single, vibrant red apple sits prominently in the center of the frame. It rests on a rustic, weathered wooden surface, which shows visible grain and texture. ",
+          "n": 9,
+          "runs": 3
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "text": "A single, vibrant red apple is prominently displayed against a stark black background. The glossy fruit rests on a rustic, dark wooden surface, which shows visi",
+          "n": 6,
+          "runs": 2
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "text": "A single, vibrant red apple is prominently displayed against a stark black background. The glossy surface of the apple catches the light, highlighting its perfe",
+          "n": 6,
+          "runs": 2
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "text": "A single, vibrant red apple is centered in the frame, showcasing a glossy, smooth skin that reflects the light. It rests upon a rustic, dark wooden surface, whi",
+          "n": 4,
+          "runs": 2
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "text": "A single, vibrant red apple sits prominently in the center of the frame. It rests on a rustic, weathered wooden surface, which shows visible grain and texture. ",
+          "n": 4,
+          "runs": 2
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "text": "This is a simple, black silhouette icon of a palm tree set against a white background. The tree features a tall, slender trunk topped with a crown of stylized, ",
+          "n": 4,
+          "runs": 2
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "text": "This is a simple, black silhouette of a palm tree set against a white background. The tree features a tall, slender trunk topped with a crown of stylized, frond",
+          "n": 4,
+          "runs": 2
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "text": "A single, vibrant red apple is centered in the frame, resting on a dark, rustic wooden surface. The apple is brightly lit, highlighting its smooth, glossy skin ",
+          "n": 3,
+          "runs": 2
+        }
+      ]
+    },
+    "first_caption_mentions_its_prompt": [
+      {
+        "prompt": "a city slowly turning into a forest",
+        "mentions": 8,
+        "does_not": 0
+      },
+      {
+        "prompt": "a man standing in a doorway",
+        "mentions": 7,
+        "does_not": 1
+      },
+      {
+        "prompt": "a red apple on a wooden table",
+        "mentions": 8,
+        "does_not": 0
+      },
+      {
+        "prompt": "a train station with travellers carrying colourful luggage",
+        "mentions": 8,
+        "does_not": 0
+      },
+      {
+        "prompt": "firefighters responding to a building fire",
+        "mentions": 8,
+        "does_not": 0
+      }
+    ]
+  },
+  "process": {
+    "steps": 300,
+    "steps_not_a_single_batch_of_40": [],
+    "invocations_started_before_their_input_completed": 0,
+    "step_seconds_by_model": [
+      {
+        "model": "Flux2Klein",
+        "median": 147.0,
+        "p99": 176.0,
+        "max": 177
+      },
+      {
+        "model": "Gemma4",
+        "median": 6.0,
+        "p99": 24.0,
+        "max": 41
+      }
+    ],
+    "stalled_steps": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "sn": 1,
+        "started_at": "2026-12-10 04:20",
+        "seconds": 41,
+        "median": 6.0
+      }
+    ],
+    "seeds": {
+      "images": 6000,
+      "missing": 0,
+      "min": 917362,
+      "max": 4294569507,
+      "values_used_more_than_once": 0,
+      "expected_repeats_for_32_bit_seeds": 0.004190951585769653,
+      "sixteenths_min_max": [
+        343,
+        407
+      ]
+    }
+  },
+  "embeddings": {
+    "captions": 6000,
+    "without_embedding": 0,
+    "dimension": 256,
+    "non_finite_values": 0,
+    "zero_vectors": 0,
+    "norm_min": 0.9999998807907104,
+    "norm_max": 1.0000001192092896,
+    "identical_caption_pairs": 1398,
+    "identical_caption_min_cosine": 0.999688446521759
+  },
+  "log": {
+    "resumes": 0,
+    "tracebacks": 0,
+    "above_debug": [],
+    "retried_steps": [],
+    "allocator_warnings_by_date": {}
+  }
+}

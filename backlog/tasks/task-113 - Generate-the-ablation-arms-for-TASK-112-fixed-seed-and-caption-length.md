@@ -1,10 +1,10 @@
 ---
 id: TASK-113
 title: 'Generate the ablation arms for TASK-112: fixed seed and caption length'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-10T04:51:14Z'
+updated_date: '2026-12-10T12:26:13Z'
 labels:
   - experiment
   - gpu
@@ -37,7 +37,7 @@ Open choices, to settle with Sungyeon before GPU time: model pair; how many seed
 <!-- AC:BEGIN -->
 - [x] #1 The design (model pair, arms, seeds, prompts, runs per prompt, horizon, caption lengths) is written down with its GPU-day cost and TASK-117's predictions for each arm, and agreed with Sungyeon
 - [x] #2 The pipeline supports a fixed seed per run and a caption length setting per experiment, with tests, and records every seed
-- [ ] #3 Each arm runs to completion, is exported, and passes the audit the follow-up passed
+- [x] #3 Each arm runs to completion, is exported, and passes the audit the follow-up passed
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -60,4 +60,6 @@ PIPELINE SUPPORT, 2026-12-09 (Claude; commit 'engine: let an experiment fix a se
 DESIGN SET, 2026-12-09 (Claude; backlog/docs/ablation-arms.md). With Sungyeon away, Ben asked for a scientific recommendation and accepted it, so AC#1 is ticked on his decision. Three arms on Flux2Klein + Gemma4, each the follow-up's five prompts by eight runs to 150 text states (12,000 invocations, about 8 hours): a baseline generated in the same session, a fixed seed (eight seeds crossed with the five prompts), and short captions set by the instruction 'Describe this image in three sentences.'. A pilot on 80 stored images (analysis/caption_instruction.py) gives 55 words under that instruction against 218 under the default, a four-fold cut, with every caption ending at a sentence end. The instruction also changes layout: 98% of default captions use bold headings and bullets, and none of the three-sentence ones do, so the arm measures the instruction's effect, of which length is one part. Predictions for a four-fold cut: jitter divided by 1.46, tau0 by 3.0, alpha by 1.34; one arm detects the first two. Left out: the nearby-prompt runs of TASK-112 AC#3, and a middle length. A tiny real experiment with run_seeds and i2t_instruction ran end to end before launch. mix experiment.delete failed on its first call for that experiment and succeeded on the second; not investigated.
 
 TWO ARMS RUN, 2026-12-10 (Claude; backlog/docs/ablation-arms.md, analysis/arms.json). Baseline 01a25ac9 and fixed seed 01a25c78 each ran 7.9 hours, were exported (01a25ac9_parquet, 01a25c78_parquet) and pass analysis/panel_audit.py (analysis/arm_baseline_audit.json, analysis/arm_fixed_seed_audit.json). The baseline agrees with October's follow-up runs of the network over 150 states (no interval excludes no change). Fixed seed over baseline: jitter 0.99 (0.92-1.06), twin distance at the end 1.23 (1.04-1.46), memory -0.11 (-0.22 to -0.002), alpha 0.76 (0.59-0.99), tau0 0.85 (0.46-1.58); 1 of 40 runs reaches a cycle; runs of different prompts on one seed end no closer than on different seeds (0.609 against 0.604). The short-caption arm is running.
+
+ALL THREE ARMS RUN, 2026-12-10. Short-caption arm 01a25e2a ran 15:16--22:38 (7.4 h), exported to 01a25e2a_parquet and passes analysis/panel_audit.py (analysis/arm_short_captions_audit.json): 6,000 images decode, no empty, cut-off or looping caption, no split step, no missing embedding; median 54 words a caption against the baseline's 213. The audit flags one step of 41 s against a median of 6, the run's first. Results for all three arms are in backlog/docs/ablation-arms.md from analysis/arms.json. The many-prompt dataset (TASK-115) started straight after on the same chain.
 <!-- SECTION:NOTES:END -->

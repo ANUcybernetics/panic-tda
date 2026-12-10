@@ -536,7 +536,10 @@ Moondream3. Everywhere else it is 1.5% or less. It goes with the captioner that
 writes the shortest captions. After state 75, 134 runs repeat a caption at least
 once, and three repeat for more than half of it. In the follow-up, Moondream3
 runs repeat a caption on 3.3--5.8% of late steps, and no run repeats for half
-its length.
+its length. Short captions are enough to produce it: Gemma4 asked for three
+sentences, about Moondream3's length, repeats on 2.1% of late steps with
+Flux2Klein, where at its usual length it never does (`ablation-arms.md`, "With
+shorter captions").
 
 ### Runs that simplify
 

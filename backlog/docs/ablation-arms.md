@@ -2,14 +2,13 @@
 
 TASK-113, the data for TASK-112. Three experiments on Flux2Klein + Gemma4, each
 changing one thing from the long follow-up. Ben settled the design on
-2026-12-09 with Sungyeon away. The baseline and the fixed-seed arm have run and
-the short-caption arm has not, so for that arm this note holds the prediction.
+2026-12-09 with Sungyeon away. All three have run.
 
 | What | Script | Numbers |
 | --- | --- | --- |
 | which instruction shortens Gemma4's captions | `analysis/caption_instruction.py` | `analysis/caption_instruction.json` |
 | what one arm can detect, and the predictions | `analysis/arm_predictions.py` | `analysis/arm_predictions.json` |
-| each arm against the baseline | `analysis/arms.py` | `analysis/arms.json` |
+| each arm against the baseline and against each other | `analysis/arms.py` | `analysis/arms.json` |
 
 ## The design
 
@@ -77,38 +76,30 @@ and the baseline is the effect of the instruction, of which length is one part.
 
 <!-- TODO(write-up): check these figures against analysis/caption_instruction.json -->
 
-## What the short-caption arm is predicted to show
+## What an arm can detect
 
 The model and its parameters (`jitter`, `V`, `Q`, `tau0`, `alpha`) are in
 `waiting-model.md`. The smallest ratio one arm detects against another, four
 times in five at the 5% level, is 1.17 in jitter, 1.26 in twin distance, 2.21
 in `tau0`, 1.46 in `alpha`, 1.39 in `V` and 1.78 in `Q`.
 
-**Short captions.** Across the panel's captioners, a doubling of caption length
-goes with 1.21 times the jitter, 1.74 times the `tau0` and 1.16 times the
-`alpha`, and leaves `V` where it is. If length is what moves those parameters,
-a four-fold cut divides the jitter by 1.46, `tau0` by 3.0 and `alpha` by 1.34.
-From Gemma4's medians that is jitter from 0.052 to 0.036, `tau0` from 9.5 to
-3.2 and `alpha` from 0.70 to 0.52. One arm would show the changes in jitter and
-`tau0` and not the change in `alpha`. If the parameters stay where they are,
-the differences between captioners are not a matter of length.
-
-<!-- TODO(write-up): replace the prediction with the result from analysis/arms.json when the short-caption arm has run -->
-
 ## The data
 
-Each arm that has finished was exported and put through the audit the panel and
-the follow-up passed (`analysis/panel_audit.py`).
+Each arm was exported and put through the audit the panel and the follow-up
+passed (`analysis/panel_audit.py`).
 
 | Arm | Experiment | Ran | Audit |
 | --- | --- | --- | --- |
 | baseline | `01a25ac9` | 9--10 December, 7.9 hours | `analysis/arm_baseline_audit.json` |
 | fixed seed | `01a25c78` | 10 December, 7.9 hours | `analysis/arm_fixed_seed_audit.json` |
+| short captions | `01a25e2a` | 10 December, 7.4 hours | `analysis/arm_short_captions_audit.json` |
 
-In both, all 6,000 images decode, no caption is empty, cut off or looping, no
-step was split by a restart and no embedding is missing. The fixed-seed arm
-uses 8 seeds, as designed, and holds one pair of byte-identical images, from
-the run that reaches a cycle.
+In all three, all 6,000 images decode, no caption is empty, cut off or looping,
+no step was split by a restart and no embedding is missing. The fixed-seed arm
+uses 8 seeds, as designed, and holds one group of byte-identical images, from
+the run that reaches a cycle. The short-caption arm's captions have a median of
+54 words against the baseline's 213, and none of its images is byte-identical
+to another.
 
 ## A rerun of the follow-up
 
@@ -118,6 +109,10 @@ the first 150 states, October's runs over the baseline give a jitter ratio of
 difference of -0.05 (-0.17 to 0.07). No quantity's interval excludes no change.
 That is also the size of difference two arms of 40 runs show when nothing
 differs between them.
+
+Every arm's comparison with the baseline shares the baseline's draw of 40 runs.
+`arms.py` therefore also sets each arm against October's runs, and a difference
+is read as one only where it shows against both.
 
 ## With the seed held fixed
 
@@ -141,11 +136,16 @@ from resampling each arm's runs within prompt:
   had suggested four fifths.
 - **One run in 40 reaches a cycle**, a caption that repeats from state 108. The
   other 39 give 150 different captions.
-- **Twins end further apart.** Two runs of a prompt, each on its own fixed
-  seed, end 1.23 times as far apart as two fresh-seed runs, and memory is lower
-  by 0.11. Both intervals only just exclude no change, nine quantities are
-  compared, and the rerun above moved twin distance by 1.11 with nothing
-  changed, so this needs more runs before it is a finding.
+- **The waits may have a heavier tail.** `alpha` is 0.76 of the baseline's
+  (0.59--0.99) and 0.71 of October's (0.55--0.90). It is the one quantity whose
+  interval excludes no change against both. The predicted smallest detectable
+  ratio is 1.46, so this is at the edge of what one arm shows.
+- **Twin distance is not shown to change.** Two runs of a prompt, each on its
+  own fixed seed, end 1.23 times as far apart as two of the baseline's runs
+  (1.04--1.46), and 1.11 times as far as two of October's (0.92--1.34). The
+  baseline's twin distance, 0.33, is the lowest of the four sets of runs:
+  October's is 0.37, the fixed-seed arm's 0.41 and the short-caption arm's
+  0.40.
 - **A shared seed does not bring prompts together.** Runs of different prompts
   on the same seed end 0.609 apart, and on different seeds 0.604. Of 2,000
   shuffles of the seeds within prompts, 81% give a figure at or below 0.609.
@@ -156,14 +156,64 @@ from, which agrees with the jitter-source pilot (`drift-and-memory.md`, "Where
 the jitter comes from"): a full stop added to or taken off a caption moves the
 next caption by 1.08 of a jitter, and a new seed by 1.21.
 
-<!-- TODO(write-up): check these figures against analysis/arms.json and the two audit files -->
+<!-- TODO(write-up): check these figures against analysis/arms.json (`over_the_baseline`, `over_each_other_arm`) and the audit files -->
+
+## With shorter captions
+
+Across the panel's captioners, a doubling of caption length goes with 1.21
+times the jitter, 1.74 times the `tau0` and 1.16 times the `alpha`, and leaves
+`V` where it is (`waiting-model.md`). The arm's captions are 0.25 of the
+baseline's length (a mean of 54 words against 218). If length is what moves
+those parameters, that divides the jitter by 1.47, `tau0` by 3.0 and `alpha` by
+1.34.
+
+| Quantity | Baseline | Short captions | Ratio | Length predicts | Ratio to October's runs |
+| --- | --- | --- | --- | --- | --- |
+| jitter | 0.049 | 0.051 | 1.04 (0.95--1.13) | 0.68 | 0.97 (0.89--1.06) |
+| `V` | 0.22 | 0.22 | 1.01 (0.63--1.60) | 1.08 | 0.85 (0.54--1.33) |
+| `Q` | 0.46 | 0.77 | 1.66 (1.13--2.45) | 0.77 | 2.00 (1.23--3.24) |
+| `tau0` | 5.0 | 8.0 | 1.61 (0.91--2.86) | 0.33 | 1.31 (0.70--2.46) |
+| `alpha` | 0.54 | 0.51 | 0.95 (0.71--1.26) | 0.74 | 0.88 (0.67--1.15) |
+| twin distance at the end | 0.33 | 0.40 | 1.22 (1.01--1.47) | | 1.10 (0.89--1.34) |
+| stranger distance at the end | 0.58 | 0.60 | 1.03 (0.98--1.08) | | 1.01 (0.96--1.06) |
+| displacement at a lag of 50, less the jitter | 0.10 | 0.08 | 0.78 (0.52--1.18) | | 0.71 (0.48--1.04) |
+| memory at the end | 0.46 | 0.35 | -0.11 (-0.24 to 0.01), a difference | | -0.06 (-0.20 to 0.07) |
+
+- **The jitter does not fall.** A caption a quarter as long moves as far from
+  one state to the next. The predicted 0.68 is outside the interval against
+  the baseline and against October's runs.
+- **The waits do not shorten.** The predicted `tau0` ratio of 0.33 is outside
+  both intervals, and the estimate is on the other side of 1.
+- **`alpha` is not settled.** The predicted 0.74 is inside both intervals, as
+  is no change. One arm was sized not to show it.
+- **`Q` rises**, to 1.66 times the baseline's and 2.00 times October's. `Q` is
+  the squared distance from where a prompt starts its runs to the middle of the
+  region the runs then move in. Length predicted a fall.
+- **Captions come back.** 27 of the 40 runs return to a caption they have
+  already given, and 5.1% of all states carry one. On 2.1% of the steps after
+  state 75, in 15 runs, the caption is word for word the one before it,
+  written for a different image. The 80 runs of the baseline and of October
+  hold no repeated caption. Moondream3, whose captions are this long, repeats
+  on 3.3% of late steps with this generator in the panel
+  (`drift-and-memory.md`, "Runs that freeze").
+- **Twin distance and memory are not shown to change**, for the reason given
+  under the fixed seed. The two arms are level with each other: the
+  short-caption arm's twin distance is 0.99 of the fixed-seed arm's
+  (0.84--1.17).
+
+Caption length is therefore not what sets the jitter or the waits. The
+captioners' differences in those (`waiting-model.md`, medians by captioner)
+belong to something else about them. Exact repeats of a caption do come with
+short captions. The arm changes the instruction, which removes the markdown
+layout along with three quarters of the words, so it shows that neither moves
+the jitter. It runs to 150 states and says nothing about later ones.
+
+<!-- TODO(write-up): check these figures against analysis/arms.json and analysis/arm_short_captions_audit.json -->
 
 ## Left out
 
 - **Nearby prompts.** TASK-112 AC#3 asks for a fixed-seed arm crossed with
   TASK-71's variants of some prompts. The arm here uses the follow-up's five
   prompts only.
-- **A middle length.** "In about 100 words" halves the captions. A halving
-  predicts a `tau0` ratio of 1.74, below what one arm detects. It is worth an
-  arm only if the four-fold arm shows an effect and the question becomes how it
-  grows with length.
+- **A middle length.** "In about 100 words" halves the captions. The four-fold
+  cut moves neither the jitter nor `tau0`, so a halving has no effect to trace.

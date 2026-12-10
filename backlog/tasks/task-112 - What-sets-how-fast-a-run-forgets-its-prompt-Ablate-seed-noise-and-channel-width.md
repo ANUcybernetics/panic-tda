@@ -7,7 +7,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-10T04:51:14Z'
+updated_date: '2026-12-10T12:26:13Z'
 labels:
   - analysis
   - paper
@@ -78,4 +78,6 @@ WHAT THIS CHANGES. (1) The hypothesis in AC#1 for this arm should be restated: t
 FIXED-SEED PASSES, BOTH CAPTIONERS, 2026-12-09 (Claude; analysis/fixed_seed_check.json; backlog/docs/drift-and-memory.md, With the seed held fixed). This corrects the note above, which said a fixed seed removes about a fifth of the jitter: that holds for Gemma4 only. Flux2Klein + Moondream3, three prompts by two seeds, 150 states: all six runs are on a cycle within 26 states (periods 1, 1, 1, 2, 4, 4; 5 to 26 distinct captions), step 0.004 against 0.034-0.036 with a fresh seed, and the two seeds of a prompt end 0.19 apart and stay there. Flux2Klein + Gemma4: one of six runs cycles (from state 124, period 6), jitter 0.034-0.038 against 0.041-0.044. In both, another process and other batch mates give identical captions over 30 states. So with Moondream3 the seed is what keeps a run moving, and with Gemma4 the deterministic map moves without it.
 
 FIXED-SEED ARM, 2026-12-10 (Claude; backlog/docs/ablation-arms.md, With the seed held fixed). On Flux2Klein + Gemma4, 40 runs on fixed seeds beside a baseline of 40 on fresh seeds, 150 text states. The jitter does not fall (0.99, 0.92-1.06), which replaces the pilot's four fifths. One run in 40 reaches a cycle. Twins on different fixed seeds end 1.23 times as far apart (1.04-1.46) and memory is lower by 0.11; both intervals only just exclude no change, nine quantities are compared, and a plain rerun moved twin distance by 1.11, so it needs more runs before it is a finding. A shared seed does not bring different prompts together. So with Gemma4 a fixed seed makes the loop neither quieter nor more convergent.
+
+SHORT-CAPTION ARM, 2026-12-10. Read in backlog/docs/ablation-arms.md, 'With shorter captions' (analysis/arms.py, analysis/arms.json). Captions 0.25 of the baseline's length. Predicted from the captioners' trend: jitter x0.68, tau0 x0.33, alpha x0.74. Observed over the baseline: jitter 1.04 (0.95--1.13), tau0 1.61 (0.91--2.86), alpha 0.95 (0.71--1.26), Q 1.66 (1.13--2.45), twin distance 1.22 (1.01--1.47), memory -0.11 (-0.24 to 0.01). Against October's runs of the same network: jitter 0.97, tau0 1.31, Q 2.00 (1.23--3.24), twin distance 1.10 (0.89--1.34). 27 of 40 runs return to a caption already given (none in the baseline); 2.1% of late steps repeat the caption word for word. arms.py now also sets every arm against every other, because each comparison with the baseline shares its draw: the baseline's twin distance (0.33) is the lowest of the four sets of runs, and neither arm's twin distance differs from October's. Against both references the fixed-seed arm's alpha is lower (0.76, 0.71). ACs left unticked for Sungyeon and Ben: AC#3's determinism rerun and TASK-71 variants were not part of these arms.
 <!-- SECTION:NOTES:END -->

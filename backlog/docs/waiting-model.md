@@ -123,7 +123,9 @@ Within a generator, a captioner that writes twice as much has 1.21 times the
 jitter (rank correlation with length 0.92), 1.74 times the `tau0` (0.77) and
 1.16 times the `alpha` (0.65). JoyCaption is off the `tau0` trend. Four
 captioners cannot separate length from everything else that differs between
-them, which is what the caption-length arm is for.
+them. The caption-length arm does: Gemma4 asked for a quarter of the words
+keeps its jitter and its `tau0` (`ablation-arms.md`, "With shorter captions"),
+so length is not what orders the captioners.
 
 For large ages and lags that are short beside the age, a wait model's ageing
 exponent is `1 - alpha` (Godrèche & Luck 2001), and simulation of this model
@@ -175,19 +177,16 @@ five at the 5% level, as a median over the six networks.
 A longer arm sharpens the wait parameters a little and nothing else. The
 spread is between runs, so more runs help and more states do not.
 
-Predictions for TASK-112's arms, written before those arms exist. The arms as
-designed, with a four-fold cut in caption length, are in `ablation-arms.md`:
+What TASK-112's arms were predicted to show, and what they showed
+(`ablation-arms.md`):
 
 - **Caption length.** If length is what moves the parameters across
-  captioners, capping Gemma4's captions at half their length takes its jitter
-  from 0.052 to 0.043, its `tau0` from 9.5 to 5.5 and its `alpha` from 0.70 to
-  0.61, and leaves `V` where it is. One cell per arm would show the change in
-  jitter and not the change in `tau0`. To show a `tau0` ratio of 1.74 needs
-  about twice the runs, or a four-fold contrast in length. The opposite
-  outcome is also on record: captions cut mid-sentence took larger steps
-  than complete ones, which were 13% smaller
-  (`caption-length-by-i2t-model.md`), so the cap has to end captions at a
-  sentence.
+  captioners, a four-fold cut in Gemma4's captions divides its jitter by 1.47
+  and its `tau0` by 3.0. The arm has run with captions a quarter as long: the
+  jitter is 1.04 of the baseline's (0.95--1.13) and `tau0` 1.61 (0.91--2.86).
+  Both predictions are outside the intervals. `Q` is 1.66 times the baseline's
+  (1.13--2.45), and 27 of the 40 runs return to a caption they have already
+  given, which no baseline run does.
 - **A fixed seed.** The pilot has answered this for Moondream3
   (`drift-and-memory.md`, "With the seed held fixed"): all six runs are on a
   cycle within 26 states, so a fixed-seed arm there has no waits to fit. With
@@ -195,7 +194,7 @@ designed, with a four-fold cut in caption length, are in `ablation-arms.md`:
   jitter is 0.99 of the baseline's, `tau0` 0.85 (0.46--1.58) and `alpha` 0.76
   (0.59--0.99), and one run in 40 reaches a cycle.
 
-<!-- TODO(write-up): recheck the table against `analysis/arm_predictions.json` and the predictions against `analysis/waiting_model.json`; replace the caption-length prediction with the result when the short-caption arm has run -->
+<!-- TODO(write-up): recheck the table against `analysis/arm_predictions.json`, the predictions against `analysis/waiting_model.json` and the arms' results against `analysis/arms.json` -->
 
 ## What is still open
 

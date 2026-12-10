@@ -164,6 +164,12 @@ Each has its JSON beside the script.
   all of its jitter (0.99 of a fresh-seed baseline's, 0.92--1.06) and one run
   in 40 reaches a cycle in 150 states (`drift-and-memory.md`, "With the seed
   held fixed"; `ablation-arms.md`).
+- **Caption length does not set the jitter or the waits.** Across captioners
+  the longer writers have more jitter and longer waits. Gemma4 asked for
+  captions a quarter as long keeps its jitter (1.04 of the baseline's,
+  0.95--1.13) and its waits do not shorten. Its runs do start returning to
+  captions they have already given, in 27 of 40 runs against none
+  (`ablation-arms.md`, "With shorter captions").
 - **Twin distance is mostly the single pair.** At the end of a run it splits
   10% prompt, 7% network, 13% prompt-on-network and 70% the pair itself, which
   sizes any test of what about a prompt predicts memory (`prompt_pilot.py`).
@@ -289,8 +295,8 @@ variants' (TASK-101).
 | TASK-117 a model of the curves    | written up              | a trap model passes the out-of-sample test; three misses listed |
 | TASK-116 content of the captions  | open, sample annotated  | survival and endings written up; hand labels are next           |
 | TASK-118 embedder and judgement   | open, people's scores   | holds under BGE-M3 and a model judge, but for convergence       |
-| TASK-112, 113 seed and length     | open, two arms run      | fixed seed: jitter unchanged; short captions still to run       |
-| TASK-114, 115 predictors          | open, design set        | 133 prompts by 3 runs on two networks, about 8 GPU-days         |
+| TASK-112, 113 seed and length     | arms run and read       | neither a fixed seed nor a quarter of the words moves jitter    |
+| TASK-114, 115 predictors          | open, dataset running   | 133 prompts by 3 runs on two networks, about 8 GPU-days         |
 | TASK-111 text-only and history    | deferred                | the arms that move toward Kong et al.'s design                  |
 
 The open tasks ask why the loop does what the description says. TASK-117's

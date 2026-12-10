@@ -24,8 +24,11 @@ be read, so the predictions made there can be checked:
 - how long the arm's captions are, and what the panel's captioners predict
   for a change of that size in length (`arm_predictions.json`);
 - which runs come back to a caption they have already had, when and with what
-  period. A run with a fixed seed is a deterministic map, so a caption that
-  returns repeats from there on;
+  period, and how many late steps leave the caption unchanged. A run with a
+  fixed seed is a deterministic map, so a caption that returns repeats from
+  there on;
+- each arm over every other arm, since every comparison with the baseline
+  shares the baseline's draw;
 - stranger distance at the end between runs that share a run number, which in
   a fixed-seed arm is a shared seed.
 
@@ -62,6 +65,8 @@ WORKERS = 24
 # states over which caption length is taken: after the first captions' transient
 LENGTH_FROM = 50
 SHUFFLES = 2000
+# a late step is one from this state on, as in the panel's count of frozen steps
+LATE = 75
 
 
 def load(source: str) -> tuple[str, np.ndarray, np.ndarray]:
@@ -76,9 +81,18 @@ def load(source: str) -> tuple[str, np.ndarray, np.ndarray]:
 
 
 def returns(captions: np.ndarray) -> dict:
-    """Per run: the first state whose caption the run has had before, and the gap."""
+    """Per run: the first state whose caption the run has had before, and the gap.
+
+    Also, over all runs, how many states carry a caption the run has had before
+    and how many late steps leave the caption exactly as it was.
+    """
     runs = []
-    for run in captions.reshape(-1, captions.shape[-1]):
+    flat = captions.reshape(-1, captions.shape[-1])
+    seen_before = np.array(
+        [[c in set(run[:t]) for t, c in enumerate(run)] for run in flat]
+    )
+    unchanged = flat[:, LATE:] == flat[:, LATE - 1 : -1]
+    for run in flat:
         seen: dict[str, int] = {}
         first = None
         for t, caption in enumerate(run):
@@ -97,6 +111,11 @@ def returns(captions: np.ndarray) -> dict:
             else None
         ),
         "periods": sorted(b["period"] for b in back),
+        "share_of_states_with_a_caption_the_run_has_had": float(seen_before.mean()),
+        "share_of_late_steps_that_leave_the_caption_unchanged": float(unchanged.mean()),
+        "runs_with_a_late_step_that_leaves_the_caption_unchanged": int(
+            unchanged.any(axis=1).sum()
+        ),
         "distinct_captions_min_median_max": [
             float(v)
             for v in np.quantile([r["distinct_captions"] for r in runs], [0, 0.5, 1])
@@ -251,6 +270,17 @@ def main() -> None:
                 k: float(length ** slopes[k]["slope_of_log_on_log_length"])
                 for k in parameters
             },
+        }
+
+    # every pair of arms, so that no reading rests on the one baseline's draw
+    for name in names:
+        arms[name]["over_each_other_arm"] = {
+            other: {
+                k: against(v, arms[other]["numbers"][k], log="sd_of_log" in v)
+                for k, v in arms[name]["numbers"].items()
+            }
+            for other in names
+            if other != name
         }
 
     result = {

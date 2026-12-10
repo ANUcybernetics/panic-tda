@@ -1,9 +1,11 @@
 # A many-prompt dataset for what predicts memory: the design
 
 TASK-115, the data for TASK-114. One step of the loop has been run for each
-candidate prompt, to build the prompt set. The dataset itself has not been
-generated. Ben settled the design on 2026-12-09 with Sungyeon away, and the
-choices that belong to her analysis are listed at the end.
+candidate prompt, to build the prompt set. The dataset is being generated:
+experiment `01a25fc0` started on 2026-12-10 from
+`config/many_prompts_2x133_300.json`. Ben settled the design on 2026-12-09 with
+Sungyeon away, and the choices that belong to her analysis are listed at the
+end.
 
 | What | Script | Numbers |
 | --- | --- | --- |
