@@ -10,6 +10,7 @@ away, changing how concreteness is measured as described under the predictors.
 | What | Script | Numbers |
 | --- | --- | --- |
 | the model, its checks and the held-out fit | `analysis/prompt_predictors.py` | `analysis/prompt_predictors.json` |
+| concreteness rated as a whole, and which measure the fit uses | `analysis/prompt_ratings.py` | `analysis/prompt_ratings.json`, files in `analysis/prompt_set/ratings/` |
 
 <!-- TODO(write-up): add the results from analysis/prompt_predictors.json when the dataset has been exported and audited, under the headings below, and say for each rule in "What counts" which way it went -->
 
@@ -58,6 +59,19 @@ as wholes, by a language model with a person's ratings as the check:
   raters' mean rating of the whole prompt, and the word norms are a check.
   Below 0.8, the predictor stays the word norms and the raters' mean is the
   check.
+
+The three raters agree with each other at Spearman 0.98--0.99, with a mean
+difference of 0.05--0.06 between any two, which says the rating is stable and
+not that it is right: they are sessions of one model. Their mean and the word
+norms rank the 133 prompts at 0.62. The whole-prompt rating spreads the set
+more (a standard deviation of 1.18 against 0.84) and puts 24 prompts below 3
+where the norms put 15. The set was crossed on the word norms, so the
+whole-prompt rating is less well crossed with atypicality: -0.33, against the
+norms' -0.05. At a correlation of 0.3 between two predictors, one has to carry
+0.22 of the prompt's effect to be told from the other, against 0.20 with none
+(`analysis/prompt_pilot.json`).
+
+<!-- TODO(write-up): check these figures against analysis/prompt_ratings.json, and add Ben's agreement with the raters and which measure the rule chose -->
 
 Atypicality comes from a caption that is not in the dataset and from the
 panel's endings, so it shares no run with either outcome. Each predictor is put
