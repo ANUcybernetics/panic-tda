@@ -4,7 +4,7 @@ title: 'Generate the ablation arms for TASK-112: fixed seed and caption length'
 status: To Do
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-09T12:31:14Z'
+updated_date: '2026-12-10T04:51:14Z'
 labels:
   - experiment
   - gpu
@@ -58,4 +58,6 @@ STORED-IMAGE CONTROL, 2026-12-09 (Claude; analysis/jitter_source.json, the_store
 PIPELINE SUPPORT, 2026-12-09 (Claude; commit 'engine: let an experiment fix a seed per run and set the caption instruction'). AC#2 is met. An experiment's run_seeds gives each run number one text-to-image seed, used at every step and for every prompt, so seeds are crossed with prompts; the seed is stored on the run and on every invocation. i2t_instruction replaces the captioners' instruction ('Describe this image.'), which sets caption length without a token ceiling; Moondream3's caption() takes no instruction and raises if one is set. Both are exported (experiments.run_seeds, experiments.i2t_instruction, runs.seed). Tests: test/engine_test.exs, test/resume_test.exs, test/resource_validation_test.exs, test/data_export_test.exs.
 
 DESIGN SET, 2026-12-09 (Claude; backlog/docs/ablation-arms.md). With Sungyeon away, Ben asked for a scientific recommendation and accepted it, so AC#1 is ticked on his decision. Three arms on Flux2Klein + Gemma4, each the follow-up's five prompts by eight runs to 150 text states (12,000 invocations, about 8 hours): a baseline generated in the same session, a fixed seed (eight seeds crossed with the five prompts), and short captions set by the instruction 'Describe this image in three sentences.'. A pilot on 80 stored images (analysis/caption_instruction.py) gives 55 words under that instruction against 218 under the default, a four-fold cut, with every caption ending at a sentence end. The instruction also changes layout: 98% of default captions use bold headings and bullets, and none of the three-sentence ones do, so the arm measures the instruction's effect, of which length is one part. Predictions for a four-fold cut: jitter divided by 1.46, tau0 by 3.0, alpha by 1.34; one arm detects the first two. Left out: the nearby-prompt runs of TASK-112 AC#3, and a middle length. A tiny real experiment with run_seeds and i2t_instruction ran end to end before launch. mix experiment.delete failed on its first call for that experiment and succeeded on the second; not investigated.
+
+TWO ARMS RUN, 2026-12-10 (Claude; backlog/docs/ablation-arms.md, analysis/arms.json). Baseline 01a25ac9 and fixed seed 01a25c78 each ran 7.9 hours, were exported (01a25ac9_parquet, 01a25c78_parquet) and pass analysis/panel_audit.py (analysis/arm_baseline_audit.json, analysis/arm_fixed_seed_audit.json). The baseline agrees with October's follow-up runs of the network over 150 states (no interval excludes no change). Fixed seed over baseline: jitter 0.99 (0.92-1.06), twin distance at the end 1.23 (1.04-1.46), memory -0.11 (-0.22 to -0.002), alpha 0.76 (0.59-0.99), tau0 0.85 (0.46-1.58); 1 of 40 runs reaches a cycle; runs of different prompts on one seed end no closer than on different seeds (0.609 against 0.604). The short-caption arm is running.
 <!-- SECTION:NOTES:END -->

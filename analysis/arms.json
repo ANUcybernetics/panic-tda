@@ -1,0 +1,383 @@
+{
+ "model": "waits, full jumps",
+ "text_states": 150,
+ "resamples": 200,
+ "baseline": "baseline",
+ "arms": {
+  "baseline": {
+   "export": "01a25ac9_parquet",
+   "network": "Flux2Klein + Gemma4",
+   "prompts": 5,
+   "runs_per_prompt": 8,
+   "caption_words": {
+    "mean": 217.6855,
+    "median": 215.0,
+    "tenth": 168.0,
+    "ninetieth": 273.0
+   },
+   "returns_to_a_caption": {
+    "runs": 40,
+    "runs_that_return_to_a_caption": 0,
+    "first_return_state_min_median_max": null,
+    "periods": [],
+    "distinct_captions_min_median_max": [
+     150.0,
+     150.0,
+     150.0
+    ]
+   },
+   "stranger_distance_at_the_end_by_run_number": {
+    "same_run_number": 0.5802025427385408,
+    "another_run_number": 0.5803534286085644,
+    "shuffles": 2000,
+    "share_of_shuffles_at_or_below_the_same_run_number": 0.477
+   },
+   "numbers": {
+    "jitter": {
+     "value": 0.04876560285457191,
+     "sd_of_log": 0.023109444963675407
+    },
+    "V": {
+     "value": 0.21845224950666867,
+     "sd_of_log": 0.10269291269871496
+    },
+    "Q": {
+     "value": 0.46290599674829164,
+     "sd_of_log": 0.12024926946832247
+    },
+    "tau0": {
+     "value": 4.967985908084659,
+     "sd_of_log": 0.19458241124614584
+    },
+    "alpha": {
+     "value": 0.5389675934601481,
+     "sd_of_log": 0.09526074230013974
+    },
+    "twin distance at the end": {
+     "value": 0.33049722082720234,
+     "sd_of_log": 0.0679182451438367
+    },
+    "stranger distance at the end": {
+     "value": 0.5803345678748115,
+     "sd_of_log": 0.019007543067675704
+    },
+    "memory at the end": {
+     "value": 0.4637182868643415,
+     "sd": 0.03801729522640988
+    },
+    "displacement at lag 50, less the jitter": {
+     "value": 0.10051939967088935,
+     "sd_of_log": 0.11902246133106
+    }
+   }
+  },
+  "fixed seed": {
+   "export": "01a25c78_parquet",
+   "network": "Flux2Klein + Gemma4",
+   "prompts": 5,
+   "runs_per_prompt": 8,
+   "caption_words": {
+    "mean": 222.93225,
+    "median": 223.0,
+    "tenth": 175.0,
+    "ninetieth": 272.0
+   },
+   "returns_to_a_caption": {
+    "runs": 40,
+    "runs_that_return_to_a_caption": 1,
+    "first_return_state_min_median_max": [
+     108.0,
+     108.0,
+     108.0
+    ],
+    "periods": [
+     1
+    ],
+    "distinct_captions_min_median_max": [
+     108.0,
+     150.0,
+     150.0
+    ]
+   },
+   "stranger_distance_at_the_end_by_run_number": {
+    "same_run_number": 0.6087228005512648,
+    "another_run_number": 0.6043652692359238,
+    "shuffles": 2000,
+    "share_of_shuffles_at_or_below_the_same_run_number": 0.812
+   },
+   "numbers": {
+    "jitter": {
+     "value": 0.048277104098340066,
+     "sd_of_log": 0.026428782155800856
+    },
+    "V": {
+     "value": 0.29579409819506725,
+     "sd_of_log": 0.11984415911859207
+    },
+    "Q": {
+     "value": 0.4740697874757911,
+     "sd_of_log": 0.1751714364974068
+    },
+    "tau0": {
+     "value": 4.239719694654027,
+     "sd_of_log": 0.24527858647463907
+    },
+    "alpha": {
+     "value": 0.410569664497775,
+     "sd_of_log": 0.09035436290297266
+    },
+    "twin distance at the end": {
+     "value": 0.40703654247107235,
+     "sd_of_log": 0.053317436676563634
+    },
+    "stranger distance at the end": {
+     "value": 0.6049099606503414,
+     "sd_of_log": 0.020230296917827812
+    },
+    "memory at the end": {
+     "value": 0.3517328547307316,
+     "sd": 0.04127989424812735
+    },
+    "displacement at lag 50, less the jitter": {
+     "value": 0.08427012238495427,
+     "sd_of_log": 0.12364091238205777
+    }
+   },
+   "over_the_baseline": {
+    "caption_words": 1.0241024321785328,
+    "numbers": {
+     "jitter": {
+      "ratio": 0.9899827188092263,
+      "interval_95": [
+       0.9241524569629643,
+       1.0605022755246367
+      ],
+      "z": -0.2867715130659872
+     },
+     "V": {
+      "ratio": 1.3540446429966269,
+      "interval_95": [
+       0.9937802685866892,
+       1.8449117507990942
+      ],
+      "z": 1.920467677381017
+     },
+     "Q": {
+      "ratio": 1.02411675546638,
+      "interval_95": [
+       0.6752871970017164,
+       1.5531393657154131
+      ],
+      "z": 0.11215778626470543
+     },
+     "tau0": {
+      "ratio": 0.8534081563626243,
+      "interval_95": [
+       0.4620097809218519,
+       1.576385417410557
+      ],
+      "z": -0.5063033692042692
+     },
+     "alpha": {
+      "ratio": 0.761770595263318,
+      "interval_95": [
+       0.5889293266248576,
+       0.9853379914589853
+      ],
+      "z": -2.0724985484071468
+     },
+     "twin distance at the end": {
+      "ratio": 1.2315883971801624,
+      "interval_95": [
+       1.0398396257411326,
+       1.4586960743948514
+      ],
+      "z": 2.4124411229038527
+     },
+     "stranger distance at the end": {
+      "ratio": 1.042346939396571,
+      "interval_95": [
+       0.9871508374785928,
+       1.1006293069097055
+      ],
+      "z": 1.4941145240373013
+     },
+     "memory at the end": {
+      "difference": -0.1119854321336099,
+      "interval_95": [
+       -0.22197871132851396,
+       -0.0019921529387058323
+      ],
+      "z": -1.9954987121799013
+     },
+     "displacement at lag 50, less the jitter": {
+      "ratio": 0.8383468530538696,
+      "interval_95": [
+       0.5988773008248404,
+       1.1735716899894468
+      ],
+      "z": -1.0274057043226938
+     }
+    },
+    "predicted_from_caption_length": {
+     "jitter": 1.0065940499042707,
+     "V": 0.9986973725956004,
+     "Q": 1.0044988084958768,
+     "tau0": 1.0191134099553094,
+     "alpha": 1.005053340994616
+    }
+   }
+  },
+  "follow-up, October": {
+   "export": "01a10613_parquet@Flux2Klein + Gemma4",
+   "network": "Flux2Klein + Gemma4",
+   "prompts": 5,
+   "runs_per_prompt": 8,
+   "caption_words": {
+    "mean": 214.78975,
+    "median": 216.0,
+    "tenth": 161.0,
+    "ninetieth": 266.0
+   },
+   "returns_to_a_caption": {
+    "runs": 40,
+    "runs_that_return_to_a_caption": 0,
+    "first_return_state_min_median_max": null,
+    "periods": [],
+    "distinct_captions_min_median_max": [
+     150.0,
+     150.0,
+     150.0
+    ]
+   },
+   "stranger_distance_at_the_end_by_run_number": {
+    "same_run_number": 0.5982160748496821,
+    "another_run_number": 0.5926662920058873,
+    "shuffles": 2000,
+    "share_of_shuffles_at_or_below_the_same_run_number": 0.886
+   },
+   "numbers": {
+    "jitter": {
+     "value": 0.05211461007856068,
+     "sd_of_log": 0.025065299598814157
+    },
+    "V": {
+     "value": 0.25939404301741736,
+     "sd_of_log": 0.09031124061847523
+    },
+    "Q": {
+     "value": 0.38537360203919074,
+     "sd_of_log": 0.1892266617142362
+    },
+    "tau0": {
+     "value": 6.0975656659001585,
+     "sd_of_log": 0.23530655923347288
+    },
+    "alpha": {
+     "value": 0.5816131361258289,
+     "sd_of_log": 0.08448168858285557
+    },
+    "twin distance at the end": {
+     "value": 0.3667076437609681,
+     "sd_of_log": 0.07912612710161124
+    },
+    "stranger distance at the end": {
+     "value": 0.5933600148613617,
+     "sd_of_log": 0.017924841315580177
+    },
+    "memory at the end": {
+     "value": 0.4126566015004037,
+     "sd": 0.04733565641859405
+    },
+    "displacement at lag 50, less the jitter": {
+     "value": 0.11078258861601298,
+     "sd_of_log": 0.09286148964310431
+    }
+   },
+   "over_the_baseline": {
+    "caption_words": 0.9866975522026042,
+    "numbers": {
+     "jitter": {
+      "ratio": 1.0686756038672613,
+      "interval_95": [
+       0.9995984165575549,
+       1.1425263659721872
+      ],
+      "z": 1.948218489752976
+     },
+     "V": {
+      "ratio": 1.1874175871532917,
+      "interval_95": [
+       0.9082286443078933,
+       1.552429044291365
+      ],
+      "z": 1.2561203745380725
+     },
+     "Q": {
+      "ratio": 0.8325094182107567,
+      "interval_95": [
+       0.5364687258348212,
+       1.2919148834465508
+      ],
+      "z": -0.8176135763875307
+     },
+     "tau0": {
+      "ratio": 1.227371771722878,
+      "interval_95": [
+       0.6746319466105329,
+       2.2329827005536544
+      ],
+      "z": 0.670977393734182
+     },
+     "alpha": {
+      "ratio": 1.0791245024434555,
+      "interval_95": [
+       0.8407946913412093,
+       1.3850107568070464
+      ],
+      "z": 0.5980743000655014
+     },
+     "twin distance at the end": {
+      "ratio": 1.1095634717990506,
+      "interval_95": [
+       0.9044596732898887,
+       1.361178540412572
+      ],
+      "z": 0.9970175921824304
+     },
+     "stranger distance at the end": {
+      "ratio": 1.0224447201796878,
+      "interval_95": [
+       0.9714056629823591,
+       1.0761654431927115
+      ],
+      "z": 0.8495842899384064
+     },
+     "memory at the end": {
+      "difference": -0.05106168536393785,
+      "interval_95": [
+       -0.17005772449729234,
+       0.06793435376941664
+      ],
+      "z": -0.8410439880369563
+     },
+     "displacement at lag 50, less the jitter": {
+      "ratio": 1.1021015742108125,
+      "interval_95": [
+       0.8198227328660848,
+       1.4815737978277752
+      ],
+      "z": 0.6439946119035133
+     }
+    },
+    "predicted_from_caption_length": {
+     "jitter": 0.9963112483341531,
+     "V": 1.0007331954735539,
+     "Q": 0.9974792378857809,
+     "tau0": 0.9894106777737368,
+     "alpha": 0.997169744340507
+    }
+   }
+  }
+ }
+}

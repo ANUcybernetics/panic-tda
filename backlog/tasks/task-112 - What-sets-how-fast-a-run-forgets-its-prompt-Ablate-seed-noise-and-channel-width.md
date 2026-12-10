@@ -7,7 +7,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-09T05:02:07Z'
+updated_date: '2026-12-10T04:51:14Z'
 labels:
   - analysis
   - paper
@@ -76,4 +76,6 @@ WHAT THIS CHANGES. (1) The hypothesis in AC#1 for this arm should be restated: t
 2026-12-09 (Claude): the seed arm's premise is answered by the pilot recorded on TASK-113. Jitter is the captioner's response to small differences between images, of which a new seed is one source; re-encoding the same image is enough. A fixed seed removes about a fifth of it (one network). What a seed arm could still show is whether the waits change (tau0, alpha), and one cell detects only a ratio of 2.2 and 1.5 there (backlog/docs/waiting-model.md).
 
 FIXED-SEED PASSES, BOTH CAPTIONERS, 2026-12-09 (Claude; analysis/fixed_seed_check.json; backlog/docs/drift-and-memory.md, With the seed held fixed). This corrects the note above, which said a fixed seed removes about a fifth of the jitter: that holds for Gemma4 only. Flux2Klein + Moondream3, three prompts by two seeds, 150 states: all six runs are on a cycle within 26 states (periods 1, 1, 1, 2, 4, 4; 5 to 26 distinct captions), step 0.004 against 0.034-0.036 with a fresh seed, and the two seeds of a prompt end 0.19 apart and stay there. Flux2Klein + Gemma4: one of six runs cycles (from state 124, period 6), jitter 0.034-0.038 against 0.041-0.044. In both, another process and other batch mates give identical captions over 30 states. So with Moondream3 the seed is what keeps a run moving, and with Gemma4 the deterministic map moves without it.
+
+FIXED-SEED ARM, 2026-12-10 (Claude; backlog/docs/ablation-arms.md, With the seed held fixed). On Flux2Klein + Gemma4, 40 runs on fixed seeds beside a baseline of 40 on fresh seeds, 150 text states. The jitter does not fall (0.99, 0.92-1.06), which replaces the pilot's four fifths. One run in 40 reaches a cycle. Twins on different fixed seeds end 1.23 times as far apart (1.04-1.46) and memory is lower by 0.11; both intervals only just exclude no change, nine quantities are compared, and a plain rerun moved twin distance by 1.11, so it needs more runs before it is a finding. A shared seed does not bring different prompts together. So with Gemma4 a fixed seed makes the loop neither quieter nor more convergent.
 <!-- SECTION:NOTES:END -->

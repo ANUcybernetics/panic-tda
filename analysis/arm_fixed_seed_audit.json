@@ -1,0 +1,244 @@
+{
+  "experiment": "01a25c78",
+  "runs": 40,
+  "images": {
+    "images": 6000,
+    "decode_failures": 0,
+    "dimensions": {
+      "1024x1024": 6000
+    },
+    "modes": {
+      "RGB": 6000
+    },
+    "flat": {
+      "threshold_luma_std": 2.0,
+      "total": 0,
+      "runs": 0,
+      "by_kind": {},
+      "by_network": {},
+      "caption_does_not_ask_for_it": []
+    },
+    "low_detail": {
+      "rule": "an image under 5000 bytes; a run with 50 or more",
+      "images": 0,
+      "runs": 0,
+      "runs_ending_there": 0,
+      "by_run": []
+    },
+    "pure_black": {
+      "total": 0,
+      "runs": 0,
+      "by_network": {}
+    },
+    "first_flat_image_per_run": [],
+    "byte_identical": {
+      "groups": 1,
+      "images": 42,
+      "groups_that_are_not_flat": 1,
+      "groups_spanning_runs": 0
+    },
+    "by_model": [
+      {
+        "model": "Flux2Klein",
+        "images": 6000,
+        "luma_median": 124.67366027832031,
+        "dark_pct": 0.7000000000000001,
+        "flat_pct": 0.0,
+        "roughness_median": 4.740122556686401,
+        "roughness_p999": 18.625452041625977,
+        "roughness_max": 19.702373504638672,
+        "bytes_median": 56746.5
+      }
+    ],
+    "luma_and_saturation_by_hundred_steps": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "third": 0,
+        "luma": 117.13532159996032,
+        "saturation": 36.710520861625675
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "third": 1,
+        "luma": 121.0860848274231,
+        "saturation": 36.25615331602096
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "third": 2,
+        "luma": 123.053454205513,
+        "saturation": 34.582065467834475
+      }
+    ]
+  },
+  "captions": {
+    "captions": 6000,
+    "empty_placeholder": 0,
+    "by_model": [
+      {
+        "model": "Gemma4",
+        "captions": 6000,
+        "words_median": 220.0,
+        "words_p99": 308.0,
+        "words_max": 369,
+        "chars_max": 2336,
+        "chars_min": 521,
+        "unterminated": 0,
+        "looping": 0,
+        "special_tokens": 0,
+        "refusals": 0,
+        "with_non_latin_script": 1,
+        "with_ten_or_more_non_latin_characters": 0,
+        "addresses_the_user": 0,
+        "with_markdown_bold": 5854
+      }
+    ],
+    "unterminated_examples": [],
+    "longest": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25cdb-f23b-73d9-8564-758f48e39a4b",
+        "sn": 67,
+        "words": 353,
+        "text": "al beauty. It is a classic, breathtaking alpine vista, perfectly capturing the drama of mountain wilderness meeting the gentle beauty of a misty valley morning."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25d17-a5d9-7578-ba81-f07918ad6414",
+        "sn": 109,
+        "words": 350,
+        "text": "hat beautifully contrasts the dark, moss-draped silhouette of an old tree against the brilliant, reflective glow of the setting or rising sun over calm water.**"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25d89-7b19-7fac-89c4-a9be69b3847b",
+        "sn": 189,
+        "words": 352,
+        "text": " evokes feelings of awe, tranquility, and majesty. It is a classic, picturesque alpine vista, perfectly capturing the magic of a sunrise over a cloud inversion."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25dd0-d5c9-7509-9754-12c51d68d6e5",
+        "sn": 239,
+        "words": 358,
+        "text": "ic photograph that uses light, darkness, and perspective to create a powerful visual metaphor for moving toward a bright future despite the surrounding shadows."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25dea-9528-72e7-aedf-28539e64832a",
+        "sn": 257,
+        "words": 364,
+        "text": "hly stylized, high-contrast photograph that uses a glowing bokeh frame to focus the viewer's attention on a dramatic, sunlit path cutting through a dark forest."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25e0f-edca-7f1e-b23b-45eab05d79e0",
+        "sn": 283,
+        "words": 369,
+        "text": "the path ahead.\n\nIn summary, it is a highly stylized, high-contrast photograph that juxtaposes a dark, linear journey with a radiant, warm, and dreamlike frame."
+      }
+    ],
+    "looping": {
+      "rule": ">= 60 words and < 0.5 distinct 4-grams",
+      "total": 0,
+      "runs": 0,
+      "by_network": {},
+      "examples": []
+    },
+    "special_tokens": {},
+    "special_token_examples": [],
+    "refusal_examples": [],
+    "non_latin_examples": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25c7c-445e-7299-82ab-f8fd6b4d3be0",
+        "sn": 1,
+        "words": 263,
+        "text": "This is a photograph taken on a train platform, likely at a large, covered train station.\n\n**Setting and Atmosphere:**\nThe platform is expansive and features a high, arched, industrial-style roof structure supported by n"
+      }
+    ],
+    "same_caption_in_different_runs": {
+      "distinct_captions": 0,
+      "occurrences": 0,
+      "by_network": {},
+      "most_common": []
+    },
+    "first_caption_mentions_its_prompt": [
+      {
+        "prompt": "a city slowly turning into a forest",
+        "mentions": 8,
+        "does_not": 0
+      },
+      {
+        "prompt": "a man standing in a doorway",
+        "mentions": 8,
+        "does_not": 0
+      },
+      {
+        "prompt": "a red apple on a wooden table",
+        "mentions": 8,
+        "does_not": 0
+      },
+      {
+        "prompt": "a train station with travellers carrying colourful luggage",
+        "mentions": 8,
+        "does_not": 0
+      },
+      {
+        "prompt": "firefighters responding to a building fire",
+        "mentions": 8,
+        "does_not": 0
+      }
+    ]
+  },
+  "process": {
+    "steps": 300,
+    "steps_not_a_single_batch_of_40": [],
+    "invocations_started_before_their_input_completed": 0,
+    "step_seconds_by_model": [
+      {
+        "model": "Flux2Klein",
+        "median": 148.0,
+        "p99": 169.0,
+        "max": 172
+      },
+      {
+        "model": "Gemma4",
+        "median": 19.0,
+        "p99": 30.0,
+        "max": 33
+      }
+    ],
+    "stalled_steps": [],
+    "seeds": {
+      "images": 6000,
+      "missing": 0,
+      "min": 1258801341,
+      "max": 4230051651,
+      "values_used_more_than_once": 8,
+      "expected_repeats_for_32_bit_seeds": 0.004190951585769653,
+      "sixteenths_min_max": [
+        0,
+        1500
+      ]
+    }
+  },
+  "embeddings": {
+    "captions": 6000,
+    "without_embedding": 0,
+    "dimension": 256,
+    "non_finite_values": 0,
+    "zero_vectors": 0,
+    "norm_min": 0.9999998807907104,
+    "norm_max": 1.0000001192092896,
+    "identical_caption_pairs": 903,
+    "identical_caption_min_cosine": 0.9998641014099121
+  },
+  "log": {
+    "resumes": 0,
+    "tracebacks": 0,
+    "above_debug": [],
+    "retried_steps": [],
+    "allocator_warnings_by_date": {}
+  }
+}

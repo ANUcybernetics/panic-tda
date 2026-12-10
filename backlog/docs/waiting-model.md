@@ -191,12 +191,11 @@ designed, with a four-fold cut in caption length, are in `ablation-arms.md`:
 - **A fixed seed.** The pilot has answered this for Moondream3
   (`drift-and-memory.md`, "With the seed held fixed"): all six runs are on a
   cycle within 26 states, so a fixed-seed arm there has no waits to fit. With
-  Gemma4 five of six runs keep moving, with four-fifths of the jitter, a ratio
-  of 1.2 that is at the edge of what one cell can show. Six runs cannot say
-  whether Gemma4's waits change. One cell detects a ratio of 2.2 in `tau0` and
-  1.5 in `alpha`.
+  Gemma4 the arm has run (`ablation-arms.md`, "With the seed held fixed"): the
+  jitter is 0.99 of the baseline's, `tau0` 0.85 (0.46--1.58) and `alpha` 0.76
+  (0.59--0.99), and one run in 40 reaches a cycle.
 
-<!-- TODO(write-up): recheck the table against `analysis/arm_predictions.json` and the predictions against `analysis/waiting_model.json`; replace the predictions with results when TASK-113's arms have run -->
+<!-- TODO(write-up): recheck the table against `analysis/arm_predictions.json` and the predictions against `analysis/waiting_model.json`; replace the caption-length prediction with the result when the short-caption arm has run -->
 
 ## What is still open
 

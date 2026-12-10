@@ -25,12 +25,15 @@ be read, so the predictions made there can be checked:
   for a change of that size in length (`arm_predictions.json`);
 - which runs come back to a caption they have already had, when and with what
   period. A run with a fixed seed is a deterministic map, so a caption that
-  returns repeats from there on.
+  returns repeats from there on;
+- stranger distance at the end between runs that share a run number, which in
+  a fixed-seed arm is a shared seed.
 
     ./analysis/arms.py baseline=<export> "fixed seed"=<export> ...
 
-The first arm named is the baseline. It reads the predictions from
-analysis/arm_predictions.json.
+The first arm named is the baseline. An export that holds several networks
+gives one of them as `<export>@Flux2Klein + Gemma4`. It reads the predictions
+from analysis/arm_predictions.json.
 
 Results -> analysis/arms.json, summary to stdout.
 """
@@ -58,11 +61,15 @@ RESAMPLES = 200
 WORKERS = 24
 # states over which caption length is taken: after the first captions' transient
 LENGTH_FROM = 50
+SHUFFLES = 2000
 
 
-def load(export: pathlib.Path) -> tuple[str, np.ndarray, np.ndarray]:
+def load(source: str) -> tuple[str, np.ndarray, np.ndarray]:
     """An arm's network, embeddings and captions; an arm is one network."""
-    cells, _, captions = panel.load_cells(export)
+    export, _, wanted = source.partition("@")
+    cells, _, captions = panel.load_cells(pathlib.Path(export))
+    if wanted:
+        cells = {k: x for k, x in cells.items() if wm.name_of(k) == wanted}
     ((network, x),) = cells.items()
     assert x.shape[2] >= HORIZON, x.shape
     return wm.name_of(network), x[:, :, :HORIZON], captions[network][:, :, :HORIZON]
@@ -94,6 +101,44 @@ def returns(captions: np.ndarray) -> dict:
             float(v)
             for v in np.quantile([r["distinct_captions"] for r in runs], [0, 0.5, 1])
         ],
+    }
+
+
+def by_run_number(x: np.ndarray) -> dict:
+    """Stranger distance at the end, between runs with the same run number.
+
+    In a fixed-seed arm run number k of every prompt has the same seed, so two
+    such runs are strangers on one seed's map. Shuffling the run numbers within
+    each prompt says how low the figure falls by chance, and the baseline, where
+    a run number means nothing, is the control.
+    """
+    prompts, runs = x.shape[:2]
+    late = x[:, :, -sizing.END :]
+    d = 1.0 - np.einsum("pitd,qjtd->piqj", late, late) / sizing.END
+    upper = np.triu_indices(prompts, 1)
+
+    def matched(order: np.ndarray) -> float:
+        picked = d[np.arange(prompts)[:, None], order][
+            :, :, np.arange(prompts)[:, None], order
+        ]
+        return float(np.einsum("piqi->pq", picked)[upper].mean() / runs)
+
+    same = matched(np.tile(np.arange(runs), (prompts, 1)))
+    everything = float(d.sum(axis=(1, 3))[upper].mean() / runs**2)
+    rng = np.random.default_rng(SEED)
+    shuffled = np.array(
+        [
+            matched(np.array([rng.permutation(runs) for _ in range(prompts)]))
+            for _ in range(SHUFFLES)
+        ]
+    )
+    return {
+        "same_run_number": same,
+        "another_run_number": (everything * runs - same) / (runs - 1),
+        "shuffles": SHUFFLES,
+        "share_of_shuffles_at_or_below_the_same_run_number": float(
+            (shuffled <= same).mean()
+        ),
     }
 
 
@@ -136,7 +181,7 @@ def main() -> None:
     exports = dict(a.split("=", 1) for a in args.arms)
     assert len(exports) >= 2, "a baseline and at least one arm"
 
-    loaded = {name: load(pathlib.Path(path)) for name, path in exports.items()}
+    loaded = {name: load(path) for name, path in exports.items()}
     sizing.CELLS.update({name: x for name, (_, x, _) in loaded.items()})
     prompts, runs = next(iter(sizing.CELLS.values())).shape[:2]
     draws = np.random.default_rng(SEED).integers(0, runs, (RESAMPLES, prompts, runs))
@@ -158,7 +203,7 @@ def main() -> None:
     parameters = wm.MODELS[sizing.CHOSEN][0]
     arms: dict = {}
     for name in names:
-        network, _, captions = loaded[name]
+        network, x, captions = loaded[name]
         boots = [next(results) for _ in draws]
         observed = sizing.one((name, whole, HORIZON, points[name]))["plain"]
         numbers = {}
@@ -184,6 +229,7 @@ def main() -> None:
             "runs_per_prompt": runs,
             "caption_words": words(captions),
             "returns_to_a_caption": returns(captions),
+            "stranger_distance_at_the_end_by_run_number": by_run_number(x),
             "numbers": numbers,
         }
 

@@ -172,9 +172,11 @@ distinct captions, and half of them repeat a single caption from then on. Its
 two seeds of a prompt end 0.19 apart and stay there, where fresh-seed twins
 are 0.34 apart and separating. So with Moondream3 a new seed at each step is
 what keeps a run moving. With Gemma4 the map keeps moving without one: five
-of six runs never repeat a caption in 150 states, the jitter is four-fifths of
-its fresh-seed size, and the two seeds of a prompt separate at least as fast
-as fresh-seed twins do.
+of six runs never repeat a caption in 150 states, and the two seeds of a prompt
+separate at least as fast as fresh-seed twins do. In these six runs the jitter
+is four-fifths of its fresh-seed size. The arm of 40 runs beside a baseline of
+40 (`ablation-arms.md`) puts it at 0.99 (0.92--1.06), with one run in 40 on a
+cycle.
 
 The replays give a reason for the difference. A Moondream3 caption sometimes
 comes back unchanged from a slightly different image (7 of 40 after
@@ -182,7 +184,7 @@ re-encoding, 4 of 40 after a full stop), and a caption that reproduces itself
 through its own image is a cycle of period 1. A Gemma4 caption of 213 words
 came back unchanged from a changed image in none of 320 replays.
 
-This is two networks, six runs each, and one generator.
+The pilot is two networks, six runs each, and one generator.
 
 <!-- TODO(write-up): recheck against `analysis/jitter_source.json` and `analysis/fixed_seed_check.json` -->
 

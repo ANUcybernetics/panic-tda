@@ -160,9 +160,10 @@ Each has its JSON beside the script.
   jitter comes from").
 - **With the seed held fixed, a Moondream3 run stops and a Gemma4 run does
   not.** The loop is then a deterministic map. All six Moondream3 runs are on
-  a cycle within 26 states. Five of six Gemma4 runs never repeat a caption in
-  150 states and keep four-fifths of their jitter. Two networks, six runs
-  each (`drift-and-memory.md`, "With the seed held fixed").
+  a cycle within 26 states. With Gemma4, an arm of 40 fixed-seed runs keeps
+  all of its jitter (0.99 of a fresh-seed baseline's, 0.92--1.06) and one run
+  in 40 reaches a cycle in 150 states (`drift-and-memory.md`, "With the seed
+  held fixed"; `ablation-arms.md`).
 - **Twin distance is mostly the single pair.** At the end of a run it splits
   10% prompt, 7% network, 13% prompt-on-network and 70% the pair itself, which
   sizes any test of what about a prompt predicts memory (`prompt_pilot.py`).
@@ -288,7 +289,7 @@ variants' (TASK-101).
 | TASK-117 a model of the curves    | written up              | a trap model passes the out-of-sample test; three misses listed |
 | TASK-116 content of the captions  | open, sample annotated  | survival and endings written up; hand labels are next           |
 | TASK-118 embedder and judgement   | open, people's scores   | holds under BGE-M3 and a model judge, but for convergence       |
-| TASK-112, 113 seed and length     | open, arms designed     | three arms on Flux2Klein + Gemma4, about one GPU-day            |
+| TASK-112, 113 seed and length     | open, two arms run      | fixed seed: jitter unchanged; short captions still to run       |
 | TASK-114, 115 predictors          | open, design set        | 133 prompts by 3 runs on two networks, about 8 GPU-days         |
 | TASK-111 text-only and history    | deferred                | the arms that move toward Kong et al.'s design                  |
 

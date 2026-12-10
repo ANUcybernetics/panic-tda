@@ -2,14 +2,14 @@
 
 TASK-113, the data for TASK-112. Three experiments on Flux2Klein + Gemma4, each
 changing one thing from the long follow-up. Ben settled the design on
-2026-12-09 with Sungyeon away. The arms have not finished, so this note holds
-the design and what each arm is predicted to show.
+2026-12-09 with Sungyeon away. The baseline and the fixed-seed arm have run and
+the short-caption arm has not, so for that arm this note holds the prediction.
 
 | What | Script | Numbers |
 | --- | --- | --- |
 | which instruction shortens Gemma4's captions | `analysis/caption_instruction.py` | `analysis/caption_instruction.json` |
 | what one arm can detect, and the predictions | `analysis/arm_predictions.py` | `analysis/arm_predictions.json` |
-| each arm against the baseline | `analysis/arms.py` | `analysis/arms.json` (once the arms have run) |
+| each arm against the baseline | `analysis/arms.py` | `analysis/arms.json` |
 
 ## The design
 
@@ -77,7 +77,7 @@ and the baseline is the effect of the instruction, of which length is one part.
 
 <!-- TODO(write-up): check these figures against analysis/caption_instruction.json -->
 
-## What each arm is predicted to show
+## What the short-caption arm is predicted to show
 
 The model and its parameters (`jitter`, `V`, `Q`, `tau0`, `alpha`) are in
 `waiting-model.md`. The smallest ratio one arm detects against another, four
@@ -93,14 +93,70 @@ From Gemma4's medians that is jitter from 0.052 to 0.036, `tau0` from 9.5 to
 `tau0` and not the change in `alpha`. If the parameters stay where they are,
 the differences between captioners are not a matter of length.
 
-**A fixed seed.** In the pilot of six runs, five kept moving to 150 states with
-about four fifths of the fresh-seed jitter, and one reached a cycle. A ratio of
-1.2 in jitter is at the edge of what one arm shows. The arm adds the number of
-runs in 40 that reach a cycle, and whether the waits change: the model has no
-prediction for `tau0` and `alpha` under a fixed seed, and one arm detects a
-ratio of 2.2 and 1.5 in them.
+<!-- TODO(write-up): replace the prediction with the result from analysis/arms.json when the short-caption arm has run -->
 
-<!-- TODO(write-up): replace the predictions with results from analysis/arms.json when the arms have run -->
+## The data
+
+Each arm that has finished was exported and put through the audit the panel and
+the follow-up passed (`analysis/panel_audit.py`).
+
+| Arm | Experiment | Ran | Audit |
+| --- | --- | --- | --- |
+| baseline | `01a25ac9` | 9--10 December, 7.9 hours | `analysis/arm_baseline_audit.json` |
+| fixed seed | `01a25c78` | 10 December, 7.9 hours | `analysis/arm_fixed_seed_audit.json` |
+
+In both, all 6,000 images decode, no caption is empty, cut off or looping, no
+step was split by a restart and no embedding is missing. The fixed-seed arm
+uses 8 seeds, as designed, and holds one pair of byte-identical images, from
+the run that reaches a cycle.
+
+## A rerun of the follow-up
+
+The baseline repeats what the follow-up ran in October on this network. Over
+the first 150 states, October's runs over the baseline give a jitter ratio of
+1.07 (0.9996--1.14), twin distance at the end 1.11 (0.90--1.36) and a memory
+difference of -0.05 (-0.17 to 0.07). No quantity's interval excludes no change.
+That is also the size of difference two arms of 40 runs show when nothing
+differs between them.
+
+## With the seed held fixed
+
+`analysis/arms.py`, the fixed-seed arm over the baseline, with 95% intervals
+from resampling each arm's runs within prompt:
+
+| Quantity | Baseline | Fixed seed | Ratio |
+| --- | --- | --- | --- |
+| jitter | 0.049 | 0.048 | 0.99 (0.92--1.06) |
+| `V` | 0.22 | 0.30 | 1.35 (0.99--1.84) |
+| `Q` | 0.46 | 0.47 | 1.02 (0.68--1.55) |
+| `tau0` | 5.0 | 4.2 | 0.85 (0.46--1.58) |
+| `alpha` | 0.54 | 0.41 | 0.76 (0.59--0.99) |
+| twin distance at the end | 0.33 | 0.41 | 1.23 (1.04--1.46) |
+| stranger distance at the end | 0.58 | 0.60 | 1.04 (0.99--1.10) |
+| displacement at a lag of 50, less the jitter | 0.10 | 0.08 | 0.84 (0.60--1.17) |
+| memory at the end | 0.46 | 0.35 | -0.11 (-0.22 to -0.002), a difference |
+
+- **The jitter does not fall.** With Gemma4, a run on one seed moves as much
+  from one caption to the next as a run on fresh seeds. The pilot's six runs
+  had suggested four fifths.
+- **One run in 40 reaches a cycle**, a caption that repeats from state 108. The
+  other 39 give 150 different captions.
+- **Twins end further apart.** Two runs of a prompt, each on its own fixed
+  seed, end 1.23 times as far apart as two fresh-seed runs, and memory is lower
+  by 0.11. Both intervals only just exclude no change, nine quantities are
+  compared, and the rerun above moved twin distance by 1.11 with nothing
+  changed, so this needs more runs before it is a finding.
+- **A shared seed does not bring prompts together.** Runs of different prompts
+  on the same seed end 0.609 apart, and on different seeds 0.604. Of 2,000
+  shuffles of the seeds within prompts, 81% give a figure at or below 0.609.
+
+A fixed seed therefore does not make this network's loop quieter or more
+convergent over 150 states. With Gemma4 the seed is not where the jitter comes
+from, which agrees with the jitter-source pilot (`drift-and-memory.md`, "Where
+the jitter comes from"): a full stop added to or taken off a caption moves the
+next caption by 1.08 of a jitter, and a new seed by 1.21.
+
+<!-- TODO(write-up): check these figures against analysis/arms.json and the two audit files -->
 
 ## Left out
 

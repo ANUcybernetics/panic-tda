@@ -1,0 +1,236 @@
+{
+  "experiment": "01a25ac9",
+  "runs": 40,
+  "images": {
+    "images": 6000,
+    "decode_failures": 0,
+    "dimensions": {
+      "1024x1024": 6000
+    },
+    "modes": {
+      "RGB": 6000
+    },
+    "flat": {
+      "threshold_luma_std": 2.0,
+      "total": 0,
+      "runs": 0,
+      "by_kind": {},
+      "by_network": {},
+      "caption_does_not_ask_for_it": []
+    },
+    "low_detail": {
+      "rule": "an image under 5000 bytes; a run with 50 or more",
+      "images": 10,
+      "runs": 0,
+      "runs_ending_there": 0,
+      "by_run": []
+    },
+    "pure_black": {
+      "total": 0,
+      "runs": 0,
+      "by_network": {}
+    },
+    "first_flat_image_per_run": [],
+    "byte_identical": {
+      "groups": 0,
+      "images": 0,
+      "groups_that_are_not_flat": 0,
+      "groups_spanning_runs": 0
+    },
+    "by_model": [
+      {
+        "model": "Flux2Klein",
+        "images": 6000,
+        "luma_median": 131.5934829711914,
+        "dark_pct": 0.1,
+        "flat_pct": 0.0,
+        "roughness_median": 3.693217635154724,
+        "roughness_p999": 18.707801818847656,
+        "roughness_max": 21.540924072265625,
+        "bytes_median": 45089.0
+      }
+    ],
+    "luma_and_saturation_by_hundred_steps": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "third": 0,
+        "luma": 125.67849771022797,
+        "saturation": 37.51095406770706
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "third": 1,
+        "luma": 127.33113007736206,
+        "saturation": 34.980595728874206
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "third": 2,
+        "luma": 128.11908890151977,
+        "saturation": 39.844476921081544
+      }
+    ]
+  },
+  "captions": {
+    "captions": 6000,
+    "empty_placeholder": 0,
+    "by_model": [
+      {
+        "model": "Gemma4",
+        "captions": 6000,
+        "words_median": 213.0,
+        "words_p99": 314.0,
+        "words_max": 368,
+        "chars_max": 2507,
+        "chars_min": 301,
+        "unterminated": 0,
+        "looping": 0,
+        "special_tokens": 0,
+        "refusals": 0,
+        "with_non_latin_script": 0,
+        "with_ten_or_more_non_latin_characters": 0,
+        "addresses_the_user": 0,
+        "with_markdown_bold": 5870
+      }
+    ],
+    "unterminated_examples": [],
+    "longest": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25bb8-a057-776a-b4e4-39947d2b38d5",
+        "sn": 167,
+        "words": 355,
+        "text": "ks leading through a misty, autumnal forest toward a radiant, glowing infinity symbol, suggesting themes of endless journey, destiny, or infinite possibility.**"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25bc1-418f-75c2-b51d-81d497275f8f",
+        "sn": 173,
+        "words": 368,
+        "text": "reathtaking scale and intricate engineering of a grand, historic glass-and-iron hall, characterized by its soaring vaulted ceiling and symmetrical colonnades.**"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25be3-ab0c-70b8-a453-1dde62f01e47",
+        "sn": 197,
+        "words": 368,
+        "text": "ustrial grandeur, utilizing strong linear perspective and dramatic chiaroscuro (light and shadow) to capture the majesty of a vast, historic, glass-roofed hall."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25be3-ab10-7ed3-bde3-ef0d6aa16a9d",
+        "sn": 197,
+        "words": 362,
+        "text": ".\n\n**In summary, the image is a visually arresting blend of nature and digital abstraction\u2014a foggy, autumnal path leading toward a glowing symbol of infinity.**"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25bec-4a96-7535-82d3-f7e1577d0310",
+        "sn": 203,
+        "words": 362,
+        "text": "f nature and symbolism: a foggy, autumnal forest avenue bisected by railroad tracks, leading toward a luminous, glowing infinity symbol suspended in the mist.**"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25c0b-c723-7c82-802f-1f3e48715399",
+        "sn": 225,
+        "words": 365,
+        "text": "d symbolism: a lonely, misty forest path leading toward a radiant, glowing infinity symbol, suggesting a journey toward endlessness or a profound realization.**"
+      }
+    ],
+    "looping": {
+      "rule": ">= 60 words and < 0.5 distinct 4-grams",
+      "total": 0,
+      "runs": 0,
+      "by_network": {},
+      "examples": []
+    },
+    "special_tokens": {},
+    "special_token_examples": [],
+    "refusal_examples": [],
+    "non_latin_examples": [],
+    "same_caption_in_different_runs": {
+      "distinct_captions": 0,
+      "occurrences": 0,
+      "by_network": {},
+      "most_common": []
+    },
+    "first_caption_mentions_its_prompt": [
+      {
+        "prompt": "a city slowly turning into a forest",
+        "mentions": 8,
+        "does_not": 0
+      },
+      {
+        "prompt": "a man standing in a doorway",
+        "mentions": 7,
+        "does_not": 1
+      },
+      {
+        "prompt": "a red apple on a wooden table",
+        "mentions": 8,
+        "does_not": 0
+      },
+      {
+        "prompt": "a train station with travellers carrying colourful luggage",
+        "mentions": 8,
+        "does_not": 0
+      },
+      {
+        "prompt": "firefighters responding to a building fire",
+        "mentions": 8,
+        "does_not": 0
+      }
+    ]
+  },
+  "process": {
+    "steps": 300,
+    "steps_not_a_single_batch_of_40": [],
+    "invocations_started_before_their_input_completed": 0,
+    "step_seconds_by_model": [
+      {
+        "model": "Flux2Klein",
+        "median": 148.0,
+        "p99": 151.0,
+        "max": 151
+      },
+      {
+        "model": "Gemma4",
+        "median": 19.0,
+        "p99": 24.0,
+        "max": 31
+      }
+    ],
+    "stalled_steps": [],
+    "seeds": {
+      "images": 6000,
+      "missing": 0,
+      "min": 234191,
+      "max": 4294745952,
+      "values_used_more_than_once": 0,
+      "expected_repeats_for_32_bit_seeds": 0.004190951585769653,
+      "sixteenths_min_max": [
+        340,
+        413
+      ]
+    }
+  },
+  "embeddings": {
+    "captions": 6000,
+    "without_embedding": 0,
+    "dimension": 256,
+    "non_finite_values": 0,
+    "zero_vectors": 0,
+    "norm_min": 0.9999998807907104,
+    "norm_max": 1.0000001192092896,
+    "identical_caption_pairs": 0,
+    "identical_caption_min_cosine": 1.0
+  },
+  "log": {
+    "resumes": 0,
+    "tracebacks": 0,
+    "above_debug": [],
+    "retried_steps": [],
+    "allocator_warnings_by_date": {}
+  }
+}
