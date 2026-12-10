@@ -295,7 +295,7 @@ variants' (TASK-101).
 | TASK-117 a model of the curves    | written up              | a trap model passes the out-of-sample test; three misses listed |
 | TASK-116 content of the captions  | open, sample annotated  | survival and endings written up; hand labels are next           |
 | TASK-118 embedder and judgement   | open, people's scores   | holds under BGE-M3 and a model judge, but for convergence       |
-| TASK-112, 113 seed and length     | arms run and read       | neither a fixed seed nor a quarter of the words moves jitter    |
+| TASK-112, 113 seed and length     | closed                  | neither a fixed seed nor a quarter of the words moves jitter    |
 | TASK-114, 115 predictors          | open, dataset running   | 133 prompts by 3 runs on two networks, about 8 GPU-days         |
 | TASK-111 text-only and history    | deferred                | the arms that move toward Kong et al.'s design                  |
 

@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-10T12:31:20Z'
+updated_date: '2026-12-10T19:51:47Z'
 labels:
   - analysis
   - paper
@@ -55,7 +55,7 @@ PILOT ON DATA WE HAVE. The panel's 20 prompts and the follow-up's 5 are too few 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 A pilot on the panel's 20 prompts and the follow-up's 5 reports twin distance and distance to the other prompts against each candidate predictor, chooses the predictors worth varying, and says from the follow-up's 28 pairs per prompt and network how many runs per prompt TASK-115 needs to tell the predictors apart, with how stable each prompt's memory is between the panel and the follow-up reported alongside
-- [ ] #2 Predictors and the model to fit are stated before TASK-115's data are read
+- [x] #2 Predictors and the model to fit are stated before TASK-115's data are read
 - [ ] #3 On TASK-115's data, twin distance less the noise and distance to the other prompts are modelled against the predictors with network as a factor, with held-out prompts to check the fit predicts
 - [ ] #4 A write-up in backlog/docs/ says which properties predict how much of a prompt is kept over the first 150 text states, how well, and whether typicality supports the iterated-learning reading
 <!-- AC:END -->
@@ -78,4 +78,6 @@ PROMPT SET FOR TASK-115, 2026-12-09 (Claude; backlog/docs/many-prompt-dataset.md
 PROMPT SET REDRAWN, 2026-12-09 (Claude; backlog/docs/many-prompt-dataset.md, which replaces the figures in the note above). Networks: Flux2Klein with Gemma4 and with Moondream3. Concreteness and the typicality proxy correlate at -0.05 in the 133 prompts. Typicality is more the captioner's than the generator's (Spearman 0.59 between networks sharing a captioner, 0.39 sharing a generator, 0.20 sharing neither). Left for this task, in the note: the typicality measure (take where runs end from the panel, so the predictor is independent of the outcome); hand ratings for the 11 prompts rated 3.0-3.5; 13 of the 15 prompts below 3.0 are single words, so concreteness below 3.0 is estimated among short prompts; report twin distance at the first caption beside the end; complexity from length and PartiPrompts' challenge labels.
 
 ANALYSIS SET BEFORE THE DATA, 2026-12-10 (Claude; backlog/docs/prompt-predictors.md, analysis/prompt_predictors.py). Committed while TASK-115's dataset (01a25fc0) was being generated and before any of it was read. Outcomes: spread (twin distance) and position (distance to the other prompts) over states 130-149, standardised within network; memory reported, not modelled. Predictors: concreteness (word norms as stored with the prompt set), atypicality (the prompt set's stored distance, from a caption outside the dataset), log words. One least-squares fit per outcome over both networks' rows, intervals from resampling prompts, p values from shuffling, five-fold held-out fit by prompt. The hypothesis is one contrast: the size of atypicality's coefficient on spread less concreteness's. The note states what counts for and against, the five refits used as checks, and what is looked at without a test. Dry run on the panel's 20 prompts and a planted effect on made-up data both pass. AC#2 is left unticked for Sungyeon and Ben: the plan is theirs to amend until the export is read.
+
+PLAN ACCEPTED, 2026-12-11. Ben accepted backlog/docs/prompt-predictors.md as written, with one addition: the 11 prompts rated 3.0-3.5 by the word norms are to be rated by hand before the export is read, and the hand ratings replace the norms for those prompts in the model.
 <!-- SECTION:NOTES:END -->

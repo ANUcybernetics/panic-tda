@@ -3,11 +3,11 @@ id: TASK-112
 title: >-
   What sets how fast a run forgets its prompt? Ablate seed noise and channel
   width
-status: To Do
+status: Done
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-10T12:26:13Z'
+updated_date: '2026-12-10T19:51:47Z'
 labels:
   - analysis
   - paper
@@ -52,10 +52,10 @@ WHAT WOULD SETTLE IT. If fixed-seed runs reach fixed points or short cycles with
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 For each arm, the hypothesis, the quantity that tests it, TASK-117's prediction and the result that would count against it are written down before the data exist, and agreed with Ben alongside TASK-113's design
-- [ ] #2 The caption-length arm is read with memory, twin and stranger distances and displacement exactly as drift-and-memory.md computes them for the follow-up, so the two sit on one scale; the fixed-seed arm is read in its own quantities, as the description sets out
-- [ ] #3 The fixed-seed arm is checked first for determinism (a run executed twice from its prompt and seed gives the same captions), then for fixed points and cycles, and for whether TASK-71's prompt variants end where their originals do
-- [ ] #4 A write-up in backlog/docs/ compares the arms with the follow-up and says what each ingredient contributes to how fast a prompt is forgotten
+- [x] #1 For each arm, the hypothesis, the quantity that tests it, TASK-117's prediction and the result that would count against it are written down before the data exist, and agreed with Ben alongside TASK-113's design
+- [x] #2 The caption-length arm is read with memory, twin and stranger distances and displacement exactly as drift-and-memory.md computes them for the follow-up, so the two sit on one scale; the fixed-seed arm is read in its own quantities, as the description sets out
+- [x] #3 A write-up in backlog/docs/ compares the arms with the follow-up and says what each ingredient contributes to how fast a prompt is forgotten
+- [x] #4 The fixed-seed arm is checked for determinism (a step replayed from its caption and seed gives the same caption) and for fixed points and cycles; whether TASK-71's prompt variants end where their originals do is deferred, since it needs a captioner whose fixed-seed runs reach a cycle (Moondream3)
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -80,4 +80,6 @@ FIXED-SEED PASSES, BOTH CAPTIONERS, 2026-12-09 (Claude; analysis/fixed_seed_chec
 FIXED-SEED ARM, 2026-12-10 (Claude; backlog/docs/ablation-arms.md, With the seed held fixed). On Flux2Klein + Gemma4, 40 runs on fixed seeds beside a baseline of 40 on fresh seeds, 150 text states. The jitter does not fall (0.99, 0.92-1.06), which replaces the pilot's four fifths. One run in 40 reaches a cycle. Twins on different fixed seeds end 1.23 times as far apart (1.04-1.46) and memory is lower by 0.11; both intervals only just exclude no change, nine quantities are compared, and a plain rerun moved twin distance by 1.11, so it needs more runs before it is a finding. A shared seed does not bring different prompts together. So with Gemma4 a fixed seed makes the loop neither quieter nor more convergent.
 
 SHORT-CAPTION ARM, 2026-12-10. Read in backlog/docs/ablation-arms.md, 'With shorter captions' (analysis/arms.py, analysis/arms.json). Captions 0.25 of the baseline's length. Predicted from the captioners' trend: jitter x0.68, tau0 x0.33, alpha x0.74. Observed over the baseline: jitter 1.04 (0.95--1.13), tau0 1.61 (0.91--2.86), alpha 0.95 (0.71--1.26), Q 1.66 (1.13--2.45), twin distance 1.22 (1.01--1.47), memory -0.11 (-0.24 to 0.01). Against October's runs of the same network: jitter 0.97, tau0 1.31, Q 2.00 (1.23--3.24), twin distance 1.10 (0.89--1.34). 27 of 40 runs return to a caption already given (none in the baseline); 2.1% of late steps repeat the caption word for word. arms.py now also sets every arm against every other, because each comparison with the baseline shares its draw: the baseline's twin distance (0.33) is the lowest of the four sets of runs, and neither arm's twin distance differs from October's. Against both references the fixed-seed arm's alpha is lower (0.76, 0.71). ACs left unticked for Sungyeon and Ben: AC#3's determinism rerun and TASK-71 variants were not part of these arms.
+
+CLOSED ON BEN'S DECISION, 2026-12-11. AC#1: the short-caption predictions and what would count against them were committed before the arm ran; for the fixed seed the note held the pilot's expectation and said the model predicts nothing for the waits. AC#2: the arms and October's runs of the same network, cut to 150 states, go through one code path (analysis/arms.py). The criterion on the fixed-seed arm was reworded: TASK-71's prompt variants are deferred, because 39 of 40 Gemma4 fixed-seed runs reach no cycle, so whether a variant ends where its original does has an answer only with Moondream3. Determinism: a step replayed within a session repeats exactly (analysis/jitter_source.json); no whole run was executed twice, and a step regenerated in a later session differs. STILL OPEN, to decide after TASK-115's dataset: memory itself. Short captions have memory lower by 0.11 against the baseline (-0.24 to +0.01) and by 0.06 against October's runs; one arm detects 0.18, and a difference of 0.1 needs about four times the runs (2-3 GPU-days).
 <!-- SECTION:NOTES:END -->

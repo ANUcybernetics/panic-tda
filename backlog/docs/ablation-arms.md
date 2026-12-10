@@ -212,8 +212,15 @@ the jitter. It runs to 150 states and says nothing about later ones.
 
 ## Left out
 
-- **Nearby prompts.** TASK-112 AC#3 asks for a fixed-seed arm crossed with
-  TASK-71's variants of some prompts. The arm here uses the follow-up's five
-  prompts only.
+- **Nearby prompts.** TASK-112 asked whether a prompt and TASK-71's variants
+  of it end at the same fixed point under one seed. With Gemma4 the question
+  has no answer, because 39 of 40 fixed-seed runs reach no cycle. It needs a
+  fixed-seed arm with Moondream3, whose pilot runs all reach one within 26
+  states. Ben deferred it on 2026-12-11.
+- **Memory itself.** One arm detects a difference in memory of 0.18, and both
+  arms sit 0.11 below the baseline and 0.06 below October's runs. A difference
+  of 0.1 needs about four times the runs. Whether to run them is to be decided
+  once the many-prompt dataset is in, which sets a long captioner against a
+  short one on 133 prompts.
 - **A middle length.** "In about 100 words" halves the captions. The four-fold
   cut moves neither the jitter nor `tau0`, so a halving has no effect to trace.

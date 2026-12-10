@@ -45,9 +45,14 @@ predicts. Beside it, the share that is noise in a mean over three runs' pairs
 (from the follow-up's pairs, `prompt_pilot.json`), which bounds what any
 property of the prompt can predict.
 
+The word ratings undersell concrete things with an abstract word in their name
+(a power drill is 3.2), so the prompts they rate 3.0 to 3.5 take a rating made
+by hand, of the prompt as a whole on the same scale, from
+analysis/prompt_set/hand_ratings.json.
+
 Checks on the fit, each a refit of the model: atypicality from the dataset's
-own first captions; without the prompts rated 3.0 to 3.5, whose word ratings
-undersell them; without one-word prompts; without the panel's 20 prompts; and
+own first captions; without the prompts rated by hand, and with the norms'
+ratings for them; without one-word prompts; without the panel's 20 prompts; and
 on ranks. Looked at and not tested: a slope for each network, twin distance at
 the first caption as an outcome and as a fourth predictor, and the outcomes by
 PartiPrompts category.
@@ -79,6 +84,7 @@ HERE = pathlib.Path(__file__).parent
 OUT = pathlib.Path(__file__).with_suffix(".json")
 CHOSEN = HERE / "prompt_set" / "chosen.json"
 PILOT = HERE / "prompt_pilot.json"
+HAND = HERE / "prompt_set" / "hand_ratings.json"
 PANEL = HERE.parent / "01a09e21_parquet"
 
 NETWORKS = (("Flux2Klein", "Gemma4"), ("Flux2Klein", "Moondream3"))
@@ -262,7 +268,14 @@ def main() -> None:
     jitter = np.array([m["jitter"].mean() for m in per_network])[:, None]
     memory = (outcome["position"] - outcome["spread"]) / (outcome["position"] - jitter)
 
-    concreteness = np.array([rows[p]["concreteness"] for p in prompts])
+    by_norms = np.array([rows[p]["concreteness"] for p in prompts])
+    by_hand = (by_norms >= BAND[0]) & (by_norms < BAND[1])
+    assert HAND.exists(), f"rate the prompts the norms put in {BAND} first: {HAND}"
+    hand = json.loads(HAND.read_text())["ratings"]
+    concreteness = np.array(
+        [hand[p] if rated else v for p, v, rated in zip(prompts, by_norms, by_hand)],
+        dtype=float,
+    )
     words = np.array([rows[p]["words"] for p in prompts])
     stored = np.stack(
         [
@@ -296,9 +309,7 @@ def main() -> None:
 
     everything = np.ones(len(prompts), dtype=bool)
     subsets = {
-        f"without the prompts rated {BAND[0]} to {BAND[1]}": ~(
-            (concreteness >= BAND[0]) & (concreteness < BAND[1])
-        ),
+        "without the prompts rated by hand": ~by_hand,
         "without one-word prompts": words > 1,
         "without the panel's prompts": np.array(
             [rows[p]["source"] != "panel" for p in prompts]
@@ -370,6 +381,11 @@ def main() -> None:
                     for label, keep in subsets.items()
                     if keep.sum() > len(PREDICTORS) + 1
                 },
+                "with the norms' ratings for the prompts rated by hand": fitted(
+                    columns(PREDICTORS, everything, concreteness=by_norms * both),
+                    scaled,
+                    PREDICTORS,
+                ),
                 "on ranks": fitted(
                     columns(PREDICTORS, everything, ranked=True),
                     standard(y, ranked=True),
@@ -424,6 +440,8 @@ def main() -> None:
             "prompt": p,
             "category": rows[p]["category"],
             "concreteness": float(concreteness[i]),
+            "concreteness by the norms": float(by_norms[i]),
+            "rated by hand": bool(by_hand[i]),
             "words": int(words[i]),
             **{
                 panel.short(n): {
