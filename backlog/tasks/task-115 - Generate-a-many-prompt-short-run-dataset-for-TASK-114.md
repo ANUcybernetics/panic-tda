@@ -4,7 +4,7 @@ title: Generate a many-prompt short-run dataset for TASK-114
 status: In Progress
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-11T05:25:26Z'
+updated_date: '2026-12-11T05:48:36Z'
 labels:
   - experiment
   - gpu
@@ -75,4 +75,6 @@ WHAT CHANGED. (1) The second network is Flux2Klein + Moondream3 in place of ZIma
 A FINDING. Typicality belongs more to the captioner than the generator: over the candidates, two networks that share a captioner rank it at Spearman 0.59, two that share a generator at 0.39, two that share neither at 0.20.
 
 LAUNCHED, 2026-12-10 22:39 (Claude). Experiment 01a25fc0 under panic-experiment@many_prompts_2x133_300; at 14:00 on 2026-12-11 it had written 25,935 of 239,400 invocations with no restarts. The implementation plan says how to check it and what to do when it finishes.
+
+RESTART, 2026-12-11 (Claude). The service was stopped at 16:08 with 29,526 invocations written, for a reboot of weddle. It resumed by itself after boots at 16:20 and 16:22, and wrote its next batch of 399 at 16:48 with no errors in the log. About 40 minutes of GPU time were lost.
 <!-- SECTION:NOTES:END -->
