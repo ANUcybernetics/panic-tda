@@ -4,7 +4,7 @@ title: Generate a many-prompt short-run dataset for TASK-114
 status: In Progress
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-11T03:42:40Z'
+updated_date: '2026-12-11T05:25:26Z'
 labels:
   - experiment
   - gpu
@@ -42,7 +42,7 @@ Open choices, to settle with Sungyeon before GPU time: number of prompts and run
 <!-- SECTION:PLAN:BEGIN -->
 STATE ON 2026-12-11. Experiment 01a25fc0-64f5-78d1-b08b-ec83c0e447a8 (config/many_prompts_2x133_300.json) has been running since 22:39 on 2026-12-10 as the user service panic-experiment@many_prompts_2x133_300. The unit is enabled, so after a reboot it resumes by itself (bin/long-run's header). The Flux2Klein + Gemma4 cell runs first, at about 14 minutes per step for 300 steps, and is due late on 13 December; it is embedded, and then Flux2Klein + Moondream3 runs. The whole run is due between 16 and 18 December.
 
-1. Check the run: `systemctl --user is-active 'panic-experiment@many_prompts_2x133_300'`, `nvidia-smi`, and logs/long-run.many_prompts_2x133_300.log. The log holds every SQL statement with its image bytes, so never print it unfiltered. Progress is `grep -ac '^[0-9:.]* \[debug\] QUERY OK source="invocations"' <log>` out of 239,400. Writes arrive in batches of 399, up to 25 minutes apart on caption steps. Restarts show with `grep -a 'resuming\|retrying' <log> | cut -c1-160`. While it runs, AGENTS.md's rules for a live run apply.
+1. Check the run: `systemctl --user is-active 'panic-experiment@many_prompts_2x133_300'`, `nvidia-smi`, and logs/long-run.many_prompts_2x133_300.log. The log holds every SQL statement with its image bytes, so never print it unfiltered. Progress is `grep -ac 'INSERT INTO "invocations"' <log>` out of 239,400 (each resume also logs 399 reads of `invocations`, so count the inserts). Writes arrive in batches of 399, up to 25 minutes apart on caption steps. Restarts show with `grep -a 'resuming\|retrying' <log> | cut -c1-160`. While it runs, AGENTS.md's rules for a live run apply.
 2. If it has stopped without finishing, diagnose from the filtered log and `journalctl --user -u 'panic-experiment@many_prompts_2x133_300'`, and report to Ben before changing anything.
 3. The run has finished when the log ends with `experiment 01a25fc0-64f5-78d1-b08b-ec83c0e447a8 completed`. (output/arm_chain.log gets its "CHAIN DONE" line only if the machine was never rebooted.) Then `systemctl --user disable 'panic-experiment@many_prompts_2x133_300'`.
 4. Export: `mise exec -- mix experiment.export_data 01a25fc0 --output 01a25fc0_parquet 2>&1 | grep "rows\|Done"`.
