@@ -152,6 +152,9 @@ off the GPU. A restart resumes on whatever code is on disk, and editing an `.ex`
 file recompiles the dev build at once through the format hook. `mix test` is
 safe: it has its own build and database.
 
+Run logs (`logs/long-run.*.log`) and `mix` output hold every SQL statement with
+its image bytes: filter them (`grep`, `cut -c1-200`), never print them whole.
+
 Before a run longer than any before it, rehearse the stages that follow a cell
 at that length (`test/long_run_rehearsal_test.exs`). They first meet a run's
 full length when its cell finishes, days into the GPU time.

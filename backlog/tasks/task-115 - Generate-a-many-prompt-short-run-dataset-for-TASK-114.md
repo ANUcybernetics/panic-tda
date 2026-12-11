@@ -1,10 +1,10 @@
 ---
 id: TASK-115
 title: Generate a many-prompt short-run dataset for TASK-114
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-09T12:21:48Z'
+updated_date: '2026-12-11T03:42:40Z'
 labels:
   - experiment
   - gpu
@@ -37,6 +37,20 @@ Open choices, to settle with Sungyeon before GPU time: number of prompts and run
 - [ ] #2 The run completes, is exported, and passes the panel's audit
 <!-- AC:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+STATE ON 2026-12-11. Experiment 01a25fc0-64f5-78d1-b08b-ec83c0e447a8 (config/many_prompts_2x133_300.json) has been running since 22:39 on 2026-12-10 as the user service panic-experiment@many_prompts_2x133_300. The unit is enabled, so after a reboot it resumes by itself (bin/long-run's header). The Flux2Klein + Gemma4 cell runs first, at about 14 minutes per step for 300 steps, and is due late on 13 December; it is embedded, and then Flux2Klein + Moondream3 runs. The whole run is due between 16 and 18 December.
+
+1. Check the run: `systemctl --user is-active 'panic-experiment@many_prompts_2x133_300'`, `nvidia-smi`, and logs/long-run.many_prompts_2x133_300.log. The log holds every SQL statement with its image bytes, so never print it unfiltered. Progress is `grep -ac '^[0-9:.]* \[debug\] QUERY OK source="invocations"' <log>` out of 239,400. Writes arrive in batches of 399, up to 25 minutes apart on caption steps. Restarts show with `grep -a 'resuming\|retrying' <log> | cut -c1-160`. While it runs, AGENTS.md's rules for a live run apply.
+2. If it has stopped without finishing, diagnose from the filtered log and `journalctl --user -u 'panic-experiment@many_prompts_2x133_300'`, and report to Ben before changing anything.
+3. The run has finished when the log ends with `experiment 01a25fc0-64f5-78d1-b08b-ec83c0e447a8 completed`. (output/arm_chain.log gets its "CHAIN DONE" line only if the machine was never rebooted.) Then `systemctl --user disable 'panic-experiment@many_prompts_2x133_300'`.
+4. Export: `mise exec -- mix experiment.export_data 01a25fc0 --output 01a25fc0_parquet 2>&1 | grep "rows\|Done"`.
+5. Audit, for AC#2: `./analysis/panel_audit.py 01a25fc0 --cache 01a25fc0_parquet --log logs/long-run.many_prompts_2x133_300.log --out analysis/many_prompts_audit.json`. List any failed, empty or looping runs; backlog/docs/prompt-predictors.md ("Which runs are read") says what happens to their prompts.
+6. In backlog/docs/many-prompt-dataset.md, replace the status line (it says the dataset is being generated) with the run's dates, wall time, restarts and the audit's result, quoted from the audit JSON. Tick AC#2 and close this task. `uvx ruff check analysis`, then commit and push.
+7. Carry on with TASK-114's plan.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -59,4 +73,6 @@ DESIGN SET, 2026-12-09 (Claude; backlog/docs/many-prompt-dataset.md). This repla
 WHAT CHANGED. (1) The second network is Flux2Klein + Moondream3 in place of ZImageTurbo + Moondream3: with the generator shared, a difference between the two networks is the captioner's, and the cost falls to 3.3 + 4.5 = 7.8 GPU-days. (2) The word ratings cannot score a name, so the 169 candidates that name a place, work, brand or person are left out; two-word expressions the norms rate as one are rated as one; grammar words are dropped from the rating. 1,055 candidates are left. (3) The set is redrawn: concreteness and typicality correlate at -0.05 (-0.07 and -0.03 on each network; -0.51 in the panel's 20), 26 prompts are rated below 3.5 and 15 below 3.0.
 
 A FINDING. Typicality belongs more to the captioner than the generator: over the candidates, two networks that share a captioner rank it at Spearman 0.59, two that share a generator at 0.39, two that share neither at 0.20.
+
+LAUNCHED, 2026-12-10 22:39 (Claude). Experiment 01a25fc0 under panic-experiment@many_prompts_2x133_300; at 14:00 on 2026-12-11 it had written 25,935 of 239,400 invocations with no restarts. The implementation plan says how to check it and what to do when it finishes.
 <!-- SECTION:NOTES:END -->

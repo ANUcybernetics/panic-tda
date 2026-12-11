@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-10T19:51:47Z'
+updated_date: '2026-12-11T03:42:40Z'
 labels:
   - analysis
   - paper
@@ -59,6 +59,26 @@ PILOT ON DATA WE HAVE. The panel's 20 prompts and the follow-up's 5 are too few 
 - [ ] #3 On TASK-115's data, twin distance less the noise and distance to the other prompts are modelled against the predictors with network as a factor, with held-out prompts to check the fit predicts
 - [ ] #4 A write-up in backlog/docs/ says which properties predict how much of a prompt is kept over the first 150 text states, how well, and whether typicality supports the iterated-learning reading
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+The analysis was set before the data. backlog/docs/prompt-predictors.md is the specification and analysis/prompt_predictors.py implements it. After the dataset has been read, do not change the model, predictors, outcomes, window or decision rules; anything further goes under the note's "Looked at and not tested".
+
+BEFORE THE DATA IS READ
+1. Ben's 20 concreteness ratings (TASK-114.01) go in analysis/prompt_set/ratings/person_ben.json as `{"ratings": {prompt: number}}`, copied from template.json. He may give them in chat, in the order of person_sample.json. Until he has, do not show him rater_*.json, the by_prompt entries of analysis/prompt_ratings.json, or the word norms for those prompts. If the export is ready and his ratings are not, ask him for them; the fit does not run without them.
+2. Run `./analysis/prompt_ratings.py`. It writes the rule's outcome as `rule.concreteness_in_the_fit`: the raters' mean if its Spearman correlation with Ben's ratings is at least 0.8, the word norms otherwise. Replace the second TODO in prompt-predictors.md with the agreement and the outcome, tick TASK-114.01's criteria, commit and push. Sungyeon's ratings (TASK-114.02, person_sungyeon.json) go through the same script when they arrive and hold nothing up.
+3. Dry run on the panel: `./analysis/prompt_predictors.py 01a09e21_parquet --out <scratch file>.json` has to run through.
+
+WHEN TASK-115 IS DONE
+4. If the audit lists failed, empty or looping runs, their prompts are left out on both networks (the note's rule). `load_cells` needs a full rectangle of runs and the script does not yet drop prompts: add that only if the audit shows any, and say in the note how many were dropped.
+5. `./analysis/prompt_predictors.py 01a25fc0_parquet` writes analysis/prompt_predictors.json.
+6. Write the results into prompt-predictors.md under its existing headings, in place of the first TODO: each coefficient with its interval and p value, the contrast, the held-out shares, the noise share, every check, and the outcome of each "What counts" rule (for, against or neither) as that section set it.
+7. Update backlog/docs/many-prompt-dataset.md, backlog/docs/research-programme.md (the "TASK-114, 115 predictors" row and the list of findings), and the paper skeleton's notes in ~/projects/research-papers/typst/semantic-dynamics-2026/body.typ (lowercase fragments in // comments, no drafted sentences; it also lacks the whole-prompt concreteness ratings).
+8. Tick the criteria the results meet (#3, #4) and append notes. `uvx ruff check analysis` and `uvx ruff format --check analysis`. Commit and push both repos. Report to Ben with the rules' outcomes first.
+
+TO RAISE WITH BEN AFTER THE RESULTS: more runs for memory against caption length (TASK-112's notes, 2 to 3 GPU-days); a Moondream3 fixed-seed arm with TASK-71's prompt variants (backlog/docs/ablation-arms.md, "Left out").
+<!-- SECTION:PLAN:END -->
 
 ## Implementation Notes
 
