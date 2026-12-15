@@ -4,7 +4,7 @@ title: Generate a many-prompt short-run dataset for TASK-114
 status: In Progress
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-11T05:48:36Z'
+updated_date: '2026-12-15T21:47:46Z'
 labels:
   - experiment
   - gpu
@@ -77,4 +77,6 @@ A FINDING. Typicality belongs more to the captioner than the generator: over the
 LAUNCHED, 2026-12-10 22:39 (Claude). Experiment 01a25fc0 under panic-experiment@many_prompts_2x133_300; at 14:00 on 2026-12-11 it had written 25,935 of 239,400 invocations with no restarts. The implementation plan says how to check it and what to do when it finishes.
 
 RESTART, 2026-12-11 (Claude). The service was stopped at 16:08 with 29,526 invocations written, for a reboot of weddle. It resumed by itself after boots at 16:20 and 16:22, and wrote its next batch of 399 at 16:48 with no errors in the log. About 40 minutes of GPU time were lost.
+
+SECOND RESTART, 2026-12-16 (Claude). weddle went down without a shutdown sequence after 06:43 and booted again at 06:45; the journal gives no cause, and automatic reboots after upgrades are off. The service resumed by itself at 06:45 and wrote its next batch at 07:10, losing about 18 minutes. Checked in the database afterwards: all 399 runs on Flux2Klein + Gemma4 have their 300 invocations and all 399 on Flux2Klein + Moondream3 have the same 180, with no gaps, unfinished rows or empty captions.
 <!-- SECTION:NOTES:END -->
