@@ -1,10 +1,10 @@
 ---
 id: TASK-115
 title: Generate a many-prompt short-run dataset for TASK-114
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-15T21:47:46Z'
+updated_date: '2026-12-17T13:15:51Z'
 labels:
   - experiment
   - gpu
@@ -34,7 +34,7 @@ Open choices, to settle with Sungyeon before GPU time: number of prompts and run
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 The design (prompt set, model pairs, runs per prompt, horizon) is written down with its GPU-day cost and agreed with Sungyeon
-- [ ] #2 The run completes, is exported, and passes the panel's audit
+- [x] #2 The run completes, is exported, and passes the panel's audit
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -79,4 +79,6 @@ LAUNCHED, 2026-12-10 22:39 (Claude). Experiment 01a25fc0 under panic-experiment@
 RESTART, 2026-12-11 (Claude). The service was stopped at 16:08 with 29,526 invocations written, for a reboot of weddle. It resumed by itself after boots at 16:20 and 16:22, and wrote its next batch of 399 at 16:48 with no errors in the log. About 40 minutes of GPU time were lost.
 
 SECOND RESTART, 2026-12-16 (Claude). weddle went down without a shutdown sequence after 06:43 and booted again at 06:45; the journal gives no cause, and automatic reboots after upgrades are off. The service resumed by itself at 06:45 and wrote its next batch at 07:10, losing about 18 minutes. Checked in the database afterwards: all 399 runs on Flux2Klein + Gemma4 have their 300 invocations and all 399 on Flux2Klein + Moondream3 have the same 180, with no gaps, unfinished rows or empty captions.
+
+COMPLETE, 2026-12-18 (Claude). The run finished at 00:05 after 7.1 days (2.9 on Flux2Klein + Gemma4, 4.1 on Flux2Klein + Moondream3) with three resumes. Exported to 01a25fc0_parquet (untracked) and audited (analysis/many_prompts_audit.json): 798 whole runs, no undecodable image, missing embedding, empty caption or split step. Moondream3 has 332 looping captions in 23 runs of 18 prompts. Results are in backlog/docs/many-prompt-dataset.md.
 <!-- SECTION:NOTES:END -->

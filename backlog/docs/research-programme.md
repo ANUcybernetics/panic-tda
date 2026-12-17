@@ -296,14 +296,14 @@ variants' (TASK-101).
 | TASK-116 content of the captions  | open, sample annotated  | survival and endings written up; hand labels are next           |
 | TASK-118 embedder and judgement   | open, people's scores   | holds under BGE-M3 and a model judge, but for convergence       |
 | TASK-112, 113 seed and length     | closed                  | neither a fixed seed nor a quarter of the words moves jitter    |
-| TASK-114, 115 predictors          | open, dataset running   | 133 prompts by 3 runs on two networks, about 8 GPU-days         |
+| TASK-114, 115 predictors          | open, dataset complete  | 133 prompts by 3 runs on two networks; the fit is next          |
 | TASK-111 text-only and history    | deferred                | the arms that move toward Kong et al.'s design                  |
 
 The open tasks ask why the loop does what the description says. TASK-117's
 model says what each of TASK-113's arms should show and how large an arm has to
 be (`waiting-model.md`), and the arms' design is in `ablation-arms.md`. TASK-116
-and TASK-118 run beside it on data already held. TASK-115's design and prompt
-set are in `many-prompt-dataset.md`, and the analysis TASK-114 will run on it,
+and TASK-118 run beside it on data already held. TASK-115's design, prompt set
+and audit are in `many-prompt-dataset.md`, and the analysis TASK-114 will run on it,
 set before the data, is in `prompt-predictors.md`.
 
 ## What the instrument is

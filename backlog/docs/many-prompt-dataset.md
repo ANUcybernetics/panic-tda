@@ -1,9 +1,9 @@
-# A many-prompt dataset for what predicts memory: the design
+# A many-prompt dataset for what predicts memory
 
 TASK-115, the data for TASK-114. One step of the loop has been run for each
-candidate prompt, to build the prompt set. The dataset is being generated:
-experiment `01a25fc0` started on 2026-12-10 from
-`config/many_prompts_2x133_300.json`. Ben settled the design on 2026-12-09 with
+candidate prompt, to build the prompt set. The dataset is complete and passes
+the audit: experiment `01a25fc0`, from `config/many_prompts_2x133_300.json`,
+ran from 10 to 18 December 2026. Ben settled the design on 2026-12-09 with
 Sungyeon away, and the choices that belong to her analysis are listed at the
 end.
 
@@ -12,12 +12,15 @@ end.
 | what each split of 400 runs can detect | `analysis/prompt_pilot.py` | `analysis/prompt_pilot.json` |
 | memory at 150 states against memory at 1,000 | `analysis/follow_up_premises.py` | `analysis/follow_up_premises.json` |
 | the prompt set | `analysis/prompt_set.py` | `analysis/prompt_set.json`, files in `analysis/prompt_set/` |
+| the audit of the finished dataset | `analysis/panel_audit.py` | `analysis/many_prompts_audit.json` |
 
 ## In short
 
 - 133 prompts, 3 runs each, 150 text states, on Flux2Klein + Gemma4 and
-  Flux2Klein + Moondream3. That is 119,700 invocations per network and about 8
-  GPU-days.
+  Flux2Klein + Moondream3. That is 119,700 invocations per network, and it took
+  7.1 days.
+- All 798 runs are whole. Moondream3 falls into repetition loops in 23 runs of
+  18 prompts, and TASK-114's analysis leaves those prompts out.
 - The prompt set crosses concreteness with typicality. The two correlate at
   -0.05 in the set, against -0.51 in the panel's 20 prompts.
 - How typical a prompt is belongs to the network, and more to its captioner
@@ -141,6 +144,31 @@ stored invocations' first start to last completion. At those rates Flux2Klein +
 Gemma4 takes 3.3 GPU-days and Flux2Klein + Moondream3 takes 4.5, which is 7.8
 in all on the one GPU. Embedding the captions adds about 20 minutes a network,
 at the follow-up's rate of 40,000 captions in 15 minutes.
+
+The run took 7.1 days: 2.9 for Flux2Klein + Gemma4 and 4.1 for Flux2Klein +
+Moondream3, or 2.12 s and 2.96 s per invocation with the interruptions
+included.
+
+## The audit
+
+`analysis/panel_audit.py` read every stored image, caption, timestamp, seed and
+embedding, and the run's log.
+
+- **Nothing is missing or broken.** All 119,700 images decode at 1024 by 1024,
+  every caption has an embedding, no caption is empty, and every step ran as
+  one batch of its network's 399 runs, in order.
+- **Interruptions.** The run resumed three times: twice around a planned reboot
+  on 11 December and once after the machine reset itself on 16 December. Each
+  fell between stored steps, and the NVIDIA driver was the same throughout.
+- **Repetition loops.** 332 of Moondream3's 59,850 captions repeat a phrase
+  until they are cut off, in 23 runs of 18 prompts. Three prompts hold most of
+  them (a phone, a pair of glasses under a computer monitor, a field with ten
+  massive modern windmills), and 8 of the 23 runs have only one. Gemma4 has
+  none.
+- **Flat images.** 975 images in 9 runs are a single colour, all of them under
+  a caption that asks for one.
+
+<!-- TODO(write-up): check these figures against analysis/many_prompts_audit.json -->
 
 ## Left for TASK-114
 

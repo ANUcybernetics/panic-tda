@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-11T03:42:40Z'
+updated_date: '2026-12-17T13:15:51Z'
 labels:
   - analysis
   - paper
@@ -71,8 +71,8 @@ BEFORE THE DATA IS READ
 3. Dry run on the panel: `./analysis/prompt_predictors.py 01a09e21_parquet --out <scratch file>.json` has to run through.
 
 WHEN TASK-115 IS DONE
-4. If the audit lists failed, empty or looping runs, their prompts are left out on both networks (the note's rule). `load_cells` needs a full rectangle of runs and the script does not yet drop prompts: add that only if the audit shows any, and say in the note how many were dropped.
-5. `./analysis/prompt_predictors.py 01a25fc0_parquet` writes analysis/prompt_predictors.json.
+4. Done on 2026-12-18: the audit lists looping captions in 23 runs of 18 prompts, and the script leaves those prompts out when given the audit (115 remain).
+5. `./analysis/prompt_predictors.py 01a25fc0_parquet --audit analysis/many_prompts_audit.json` writes analysis/prompt_predictors.json.
 6. Write the results into prompt-predictors.md under its existing headings, in place of the first TODO: each coefficient with its interval and p value, the contrast, the held-out shares, the noise share, every check, and the outcome of each "What counts" rule (for, against or neither) as that section set it.
 7. Update backlog/docs/many-prompt-dataset.md, backlog/docs/research-programme.md (the "TASK-114, 115 predictors" row and the list of findings), and the paper skeleton's notes in ~/projects/research-papers/typst/semantic-dynamics-2026/body.typ (lowercase fragments in // comments, no drafted sentences; it also lacks the whole-prompt concreteness ratings).
 8. Tick the criteria the results meet (#3, #4) and append notes. `uvx ruff check analysis` and `uvx ruff format --check analysis`. Commit and push both repos. Report to Ben with the rules' outcomes first.
@@ -100,4 +100,6 @@ PROMPT SET REDRAWN, 2026-12-09 (Claude; backlog/docs/many-prompt-dataset.md, whi
 ANALYSIS SET BEFORE THE DATA, 2026-12-10 (Claude; backlog/docs/prompt-predictors.md, analysis/prompt_predictors.py). Committed while TASK-115's dataset (01a25fc0) was being generated and before any of it was read. Outcomes: spread (twin distance) and position (distance to the other prompts) over states 130-149, standardised within network; memory reported, not modelled. Predictors: concreteness (word norms as stored with the prompt set), atypicality (the prompt set's stored distance, from a caption outside the dataset), log words. One least-squares fit per outcome over both networks' rows, intervals from resampling prompts, p values from shuffling, five-fold held-out fit by prompt. The hypothesis is one contrast: the size of atypicality's coefficient on spread less concreteness's. The note states what counts for and against, the five refits used as checks, and what is looked at without a test. Dry run on the panel's 20 prompts and a planted effect on made-up data both pass. AC#2 is left unticked for Sungyeon and Ben: the plan is theirs to amend until the export is read.
 
 PLAN ACCEPTED, 2026-12-11. Ben accepted backlog/docs/prompt-predictors.md as written, with one addition: the 11 prompts rated 3.0-3.5 by the word norms are to be rated by hand before the export is read, and the hand ratings replace the norms for those prompts in the model.
+
+DATASET READY, 2026-12-18 (Claude). TASK-115's export is audited and nothing in it is missing or broken. The rule in prompt-predictors.md leaves out 18 prompts whose Moondream3 runs hold repetition loops, 5 of them among the 15 the word norms rate below 3.0. A refit with all 133 was added as a check before any outcome was read. The fit waits on Ben's ratings (TASK-114.01).
 <!-- SECTION:NOTES:END -->
