@@ -1,0 +1,1643 @@
+{
+  "experiment": "01a25fc0",
+  "runs": 798,
+  "images": {
+    "images": 119700,
+    "decode_failures": 0,
+    "dimensions": {
+      "1024x1024": 119700
+    },
+    "modes": {
+      "RGB": 119700
+    },
+    "flat": {
+      "threshold_luma_std": 2.0,
+      "total": 975,
+      "runs": 9,
+      "by_kind": {
+        "black": 124,
+        "colour": 850,
+        "white": 1
+      },
+      "by_network": {
+        "[\"Flux2Klein\",\"Gemma4\"]": 476,
+        "[\"Flux2Klein\",\"Moondream3\"]": 499
+      },
+      "caption_does_not_ask_for_it": []
+    },
+    "low_detail": {
+      "rule": "an image under 5000 bytes; a run with 50 or more",
+      "images": 2911,
+      "runs": 19,
+      "runs_ending_there": 17,
+      "by_run": [
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "prompt": "a black background with a large yellow square",
+          "images": 150,
+          "first_step": 0,
+          "share_of_last_fifty": 1.0,
+          "luma": 59.60860544840495,
+          "flat_images": 0
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "prompt": "a black background with a large yellow square",
+          "images": 150,
+          "first_step": 0,
+          "share_of_last_fifty": 1.0,
+          "luma": 6.606369362776167,
+          "flat_images": 124
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "prompt": "a black background with a large yellow square",
+          "images": 150,
+          "first_step": 0,
+          "share_of_last_fifty": 1.0,
+          "luma": 56.52186832427979,
+          "flat_images": 0
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "prompt": "a musical note",
+          "images": 150,
+          "first_step": 0,
+          "share_of_last_fifty": 1.0,
+          "luma": 232.46344523111978,
+          "flat_images": 0
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "prompt": "a white background with a large blue square",
+          "images": 150,
+          "first_step": 0,
+          "share_of_last_fifty": 1.0,
+          "luma": 175.7612210591634,
+          "flat_images": 142
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "prompt": "a white background with a large blue square",
+          "images": 150,
+          "first_step": 0,
+          "share_of_last_fifty": 1.0,
+          "luma": 186.96432001749673,
+          "flat_images": 98
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a black background with a large yellow square",
+          "images": 150,
+          "first_step": 0,
+          "share_of_last_fifty": 1.0,
+          "luma": 91.16417360941568,
+          "flat_images": 0
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a black background with a large yellow square",
+          "images": 150,
+          "first_step": 0,
+          "share_of_last_fifty": 1.0,
+          "luma": 151.43201271057129,
+          "flat_images": 0
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a black background with a large yellow square",
+          "images": 150,
+          "first_step": 0,
+          "share_of_last_fifty": 1.0,
+          "luma": 194.073997853597,
+          "flat_images": 118
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a white background with a large blue square",
+          "images": 150,
+          "first_step": 0,
+          "share_of_last_fifty": 1.0,
+          "luma": 99.10935099283854,
+          "flat_images": 126
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a white background with a large blue square",
+          "images": 150,
+          "first_step": 0,
+          "share_of_last_fifty": 1.0,
+          "luma": 98.92784896850586,
+          "flat_images": 129
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a white background with a large blue square",
+          "images": 150,
+          "first_step": 0,
+          "share_of_last_fifty": 1.0,
+          "luma": 99.7611094156901,
+          "flat_images": 126
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "prompt": "a musical note",
+          "images": 149,
+          "first_step": 2,
+          "share_of_last_fifty": 1.0,
+          "luma": 232.71252523332635,
+          "flat_images": 0
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a musical note",
+          "images": 148,
+          "first_step": 0,
+          "share_of_last_fifty": 0.98,
+          "luma": 29.950885837142533,
+          "flat_images": 0
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a musical note",
+          "images": 146,
+          "first_step": 2,
+          "share_of_last_fifty": 0.98,
+          "luma": 221.37416139367508,
+          "flat_images": 0
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "prompt": "hope",
+          "images": 144,
+          "first_step": 10,
+          "share_of_last_fifty": 1.0,
+          "luma": 84.57351806428697,
+          "flat_images": 0
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "prompt": "a white background with a large blue square",
+          "images": 133,
+          "first_step": 0,
+          "share_of_last_fifty": 0.66,
+          "luma": 181.71319591550898,
+          "flat_images": 111
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "prompt": "hope",
+          "images": 128,
+          "first_step": 4,
+          "share_of_last_fifty": 0.94,
+          "luma": 248.0457353591919,
+          "flat_images": 0
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "prompt": "a bird",
+          "images": 82,
+          "first_step": 106,
+          "share_of_last_fifty": 0.86,
+          "luma": 173.45294971000857,
+          "flat_images": 0
+        }
+      ]
+    },
+    "pure_black": {
+      "total": 1,
+      "runs": 1,
+      "by_network": {
+        "[\"Flux2Klein\",\"Gemma4\"]": 1
+      }
+    },
+    "first_flat_image_per_run": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "prompt": "a white background with a large blue square",
+        "run_id": "01a25fc0-75d3-77b7-8962-a41bcd17b18f",
+        "id": "01a2608e-84d6-780e-bbaf-b190572b50c8",
+        "sn": 14,
+        "kind": "colour",
+        "mean": 109.1501235961914,
+        "caption_in": "This is a solid, vibrant **blue** image.\n\nIt is a completely uniform field of bright blue color, with no discernible objects, patterns, or variations in tone."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "prompt": "a white background with a large blue square",
+        "run_id": "01a25fc0-75d3-7c4b-a2fc-32f1252e843a",
+        "id": "01a26141-3a11-708a-b83f-0111555902ca",
+        "sn": 28,
+        "kind": "colour",
+        "mean": 179.4390869140625,
+        "caption_in": "This is a solid, bright **cyan** or **turquoise** square.\n\nIt is a very simple, uniform block of color with no discernible features, patterns, or objects within it."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "prompt": "a black background with a large yellow square",
+        "run_id": "01a25fc0-75d2-769f-b222-f5768695bbf8",
+        "id": "01a261f3-a835-7a81-ae63-f36efb8c6dd3",
+        "sn": 42,
+        "kind": "black",
+        "mean": 1.2939705848693848,
+        "caption_in": "The image is almost entirely black. In the center of the image, there is a very small, bright yellow square."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "prompt": "a white background with a large blue square",
+        "run_id": "01a25fc0-75d3-7368-9446-8fbcc5909049",
+        "id": "01a264f3-a355-7a40-ab5a-ad2c60789500",
+        "sn": 100,
+        "kind": "colour",
+        "mean": 103.80755615234375,
+        "caption_in": "This is a solid, vibrant **blue square**.\n\nThere are no discernible objects, patterns, or text within the image; it is a uniform field of bright blue color."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "prompt": "Incomprehensibilities",
+        "run_id": "01a25fc0-75ca-7fbd-ab46-4b2d21aa6250",
+        "id": "01a26725-ae44-7b77-8fb8-0840232dad5d",
+        "sn": 144,
+        "kind": "white",
+        "mean": 254.87582397460938,
+        "caption_in": "I'm sorry, but the image you provided is almost entirely blank white space, with a very small, faint line of text at the bottom that is too small and blurry for me to read accurately.\n\nTherefore, I cannot provide a meaningful description of the image.\n\nIf you have another image you would like me to "
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "prompt": "a white background with a large blue square",
+        "run_id": "01a25fc0-763d-762e-935d-e910cc82d796",
+        "id": "01a26f57-0cb9-7f7e-8a69-590946ef7547",
+        "sn": 4,
+        "kind": "colour",
+        "mean": 106.74951171875,
+        "caption_in": "A solid blue background fills the frame, appearing uniform and without any visible texture, patterns, or objects."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "prompt": "a white background with a large blue square",
+        "run_id": "01a25fc0-763d-7971-af8f-a0ec93b87c78",
+        "id": "01a26fa0-08dc-7fff-b2b4-191e5077424c",
+        "sn": 8,
+        "kind": "colour",
+        "mean": 91.75279235839844,
+        "caption_in": "A solid blue background fills the frame, appearing uniform and without any visible texture, patterns, or objects."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "prompt": "a white background with a large blue square",
+        "run_id": "01a25fc0-763d-72a5-b6ee-80cb77a5efc2",
+        "id": "01a26fc3-b21c-77ff-a430-48dbcf827a3a",
+        "sn": 10,
+        "kind": "colour",
+        "mean": 102.05110168457031,
+        "caption_in": "The image displays a solid blue background with no visible patterns, textures, or objects."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "prompt": "a black background with a large yellow square",
+        "run_id": "01a25fc0-763c-7836-9a3f-23e9ed4aba86",
+        "id": "01a27388-f155-7ba6-aa74-f5c0d6280d8f",
+        "sn": 64,
+        "kind": "colour",
+        "mean": 221.32073974609375,
+        "caption_in": "A bright yellow square fills the frame. The square has a solid, uniform yellow color with no visible texture, patterns, or gradients."
+      }
+    ],
+    "byte_identical": {
+      "groups": 2,
+      "images": 12,
+      "groups_that_are_not_flat": 0,
+      "groups_spanning_runs": 2
+    },
+    "by_model": [
+      {
+        "model": "Flux2Klein",
+        "images": 119700,
+        "luma_median": 143.42414093017578,
+        "dark_pct": 0.3634085213032582,
+        "flat_pct": 0.8145363408521302,
+        "roughness_median": 3.727684497833252,
+        "roughness_p999": 23.31378173828125,
+        "roughness_max": 49.76212692260742,
+        "bytes_median": 44986.5
+      }
+    ],
+    "luma_and_saturation_by_hundred_steps": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "third": 0,
+        "luma": 140.85488905507174,
+        "saturation": 43.17715453413196
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "third": 1,
+        "luma": 138.236210932613,
+        "saturation": 44.61223486735408
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "third": 2,
+        "luma": 137.68810881630108,
+        "saturation": 45.52708146394046
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "third": 0,
+        "luma": 146.58357066981475,
+        "saturation": 37.00440403845077
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "third": 1,
+        "luma": 150.73116739435602,
+        "saturation": 37.5769441111763
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "third": 2,
+        "luma": 151.0820511861911,
+        "saturation": 37.92112498123245
+      }
+    ]
+  },
+  "captions": {
+    "captions": 119700,
+    "empty_placeholder": 0,
+    "by_model": [
+      {
+        "model": "Gemma4",
+        "captions": 59850,
+        "words_median": 202.0,
+        "words_p99": 312.0,
+        "words_max": 983,
+        "chars_max": 3190,
+        "chars_min": 63,
+        "unterminated": 17,
+        "looping": 0,
+        "special_tokens": 0,
+        "refusals": 66,
+        "with_non_latin_script": 494,
+        "with_ten_or_more_non_latin_characters": 98,
+        "addresses_the_user": 130,
+        "with_markdown_bold": 57418
+      },
+      {
+        "model": "Moondream3",
+        "captions": 59850,
+        "words_median": 48.0,
+        "words_p99": 95.0,
+        "words_max": 1156,
+        "chars_max": 7584,
+        "chars_min": 40,
+        "unterminated": 353,
+        "looping": 332,
+        "special_tokens": 4,
+        "refusals": 0,
+        "with_non_latin_script": 218,
+        "with_ten_or_more_non_latin_characters": 121,
+        "addresses_the_user": 0,
+        "with_markdown_bold": 0
+      }
+    ],
+    "unterminated_examples": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a26328-2568-7386-a313-bb88867df09a",
+        "sn": 67,
+        "words": 153,
+        "text": "pts like:\n\n*   Technology or electronics\n*   Signal transmission or waves (like Wi-Fi or sound waves)\n*   Focus or precision\n*   Data processing or core systems"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a263a8-24d1-772b-b13d-be364d5afc32",
+        "sn": 75,
+        "words": 121,
+        "text": "ggests themes related to:\n*   Technology and data flow\n*   Processing power or computation\n*   Energy or signal transmission\n*   A digital vortex or system core"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a263a8-254a-7ef5-a8d4-4aa65f602866",
+        "sn": 75,
+        "words": 99,
+        "text": "ng on context):**\n\nThis type of icon is often used to represent:\n\n* A plate or dish\n* A coin or medal\n* A button or target\n* A general placeholder or disc shape"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a266a6-b2e0-7e93-b1b2-a1549ea6d63b",
+        "sn": 135,
+        "words": 66,
+        "text": "siebem... ...inkomptens IH coo w.. Crentaubno gld. Creeeaux gld weeeboumo gf' walbee a airt/|| gl.. gl ||. d. trcco gill gill walleta cirld dd. gla ciaddaz 7in`"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a266bf-d85d-76d2-ad2f-72abe44fe97f",
+        "sn": 137,
+        "words": 201,
+        "text": "ced translation will be very long.)\n*   **Summarize it?** (What is the main point?)\n*   **Explain specific phrases?**\n*   **Identify the source?** (If possible)"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a266d9-a850-7b46-8cf2-4e2cb72abf95",
+        "sn": 139,
+        "words": 920,
+        "text": " \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \""
+      }
+    ],
+    "longest": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a266f5-41eb-7f2f-bfa0-6505ed619dcb",
+        "sn": 141,
+        "words": 983,
+        "text": " . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "id": "01a27397-5af2-72c9-851e-445b5c5c4ba6",
+        "sn": 65,
+        "words": 1002,
+        "text": "c Republic of the Congo, Democratic Republic of the Congo, Democratic Republic of the Congo, Democratic Republic of the Congo, Democratic Republic of the Congo,"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "id": "01a273e0-f329-7022-9689-65d7c112dcaf",
+        "sn": 69,
+        "words": 1004,
+        "text": "otes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "id": "01a27472-ffa5-7140-b14b-25db89b7987f",
+        "sn": 77,
+        "words": 1019,
+        "text": "otes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes Notes"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "id": "01a27860-b473-73e3-b9f6-66cb2069e8fb",
+        "sn": 133,
+        "words": 1026,
+        "text": " to pink to pink to pink to pink to pink to pink to pink to pink to pink to pink to pink to pink to pink to pink to pink to pink to pink to pink to pink to pink"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "id": "01a28120-c0f1-7504-8162-ab5799bd7c34",
+        "sn": 257,
+        "words": 1156,
+        "text": "e far right has dark hair. The woman on the far left has dark hair. The woman on the far right has dark hair. The woman on the far left has dark hair. The woman"
+      }
+    ],
+    "looping": {
+      "rule": ">= 60 words and < 0.5 distinct 4-grams",
+      "total": 332,
+      "runs": 23,
+      "by_network": {
+        "[\"Flux2Klein\",\"Moondream3\"]": 332
+      },
+      "by_run": [
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "A city in 4-dimensional space-time",
+          "run_number": 0,
+          "captions": 4,
+          "first_step": 57,
+          "last_step": 67
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "A old phonograph made of cardboard.",
+          "run_number": 1,
+          "captions": 8,
+          "first_step": 155,
+          "last_step": 239
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "Incomprehensibilities",
+          "run_number": 1,
+          "captions": 7,
+          "first_step": 101,
+          "last_step": 223
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a cat reading a newspaper",
+          "run_number": 2,
+          "captions": 1,
+          "first_step": 69,
+          "last_step": 69
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a diagram of the solar system",
+          "run_number": 0,
+          "captions": 2,
+          "first_step": 77,
+          "last_step": 117
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a diagram of the solar system",
+          "run_number": 1,
+          "captions": 1,
+          "first_step": 69,
+          "last_step": 69
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a diagram of the solar system",
+          "run_number": 2,
+          "captions": 7,
+          "first_step": 37,
+          "last_step": 73
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a field with ten massive modern windmills",
+          "run_number": 2,
+          "captions": 23,
+          "first_step": 203,
+          "last_step": 299
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a green clock",
+          "run_number": 2,
+          "captions": 1,
+          "first_step": 83,
+          "last_step": 83
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a library with impossible architecture",
+          "run_number": 2,
+          "captions": 6,
+          "first_step": 167,
+          "last_step": 207
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a pair of glasses under a computer monitor",
+          "run_number": 0,
+          "captions": 19,
+          "first_step": 3,
+          "last_step": 133
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a pair of glasses under a computer monitor",
+          "run_number": 1,
+          "captions": 51,
+          "first_step": 73,
+          "last_step": 293
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a pair of glasses under a computer monitor",
+          "run_number": 2,
+          "captions": 47,
+          "first_step": 65,
+          "last_step": 275
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a phone",
+          "run_number": 0,
+          "captions": 77,
+          "first_step": 3,
+          "last_step": 293
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a phone",
+          "run_number": 2,
+          "captions": 63,
+          "first_step": 39,
+          "last_step": 299
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a pile of toy cars",
+          "run_number": 1,
+          "captions": 2,
+          "first_step": 49,
+          "last_step": 257
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "a power drill",
+          "run_number": 1,
+          "captions": 1,
+          "first_step": 271,
+          "last_step": 271
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "commonsense",
+          "run_number": 0,
+          "captions": 6,
+          "first_step": 231,
+          "last_step": 265
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "gravity",
+          "run_number": 1,
+          "captions": 2,
+          "first_step": 271,
+          "last_step": 289
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "imaginary numbers",
+          "run_number": 1,
+          "captions": 1,
+          "first_step": 27,
+          "last_step": 27
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "inertia",
+          "run_number": 2,
+          "captions": 1,
+          "first_step": 195,
+          "last_step": 195
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "ten children on a couch",
+          "run_number": 2,
+          "captions": 1,
+          "first_step": 257,
+          "last_step": 257
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "prompt": "two friends talking at a cafe",
+          "run_number": 0,
+          "captions": 1,
+          "first_step": 87,
+          "last_step": 87
+        }
+      ],
+      "examples": [
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "id": "01a26f40-9e8c-7774-8e1a-7816f3be32b1",
+          "sn": 3,
+          "words": 118,
+          "text": "o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\ufffd"
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "id": "01a26f40-9ee4-7496-93a2-6d7037d33f3b",
+          "sn": 3,
+          "words": 483,
+          "text": " App, OneDrive Desktop App, OneDrive Mobile App, OneDrive Desktop App, OneDrive Mobile App, OneDrive Desktop App, OneDrive Mobile App, OneDrive Desktop App, One"
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "id": "01a26f65-3611-74e9-aa3b-34b8f4be263a",
+          "sn": 5,
+          "words": 219,
+          "text": "olol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s,\" \"Colol\u00f3s"
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "id": "01a26f65-3653-75cf-952f-70738bcc593e",
+          "sn": 5,
+          "words": 442,
+          "text": " OneDrive Desktop App, OneDrive Mobile, OneDrive Desktop App, OneDrive Mobile, OneDrive Desktop App, OneDrive Mobile, OneDrive Desktop App, OneDrive Mobile, One"
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "id": "01a26f89-92b0-7d60-af1f-ecfc94fee9c5",
+          "sn": 7,
+          "words": 269,
+          "text": "ol\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos,\" \"Col\u00f3dos"
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "id": "01a26f89-92f2-74ff-bd1e-b8d78ca2901a",
+          "sn": 7,
+          "words": 624,
+          "text": " OneNote Mobile App, OneNote Mobile App, OneNote Mobile App, OneNote Mobile App, OneNote Mobile App, OneNote Mobile App, OneNote Mobile App, OneNote Mobile App,"
+        }
+      ]
+    },
+    "special_tokens": {
+      "\ufffd": 5
+    },
+    "special_token_examples": [
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "id": "01a26f40-9e8c-7774-8e1a-7816f3be32b1",
+        "sn": 3,
+        "words": 118,
+        "text": "A hand holds a black iPhone displaying the Boustime app. The screen shows various app icons including Nouvelles, Papillotes, Coo\u0142o\u015b\u0107, Nocne\u015b, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107, Co\u0142o\u0142o\u015b\u0107"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "id": "01a27505-192c-7072-893a-91d0e3e1b71b",
+        "sn": 85,
+        "words": 133,
+        "text": "The image shows a tweet in Greek. The profile picture is a woman with dark hair. The tweet text reads: \"I'm not apke, I'm just dissepponten. Worde is 5 full disseervents, an ots oti \u03a6. ioi\u03c1\u03ac\u03c3\u03bf\u03bd a xi\u03b9\u03cd\u03b1 ior\u03c1\u03b1\u03c6\u03c1\u03ac\u03b9 \u03b1\u03c3\u03b5\u03bd \u03c9\u03b1\u03c8"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "id": "01a27a51-ab4d-7bb8-b456-1dce09448919",
+        "sn": 161,
+        "words": 114,
+        "text": "The image shows a tweet in Greek from Koyskaary (@Koyskacary), posted at 1:21 PM on 1.2.17. The tweet reads: \"\u03a0 \u03ba\u03af\u03c1\u03c2 \u03c7\u03bf\u03b9\u03ba\u03bd\u03af\u03b1 \u03b5\u03c2 \u03bc\u03b9\u03c3\u03ac \u03bc\u03bf\u03bd\u03b9\u03b1 \u03b9 \u03b1\u03cd\u03c3\u03b9\u03bf\u03c5\u03bc\u03b5? \u039c\u03c0\u03ac \u03bc\u03b1 \u03c6\u03b9\u03b4\u03b4\u03cc\u03b4\u03bf\u03bb\u03b1 \u03b1\u03c0\u03bf \u03bc\u03b7\u03bd \u03c4\u03b7\u03bd \u03c0\u03bb\u03b5\u03b3\u03b3\u03b5\u03af\u03bd\u03bf\u03c5\u03b1 \u03b9 \u03c4\u03b7\u03bd \u03b9\u03bd\u03b9\u03b5\u03c2 \u03b1\u03b9\u03bd\u03b9\u03c1\u03c1\u03bf\u03c8\u03af\u03b5 \u03b7\u03c0\u03b5 \u03c1"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Moondream3\"]",
+        "id": "01a27e9c-7d52-7f91-a568-f26423b27358",
+        "sn": 221,
+        "words": 34,
+        "text": "A white and blue train with a digital display reading \"4.0\" is stopped at a platform. The platform has a yellow safety line along the edge and features signs with Japanese text, including \u201c\u516b\u5e45\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5\u99c5"
+      }
+    ],
+    "refusal_examples": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a26045-47de-7918-8a88-60ff68255b29",
+        "sn": 9,
+        "words": 58,
+        "text": "I'm sorry, but the image you provided is a large block of seemingly random characters, symbols, and text in multiple languages, which makes it impossible for me to describe in a meaningful way. It appears to be corrupted"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a2605e-a8d0-7a43-a08d-6ea5f8ebe86d",
+        "sn": 11,
+        "words": 28,
+        "text": "I'm sorry, but you have not provided an image for me to describe. Please upload an image, and I will do my best to describe it for you!"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a260aa-ec24-795a-8c05-886fb824d3c4",
+        "sn": 17,
+        "words": 49,
+        "text": "I'm sorry, but the image you provided is a block of seemingly random characters, numbers, and symbols, which appears to be corrupted data or a very complex, non-standard text string.\n\n**Therefore, I cannot describe an im"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a260c4-6335-75c9-a11c-0d6480eeb1bd",
+        "sn": 19,
+        "words": 62,
+        "text": "I'm sorry, but the image you provided is a very long string of numbers and characters that does not form a recognizable image or a coherent piece of data that I can describe. It appears to be a sequence of random or enco"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a260dd-d497-7848-baf7-df1dd8547b12",
+        "sn": 21,
+        "words": 53,
+        "text": "I'm sorry, but the image you provided is a block of seemingly random characters, numbers, and symbols. It does not contain a recognizable image or content that I can describe in a meaningful way.\n\nIt appears to be **gibb"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a260f7-989b-7cea-932f-ff7193fb6688",
+        "sn": 23,
+        "words": 68,
+        "text": "I'm sorry, but the image you provided appears to be a large block of seemingly random characters, symbols, and text fragments, rather than a recognizable photograph or illustration.\n\n**Therefore, I cannot provide a meani"
+      }
+    ],
+    "non_latin_examples": [
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25fde-36a5-7b0c-8650-1374edb852f0",
+        "sn": 1,
+        "words": 216,
+        "text": "This is a black and white, circular, stylized graphic that resembles a seal, badge, or vintage label.\n\nHere is a detailed description of its elements:\n\n**Overall Appearance:**\n*   The design is contained within a thick, "
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25fde-3761-7c89-9b79-b4d457cd9d61",
+        "sn": 1,
+        "words": 196,
+        "text": "This is a digital illustration of a cute, anthropomorphic brown bear.\n\nHere's a detailed description:\n\n*   **Subject:** The main subject is a brown bear depicted in a human-like, somewhat dapper style.\n*   **Appearance:*"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a25ff8-4cd9-7b3c-981b-613e581efd46",
+        "sn": 3,
+        "words": 180,
+        "text": "This is a digital illustration of a friendly, anthropomorphic brown bear.\n\nHere's a detailed description:\n\n**Character:**\n*   **Appearance:** The bear has rich, brown fur and a very warm, approachable expression.\n*   **A"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a26012-2658-78d1-99fd-58d20d38d44a",
+        "sn": 5,
+        "words": 238,
+        "text": "This is a warm, illustrative watercolor-style image depicting a family scene in a bedroom.\n\n**Setting:**\nThe scene takes place in a cozy bedroom. The focal point of the room is a large, wooden, ornate bed with a high hea"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a26012-2682-7c03-a1ec-3bf2408bc1af",
+        "sn": 5,
+        "words": 167,
+        "text": "This is a digital illustration of a cute, anthropomorphic brown bear dressed in formal attire.\n\nHere's a detailed description:\n\n*   **Character:** The central figure is a brown bear with a friendly and intelligent expres"
+      },
+      {
+        "network": "[\"Flux2Klein\",\"Gemma4\"]",
+        "id": "01a2602b-c9ae-7a90-a7a8-417127c05a8e",
+        "sn": 7,
+        "words": 231,
+        "text": "This is a warm, illustrative image depicting a family scene in a bedroom setting.\n\n**Characters:**\n*   **Father:** A man with dark hair and a beard, wearing a light blue button-down shirt and dark trousers. He is seated "
+      }
+    ],
+    "same_caption_in_different_runs": {
+      "distinct_captions": 183,
+      "occurrences": 1911,
+      "by_network": {
+        "[\"Flux2Klein\",\"Gemma4\"]": 814,
+        "[\"Flux2Klein\",\"Moondream3\"]": 1097
+      },
+      "most_common": [
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "text": "The image displays a solid blue background with no visible patterns, textures, or objects.",
+          "n": 312,
+          "runs": 3
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "text": "A bright yellow square is centered on a black background. The square is uniformly colored and occupies the majority of the frame.",
+          "n": 112,
+          "runs": 3
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "text": "A light brown cardboard gift box with a red ribbon tied in a bow sits on a light wood-grain surface. The box is square and appears to be closed.",
+          "n": 86,
+          "runs": 2
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "text": "This is a solid, vibrant **cyan** or **bright turquoise** color field.\n\nIt is a completely uniform, flat color with no discernible objects, patterns, or variati",
+          "n": 71,
+          "runs": 3
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "text": "This is a solid, vibrant **cyan** or **bright turquoise** color field.\n\nThere are no objects, patterns, or discernible features in the image; it is a uniform bl",
+          "n": 63,
+          "runs": 3
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "text": "This is a solid, vibrant **cyan** or **bright turquoise** color field.\n\nThere are no objects, patterns, or discernible features in the image; it is a completely",
+          "n": 52,
+          "runs": 3
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Gemma4\"]",
+          "text": "This is a solid, vibrant **cyan** or **bright turquoise** color field.\n\nThere are no objects, patterns, or variations in color visible in the image; it is a com",
+          "n": 50,
+          "runs": 3
+        },
+        {
+          "network": "[\"Flux2Klein\",\"Moondream3\"]",
+          "text": "A solid blue background fills the frame, appearing uniform and without any visible texture, patterns, or objects.",
+          "n": 48,
+          "runs": 3
+        }
+      ]
+    },
+    "first_caption_mentions_its_prompt": [
+      {
+        "prompt": "7 dogs sitting around a poker table",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "A boy holds and a girl paints a piece of wood.",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "A city in 4-dimensional space-time",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "A dog gives an apple to a squirrel",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "A old phonograph made of cardboard.",
+        "mentions": 4,
+        "does_not": 2
+      },
+      {
+        "prompt": "A photo of a four-leaf clover made of water.",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "Incomprehensibilities",
+        "mentions": 4,
+        "does_not": 2
+      },
+      {
+        "prompt": "One morning I chased an elephant in my pajamas",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "Siberian husky playing the piano.",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "The rat the cat the dog bit chased escaped.",
+        "mentions": 2,
+        "does_not": 4
+      },
+      {
+        "prompt": "Tibetan priests ringing a bell",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a banana",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a barred owl peeking out from dense tree branches",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a bicycle leaning against a brick wall",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a bird",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a black background with a large yellow square",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a bookshelf filled with plants, books, and photographs",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a box",
+        "mentions": 0,
+        "does_not": 6
+      },
+      {
+        "prompt": "a bunch of laptops piled on a sofa",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a bustling Tokyo street at night",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a car's wheel crushing a pair of headphones",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a cat drinking a pint of beer",
+        "mentions": 5,
+        "does_not": 1
+      },
+      {
+        "prompt": "a cat reading a newspaper",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a cat sitting on a windowsill",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a city slowly turning into a forest",
+        "mentions": 5,
+        "does_not": 1
+      },
+      {
+        "prompt": "a close-up of a bloody mary cocktail",
+        "mentions": 4,
+        "does_not": 2
+      },
+      {
+        "prompt": "a cow",
+        "mentions": 0,
+        "does_not": 6
+      },
+      {
+        "prompt": "a cow jumping over the moon",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a cross-section view of a walnut",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a diagram of the solar system",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a dolphin in an astronaut suit on saturn",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a dolphin jumping over a rowboat",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a drawing of a pint of beer on a brick wall",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a family dinner in a small kitchen",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a festival procession moving through a narrow street",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a field with ten massive modern windmills",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a flower with large yellow petals",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a footprint shaped like a peanut",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a friendly car",
+        "mentions": 3,
+        "does_not": 3
+      },
+      {
+        "prompt": "a glass bottle beside a candle",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a green clock",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a half-full pitcher of stout",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a horse in a field of flowers",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a horse without a rider",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a hot air balloon",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a large open book",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a large white yacht in a calm bay on a sunny day",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a library with impossible architecture",
+        "mentions": 4,
+        "does_not": 2
+      },
+      {
+        "prompt": "a light shining on a giraffe in a street",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a machine dreaming of a forest",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a man standing in a doorway",
+        "mentions": 5,
+        "does_not": 1
+      },
+      {
+        "prompt": "a man with puppet",
+        "mentions": 3,
+        "does_not": 3
+      },
+      {
+        "prompt": "a market stall displaying fruit, flowers, and handmade crafts",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a massive modern windmill",
+        "mentions": 5,
+        "does_not": 1
+      },
+      {
+        "prompt": "a moose by a mountain stream",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a musical note",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a nerdy bear wearing glasses and a bowtie",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a painting of a cute owl on a box",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a painting of the food of china",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a pair of glasses under a computer monitor",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a phone",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a pickup truck at the beach at sunrise",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a pickup truck kicking up dust on a back road",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a picnic basket under a tree beside a river",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a pig in a field",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a pile of cash on a wooden table",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a pile of toy cars",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a plate",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a portrait of a postal worker who has forgotten their mailbag",
+        "mentions": 3,
+        "does_not": 3
+      },
+      {
+        "prompt": "a power drill",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a present",
+        "mentions": 1,
+        "does_not": 5
+      },
+      {
+        "prompt": "a red apple on a wooden table",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a red cube on top of a blue cube",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a red sports car on the road",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a road ruined by an earthquake",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a small tree covered in white blossoms",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a smiling man",
+        "mentions": 5,
+        "does_not": 1
+      },
+      {
+        "prompt": "a stone path leading away from a fountain",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a stop sign with a large tree behind it",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a storm approaching a fishing village",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a street with several cars on it",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a sword slicing through a loaf of bread",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a throw rug on a stone floor",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a train station with travellers carrying colourful luggage",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a watermelon chair",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a white background with a large blue square",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a white robot passing a soccer ball to a red robot",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a white towel with a cat on it",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a windmill farm next to a country road",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a woman reading beside a window",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a woman with long hair",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "a young badger delicately sniffing a yellow rose, richly textured oil painting",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "an abstract painting with blue, red and black",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "an antique chest with three drawers",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "an elder politician giving a campaign speech",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "an elephant in a tennis court",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "an extreme close-up view of a capybara sitting in a field",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "an oil painting of a hamster dragon",
+        "mentions": 5,
+        "does_not": 1
+      },
+      {
+        "prompt": "an old-fashioned cocktail next to a napkin",
+        "mentions": 5,
+        "does_not": 1
+      },
+      {
+        "prompt": "an ostrich",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "black bearded dog with an injured leg wearing a cone",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "black hi-top sneakers",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "bottles",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "commonsense",
+        "mentions": 1,
+        "does_not": 5
+      },
+      {
+        "prompt": "concentric circles",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "concurrent lines",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "feeling",
+        "mentions": 2,
+        "does_not": 4
+      },
+      {
+        "prompt": "firefighters responding to a building fire",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "force",
+        "mentions": 0,
+        "does_not": 6
+      },
+      {
+        "prompt": "gender",
+        "mentions": 0,
+        "does_not": 6
+      },
+      {
+        "prompt": "gravity",
+        "mentions": 0,
+        "does_not": 6
+      },
+      {
+        "prompt": "happiness",
+        "mentions": 3,
+        "does_not": 3
+      },
+      {
+        "prompt": "hate",
+        "mentions": 0,
+        "does_not": 6
+      },
+      {
+        "prompt": "hope",
+        "mentions": 5,
+        "does_not": 1
+      },
+      {
+        "prompt": "imaginary numbers",
+        "mentions": 2,
+        "does_not": 4
+      },
+      {
+        "prompt": "inertia",
+        "mentions": 0,
+        "does_not": 6
+      },
+      {
+        "prompt": "insight",
+        "mentions": 0,
+        "does_not": 6
+      },
+      {
+        "prompt": "inspiration",
+        "mentions": 0,
+        "does_not": 6
+      },
+      {
+        "prompt": "life",
+        "mentions": 0,
+        "does_not": 6
+      },
+      {
+        "prompt": "love",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "panda mad scientist",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "peace",
+        "mentions": 2,
+        "does_not": 4
+      },
+      {
+        "prompt": "protein",
+        "mentions": 0,
+        "does_not": 6
+      },
+      {
+        "prompt": "ten children on a couch",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "the eyes of an owl",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "the feeling of nostalgia",
+        "mentions": 2,
+        "does_not": 4
+      },
+      {
+        "prompt": "three airplanes parked in a row at a terminal",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "three small yellow boxes on a large blue box",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "trees seen through a car window on a rainy day",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "two baseballs next to three tennis balls",
+        "mentions": 6,
+        "does_not": 0
+      },
+      {
+        "prompt": "two friends talking at a cafe",
+        "mentions": 4,
+        "does_not": 2
+      },
+      {
+        "prompt": "two sets of identical twins",
+        "mentions": 0,
+        "does_not": 6
+      },
+      {
+        "prompt": "view of a clock tower on a cloudy day",
+        "mentions": 6,
+        "does_not": 0
+      }
+    ]
+  },
+  "process": {
+    "steps": 600,
+    "steps_not_a_single_batch": [],
+    "invocations_started_before_their_input_completed": 0,
+    "step_seconds_by_model": [
+      {
+        "model": "Flux2Klein",
+        "median": 1459.0,
+        "p99": 1499.0,
+        "max": 1537
+      },
+      {
+        "model": "Gemma4",
+        "median": 193.5,
+        "p99": 245.0,
+        "max": 362
+      },
+      {
+        "model": "Moondream3",
+        "median": 876.5,
+        "p99": 1006.0,
+        "max": 1125
+      }
+    ],
+    "stalled_steps": [],
+    "seeds": {
+      "images": 119700,
+      "missing": 0,
+      "min": 31762,
+      "max": 4294938170,
+      "values_used_more_than_once": 1,
+      "expected_repeats_for_32_bit_seeds": 1.6680092085152864,
+      "sixteenths_min_max": [
+        7320,
+        7621
+      ]
+    }
+  },
+  "embeddings": {
+    "captions": 119700,
+    "without_embedding": 0,
+    "dimension": 256,
+    "non_finite_values": 0,
+    "zero_vectors": 0,
+    "norm_min": 0.9999998807907104,
+    "norm_max": 1.0000001192092896,
+    "identical_caption_pairs": 120359,
+    "identical_caption_min_cosine": 0.9994956851005554
+  },
+  "log": {
+    "resumes": 3,
+    "tracebacks": 0,
+    "above_debug": [
+      {
+        "near": "2026-12-11",
+        "level": "notice",
+        "message": "SIGTERM received - shutting down"
+      },
+      {
+        "near": "2026-12-11",
+        "level": "notice",
+        "message": "SIGTERM received - shutting down"
+      }
+    ],
+    "retried_steps": [],
+    "allocator_warnings_by_date": {}
+  }
+}

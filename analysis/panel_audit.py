@@ -264,6 +264,8 @@ def load(experiment: str) -> tuple[pl.DataFrame, pl.DataFrame, dict[str, np.ndar
                 "completed_at",
                 "text",
             ],
+            # over 100 runs in a batch, the rows polars infers from are all images
+            schema_overrides={"text": pl.String},
             orient="row",
         ).with_columns(
             pl.col("started_at").str.to_datetime(time_zone="UTC"),
@@ -528,6 +530,14 @@ def audit_captions(inv: pl.DataFrame) -> dict:
             "by_network": dict(
                 looping.group_by("network").len().sort("network").iter_rows()
             ),
+            "by_run": looping.group_by("network", "prompt", "run_number")
+            .agg(
+                pl.len().alias("captions"),
+                pl.col("sn").min().alias("first_step"),
+                pl.col("sn").max().alias("last_step"),
+            )
+            .sort("network", "prompt", "run_number")
+            .to_dicts(),
             "examples": sample(looping, tail=True),
         },
         "special_tokens": dict(Counter(t for row in text["special"] for t in row)),
@@ -564,6 +574,7 @@ def audit_captions(inv: pl.DataFrame) -> dict:
 
 
 def audit_process(inv: pl.DataFrame) -> dict:
+    cell = inv.group_by("network").agg(pl.col("run_id").n_unique().alias("cell_runs"))
     steps = (
         inv.group_by("network", "sn", "model")
         .agg(
@@ -590,9 +601,8 @@ def audit_process(inv: pl.DataFrame) -> dict:
     bins = np.bincount((seeds.to_numpy() >> 28).astype(np.int64), minlength=16)
     return {
         "steps": steps.height,
-        "steps_not_a_single_batch_of_40": steps.filter(
-            (pl.col("items") != 40) | (pl.col("batches") != 1)
-        )
+        "steps_not_a_single_batch": steps.join(cell, on="network")
+        .filter((pl.col("items") != pl.col("cell_runs")) | (pl.col("batches") != 1))
         .select("network", "sn", "items", "batches")
         .sort("network", "sn")
         .to_dicts(),
@@ -747,7 +757,7 @@ def main() -> None:
             f"special {row['special_tokens']}, refusals {row['refusals']}, non-latin {row['with_non_latin_script']}"
         )
     print(
-        f"process: {len(p['steps_not_a_single_batch_of_40'])} split steps, "
+        f"process: {len(p['steps_not_a_single_batch'])} split steps, "
         f"{p['invocations_started_before_their_input_completed']} out of order, "
         f"{len(p['stalled_steps'])} stalled, seeds repeated {p['seeds']['values_used_more_than_once']}"
     )
