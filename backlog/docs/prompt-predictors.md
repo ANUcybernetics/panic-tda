@@ -167,8 +167,7 @@ that is something the loop does to a prompt.
 The audit (`many-prompt-dataset.md`) finds no failed run and no empty caption,
 and flags looping Moondream3 captions in 23 runs of 18 prompts. That leaves 115
 prompts. The rule takes more from the abstract end: of the 15 prompts the word
-norms rate below 3.0 it drops 5 (Incomprehensibilities, commonsense, gravity,
-imaginary numbers, inertia). Concreteness and atypicality stay crossed on the
+norms rate below 3.0 it drops 5. Concreteness and atypicality stay crossed on the
 word norms, at -0.03 on Flux2Klein + Gemma4 and 0.04 on Flux2Klein +
 Moondream3. With fewer prompts, the share of the prompt's effect a property has
 to carry rises from 0.20 to about 0.23, taking it to scale with the number of
