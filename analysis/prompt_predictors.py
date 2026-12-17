@@ -49,12 +49,15 @@ property of the prompt can predict.
 
 Checks on the fit, each a refit of the model: atypicality from the dataset's
 own first captions; with the measure of concreteness the rule left out;
-without one-word prompts; without the panel's 20 prompts; and
-on ranks. Looked at and not tested: a slope for each network, twin distance at
+without one-word prompts; without the panel's 20 prompts; with the prompts the
+audit flags kept; and on ranks. Looked at and not tested: a slope for each network, twin distance at
 the first caption as an outcome and as a fourth predictor, and the outcomes by
 PartiPrompts category.
 
-    ./analysis/prompt_predictors.py <dataset export>
+A prompt with an empty or looping caption in any run is left out on both
+networks, read from the export's audit (`panel_audit.py`).
+
+    ./analysis/prompt_predictors.py <dataset export> --audit <its audit>.json
     ./analysis/prompt_predictors.py 01a09e21_parquet --out /tmp/dry.json
 
 The second form is a dry run on the panel's 20 prompts and two runs. It reads
@@ -241,27 +244,50 @@ def noise_share(spread: np.ndarray, runs: int, names: list[str]) -> dict:
     return out
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("export", type=pathlib.Path)
-    parser.add_argument("--panel", type=pathlib.Path, default=PANEL)
-    parser.add_argument("--out", type=pathlib.Path, default=OUT)
-    args = parser.parse_args()
-
-    names = [key(n) for n in NETWORKS]
-    cells, prompts, _ = panel.load_cells(args.export)
-    panel_cells, panel_prompts, _ = panel.load_cells(args.panel)
-    rows = {r["prompt"]: r for r in json.loads(CHOSEN.read_text())}
-    assert set(prompts) <= set(rows), sorted(set(prompts) - set(rows))[:5]
-    runs = cells[names[0]].shape[1]
-
+def outcomes(
+    cells: dict[str, np.ndarray], names: list[str]
+) -> tuple[dict[str, np.ndarray], np.ndarray]:
+    """(network, prompt) outcomes, and each network's jitter."""
     per_network = [measured(cells[n][:, :, : WINDOW[1]]) for n in names]
     outcome = {
         k: np.stack([m[k] for m in per_network])
         for k in per_network[0]
         if k != "jitter"
     }
-    jitter = np.array([m["jitter"].mean() for m in per_network])[:, None]
+    return outcome, np.array([m["jitter"].mean() for m in per_network])[:, None]
+
+
+def flagged_prompts(audit: pathlib.Path | None) -> set[str]:
+    """Prompts with a run the audit flags as holding an empty or looping caption."""
+    if audit is None:
+        return set()
+    captions = json.loads(audit.read_text())["captions"]
+    assert captions["empty_placeholder"] == 0, "the audit does not say which are empty"
+    return {r["prompt"] for r in captions["looping"]["by_run"]}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("export", type=pathlib.Path)
+    parser.add_argument("--audit", type=pathlib.Path)
+    parser.add_argument("--panel", type=pathlib.Path, default=PANEL)
+    parser.add_argument("--out", type=pathlib.Path, default=OUT)
+    args = parser.parse_args()
+    assert args.audit or args.out != OUT, "the dataset is read with its audit"
+
+    names = [key(n) for n in NETWORKS]
+    all_cells, all_prompts, _ = panel.load_cells(args.export)
+    flagged = flagged_prompts(args.audit)
+    assert flagged <= set(all_prompts), sorted(flagged - set(all_prompts))
+    kept = np.array([p not in flagged for p in all_prompts])
+    cells = {n: all_cells[n][kept] for n in names}
+    prompts = [p for p in all_prompts if p not in flagged]
+    panel_cells, panel_prompts, _ = panel.load_cells(args.panel)
+    rows = {r["prompt"]: r for r in json.loads(CHOSEN.read_text())}
+    assert set(all_prompts) <= set(rows), sorted(set(all_prompts) - set(rows))[:5]
+    runs = cells[names[0]].shape[1]
+
+    outcome, jitter = outcomes(cells, names)
     memory = (outcome["position"] - outcome["spread"]) / (outcome["position"] - jitter)
 
     rated = json.loads(RATINGS.read_text())
@@ -269,15 +295,24 @@ def main() -> None:
     chosen = rated["rule"]["concreteness_in_the_fit"]
     other = ({"raters_mean", "word_norms"} - {chosen}).pop()
     measures = {r["prompt"]: r for r in rated["by_prompt"]}
-    concreteness = np.array([measures[p][chosen] for p in prompts])
+    both = np.ones((len(names), 1))
+
+    def predictors(of: list[str]) -> dict[str, np.ndarray]:
+        return {
+            "concreteness": np.array([measures[p][chosen] for p in of]) * both,
+            "atypicality": np.stack(
+                [
+                    [rows[p][f"distance to where runs end, {g}+{c}"] for p in of]
+                    for g, c in NETWORKS
+                ]
+            ),
+            "words": np.log([rows[p]["words"] for p in of]) * both,
+        }
+
+    raw = predictors(prompts)
+    concreteness, stored = raw["concreteness"][0], raw["atypicality"]
     left_out = np.array([measures[p][other] for p in prompts])
     words = np.array([rows[p]["words"] for p in prompts])
-    stored = np.stack(
-        [
-            [rows[p][f"distance to where runs end, {g}+{c}"] for p in prompts]
-            for g, c in NETWORKS
-        ]
-    )
     own = np.stack(
         [
             own_atypicality(
@@ -289,12 +324,6 @@ def main() -> None:
             for n in names
         ]
     )
-    both = np.ones((len(names), 1))
-    raw = {
-        "concreteness": concreteness * both,
-        "atypicality": stored,
-        "words": np.log(words) * both,
-    }
 
     def columns(
         wanted: tuple[str, ...], keep: np.ndarray, ranked: bool = False, **swap
@@ -313,6 +342,7 @@ def main() -> None:
     result: dict = {
         "export": str(args.export),
         "prompts": len(prompts),
+        "prompts_the_audit_leaves_out": sorted(flagged),
         "runs_per_prompt": runs,
         "networks": [panel.short(n) for n in names],
         "concreteness_from": chosen,
@@ -344,6 +374,7 @@ def main() -> None:
         "outcomes": {},
     }
 
+    with_flagged = outcomes(all_cells, names)[0] if flagged else {}
     for name in OUTCOMES:
         y = outcome[name]
         scaled = standard(y)
@@ -380,6 +411,22 @@ def main() -> None:
                     columns(PREDICTORS, everything, concreteness=left_out * both),
                     scaled,
                     PREDICTORS,
+                ),
+                **(
+                    {
+                        "with the prompts the audit flags kept": fitted(
+                            np.stack(
+                                [
+                                    standard(predictors(all_prompts)[k])
+                                    for k in PREDICTORS
+                                ]
+                            ),
+                            standard(with_flagged[name]),
+                            PREDICTORS,
+                        )
+                    }
+                    if flagged
+                    else {}
                 ),
                 "on ranks": fitted(
                     columns(PREDICTORS, everything, ranked=True),

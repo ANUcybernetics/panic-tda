@@ -145,6 +145,8 @@ Each is the same model refitted:
   are single words;
 - without the panel's 20 prompts, whose concreteness was rated by hand and
   whose runs define where a network's runs end;
+- with the prompts the audit flags kept (see "Which runs are read"). This check
+  was added after the audit and before any outcome was read;
 - on ranks.
 
 ## Looked at and not tested
@@ -161,6 +163,16 @@ All of them, if the export passes the audit. A prompt with a run that failed or
 that the audit flags as an empty or looping caption is left out on both
 networks. Runs that slide into images with almost nothing in them are kept:
 that is something the loop does to a prompt.
+
+The audit (`many-prompt-dataset.md`) finds no failed run and no empty caption,
+and flags looping Moondream3 captions in 23 runs of 18 prompts. That leaves 115
+prompts. The rule takes more from the abstract end: of the 15 prompts the word
+norms rate below 3.0 it drops 5 (Incomprehensibilities, commonsense, gravity,
+imaginary numbers, inertia). Concreteness and atypicality stay crossed on the
+word norms, at -0.03 on Flux2Klein + Gemma4 and 0.04 on Flux2Klein +
+Moondream3. With fewer prompts, the share of the prompt's effect a property has
+to carry rises from 0.20 to about 0.23, taking it to scale with the number of
+prompts.
 
 ## Not in this analysis
 
