@@ -13,19 +13,20 @@ in the norms of Brysbaert, Warriner and Kuperman (2014), which undersells a
 concrete thing with an abstract word in its name. Here three raters, each a
 separate session of a language model shown only the prompts and the
 instructions in analysis/prompt_set/ratings/instructions.txt, rate every prompt
-as a whole from 1 to 5, and each person rates the 20 prompts of
-person_sample.json from the same instructions without seeing either score
-(copy template.json to person_<name>.json and fill it in). The raters were
-shown the instructions with "each of 133 short phrases" in the first line.
+as a whole from 1 to 5. The raters were shown the instructions with "each of
+133 short phrases" in the first line. Each person judges every pair of the 20
+prompts in person_sample.json for which is the more concrete
+(analysis/prompt_compare.py, under instructions_pairs.txt, which carries the
+same definition) without seeing either score, and a prompt's score for that
+person is the number of its 19 pairs it was chosen in.
 
 This reports how well the raters agree with each other and with the word
 norms, where the two measures differ most, and how the whole-prompt rating
-sits with the set's other predictors. When the person's ratings are in
-(analysis/prompt_set/ratings/person_<name>.json, {"ratings": {prompt: number}})
-it applies the rule set in backlog/docs/prompt-predictors.md before the two
-were compared: at a Spearman of 0.8 or above between the person's ratings and
-the raters' mean, the fit's concreteness is the raters' mean, and otherwise it
-stays the word norms.
+sits with the set's other predictors. When Ben's comparisons are in
+(analysis/prompt_set/ratings/person_ben.json) it applies the rule set in
+backlog/docs/prompt-predictors.md before the two were compared: at a Spearman
+of 0.8 or above between his scores and the raters' mean, the fit's concreteness
+is the raters' mean, and otherwise it stays the word norms.
 
     ./analysis/prompt_ratings.py
 
@@ -57,6 +58,42 @@ def agreement(a: np.ndarray, b: np.ndarray) -> dict:
         "pearson": float(stats.pearsonr(a, b).statistic),
         "mean_absolute_difference": float(np.abs(a - b).mean()),
         "mean_difference": float((a - b).mean()),
+    }
+
+
+def scores(comparisons: list[dict], sample: list[str]) -> np.ndarray:
+    """How many of its pairs each prompt was chosen in, every pair answered once"""
+    answered = {frozenset((c["first"], c["second"])) for c in comparisons}
+    every = {frozenset(pair) for pair in itertools.combinations(sample, 2)}
+    assert answered == every and len(comparisons) == len(every), (
+        f"{len(comparisons)} comparisons over {len(answered)} pairs, of {len(every)}"
+    )
+    chosen = [c["more_concrete"] for c in comparisons]
+    return np.array([chosen.count(p) for p in sample], dtype=float)
+
+
+def consistency(score: np.ndarray) -> dict:
+    """Circular triads (a over b, b over c, c over a) in one person's choices,
+    and Kendall and Babington Smith's (1940) coefficient: 1 with none, 0 at the
+    most a set of this size can hold"""
+    n = len(score)
+    triads = round(n * (n - 1) * (2 * n - 1) / 12 - float((score**2).sum()) / 2)
+    most = (n**3 - 4 * n) / 24 if n % 2 == 0 else (n**3 - n) / 24
+    return {"circular_triads": triads, "consistency": 1 - triads / most}
+
+
+def with_a_measure(comparisons: list[dict], score: np.ndarray, measure: dict) -> dict:
+    """A person's choices against a score for each prompt: the two orders, and
+    the pairs the score separates in which the person chose its higher prompt"""
+    separated = [c for c in comparisons if measure[c["first"]] != measure[c["second"]]]
+    agreeing = sum(
+        c["more_concrete"] == max(c["first"], c["second"], key=measure.get)
+        for c in separated
+    )
+    return {
+        "spearman": spearman(score, [measure[p] for p in measure]),
+        "pairs_separated": len(separated),
+        "pairs_agreeing": agreeing,
     }
 
 
@@ -118,31 +155,40 @@ def main() -> None:
 
     sample = json.loads((RATINGS / "person_sample.json").read_text())
     at = [prompts.index(p) for p in sample]
-    people = {}
-    for path in sorted(RATINGS.glob("person_*.json")):
-        if path.name == "person_sample.json":
-            continue
-        given = json.loads(path.read_text())["ratings"]
-        assert set(given) == set(sample), sorted(set(given) ^ set(sample))
-        person = np.array([given[p] for p in sample], dtype=float)
-        people[path.stem.removeprefix("person_")] = {
+    measures = {
+        "with_the_raters_mean": dict(zip(sample, mean[at], strict=True)),
+        "with_the_word_norms": dict(zip(sample, norms[at], strict=True)),
+    }
+    answers = {
+        path.stem.removeprefix("person_"): json.loads(path.read_text())["comparisons"]
+        for path in sorted(RATINGS.glob("person_*.json"))
+        if path.name != "person_sample.json"
+    }
+    given = {name: scores(found, sample) for name, found in answers.items()}
+    result["people"] = {
+        name: {
             "prompts": len(sample),
-            "with_the_raters_mean": agreement(person, mean[at]),
-            "with_the_word_norms": agreement(person, norms[at]),
+            "pairs": len(found),
+            **consistency(given[name]),
+            **{
+                key: with_a_measure(found, given[name], measure)
+                for key, measure in measures.items()
+            },
         }
-    result["people"] = people
-    given = {
-        name: np.array(
-            [
-                json.loads((RATINGS / f"person_{name}.json").read_text())["ratings"][p]
-                for p in sample
-            ],
-            dtype=float,
-        )
-        for name in people
+        for name, found in answers.items()
+    }
+    people = result["people"]
+    choice = {
+        name: {frozenset((c["first"], c["second"])): c["more_concrete"] for c in found}
+        for name, found in answers.items()
     }
     result["between_people"] = {
-        f"{a} with {b}": agreement(given[a], given[b])
+        f"{a} with {b}": {
+            "spearman": spearman(given[a], given[b]),
+            "pairs_agreeing": sum(
+                choice[a][pair] == choice[b][pair] for pair in choice[a]
+            ),
+        }
         for a, b in itertools.combinations(given, 2)
     }
     result["raters_mean_with_the_word_norms_on_the_sample"] = agreement(
@@ -178,9 +224,13 @@ def main() -> None:
     )
     for name, v in people.items():
         print(
-            f"{name} with the raters' mean: Spearman {v['with_the_raters_mean']['spearman']:.2f}; with the word norms {v['with_the_word_norms']['spearman']:.2f}"
+            f"{name} with the raters' mean: Spearman {v['with_the_raters_mean']['spearman']:.2f}; with the word norms {v['with_the_word_norms']['spearman']:.2f}; {v['circular_triads']} circular triads"
         )
-    print("rule:", result.get("rule", "waiting for Ben's ratings"))
+    for pair, v in result["between_people"].items():
+        print(
+            f"{pair}: Spearman {v['spearman']:.2f}, {v['pairs_agreeing']} pairs agreeing"
+        )
+    print("rule:", result.get("rule", "waiting for Ben's comparisons"))
 
 
 if __name__ == "__main__":

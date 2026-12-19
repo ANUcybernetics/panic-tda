@@ -51,18 +51,31 @@ as wholes, by a language model with a person's ratings as the check:
   5.2 given only the list of prompts in its own shuffled order and the norms'
   instructions reworded for phrases, rate every prompt from 1 to 5. None is told
   what the ratings are for. A prompt's rating is the mean of the three.
-- **A person's rating.** Ben rates 20 prompts, five from each of four bands of
-  the word-norm score, from the instructions the raters had
-  (`analysis/prompt_set/ratings/instructions.txt`) and without seeing the
-  raters' ratings or the norms' scores for them. Sungyeon rates the same 20
+- **A person's order.** Ben judges every pair of 20 prompts, five from each of
+  four bands of the word-norm score, for which is the more concrete: 190 pairs,
+  each once, in an order and with sides shuffled for him
+  (`analysis/prompt_compare.py`). The definition is the one the raters had
+  (`analysis/prompt_set/ratings/instructions_pairs.txt`), and he sees neither
+  the raters' ratings nor the norms' scores for the 20. A prompt's score is the
+  number of its 19 pairs it was chosen in. Sungyeon judges the same pairs
   independently, which gives the agreement of two people to set beside the
-  agreement of a person with the raters. The rule below uses Ben's ratings
-  only.
+  agreement of a person with the raters, and anyone else who judges them adds
+  to that comparison. The rule below uses Ben's scores only.
 - **The rule, set before the two are compared.** If the raters' mean and Ben's
-  ratings rank the 20 prompts at Spearman 0.8 or above, the predictor is the
+  scores rank the 20 prompts at Spearman 0.8 or above, the predictor is the
   raters' mean rating of the whole prompt, and the word norms are a check.
   Below 0.8, the predictor stays the word norms and the raters' mean is the
   check.
+
+Until 2026-12-19 each person was to rate the 20 from 1 to 5, as the raters did.
+Ben changed that to pairs before anyone had rated, because a place on the scale
+felt arbitrary to him and the rule reads only the order. The raters' mean ties
+some of the 20, and an order that never contradicts it still correlates with it
+at 0.997, so the threshold stands. The change leaves untested whether the
+raters use the scale as a person would; the refit on ranks under "Checks on the
+fit" is the guard against that. One person's choices also give a count of
+circular triads (a over b, b over c, c over a), which is reported as how
+consistent that person was.
 
 The three raters agree with each other at Spearman 0.98--0.99, with a mean
 difference of 0.05--0.06 between any two, which says the rating is stable and
@@ -75,7 +88,7 @@ norms' -0.05. At a correlation of 0.3 between two predictors, one has to carry
 0.22 of the prompt's effect to be told from the other, against 0.20 with none
 (`analysis/prompt_pilot.json`).
 
-<!-- TODO(write-up): check these figures against analysis/prompt_ratings.json, and add Ben's agreement with the raters and which measure the rule chose -->
+<!-- TODO(write-up): check these figures against analysis/prompt_ratings.json, and add Ben's agreement with the raters, his circular triads, the agreement between people, and which measure the rule chose -->
 
 Atypicality comes from a caption that is not in the dataset and from the
 panel's endings, so it shares no run with either outcome. Each predictor is put

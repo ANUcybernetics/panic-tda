@@ -291,7 +291,7 @@ def main() -> None:
     memory = (outcome["position"] - outcome["spread"]) / (outcome["position"] - jitter)
 
     rated = json.loads(RATINGS.read_text())
-    assert "rule" in rated, "the person's ratings are not in: run prompt_ratings.py"
+    assert "rule" in rated, "Ben's comparisons are not in: run prompt_ratings.py"
     chosen = rated["rule"]["concreteness_in_the_fit"]
     other = ({"raters_mean", "word_norms"} - {chosen}).pop()
     measures = {r["prompt"]: r for r in rated["by_prompt"]}
