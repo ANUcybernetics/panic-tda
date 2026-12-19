@@ -5,7 +5,7 @@ status: To Do
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-17T13:15:51Z'
+updated_date: '2026-12-19T05:32:25Z'
 labels:
   - analysis
   - paper
@@ -66,8 +66,8 @@ PILOT ON DATA WE HAVE. The panel's 20 prompts and the follow-up's 5 are too few 
 The analysis was set before the data. backlog/docs/prompt-predictors.md is the specification and analysis/prompt_predictors.py implements it. After the dataset has been read, do not change the model, predictors, outcomes, window or decision rules; anything further goes under the note's "Looked at and not tested".
 
 BEFORE THE DATA IS READ
-1. Ben's 20 concreteness ratings (TASK-114.01) go in analysis/prompt_set/ratings/person_ben.json as `{"ratings": {prompt: number}}`, copied from template.json. He may give them in chat, in the order of person_sample.json. Until he has, do not show him rater_*.json, the by_prompt entries of analysis/prompt_ratings.json, or the word norms for those prompts. If the export is ready and his ratings are not, ask him for them; the fit does not run without them.
-2. Run `./analysis/prompt_ratings.py`. It writes the rule's outcome as `rule.concreteness_in_the_fit`: the raters' mean if its Spearman correlation with Ben's ratings is at least 0.8, the word norms otherwise. Replace the second TODO in prompt-predictors.md with the agreement and the outcome, tick TASK-114.01's criteria, commit and push. Sungyeon's ratings (TASK-114.02, person_sungyeon.json) go through the same script when they arrive and hold nothing up.
+1. Ben judges every pair of the 20 prompts in person_sample.json for which is the more concrete (TASK-114.01): he runs `./analysis/prompt_compare.py ben` in a terminal, 190 pairs, and it writes analysis/prompt_set/ratings/person_ben.json. Until he has, do not show him rater_*.json, the by_prompt entries of analysis/prompt_ratings.json, or the word norms for those prompts. If the export is ready and his choices are not, ask him for them; the fit does not run without them.
+2. Run `./analysis/prompt_ratings.py`. It scores each of the 20 by the pairs it was chosen in and writes the rule's outcome as `rule.concreteness_in_the_fit`: the raters' mean if its Spearman correlation with Ben's scores is at least 0.8, the word norms otherwise. Replace the second TODO in prompt-predictors.md with the agreement, his circular triads and the outcome, tick TASK-114.01's criteria, commit and push. Sungyeon's choices (TASK-114.02, `./analysis/prompt_compare.py sungyeon`) and any other person's go through the same script when they arrive and hold nothing up.
 3. Dry run on the panel: `./analysis/prompt_predictors.py 01a09e21_parquet --out <scratch file>.json` has to run through.
 
 WHEN TASK-115 IS DONE
@@ -102,4 +102,6 @@ ANALYSIS SET BEFORE THE DATA, 2026-12-10 (Claude; backlog/docs/prompt-predictors
 PLAN ACCEPTED, 2026-12-11. Ben accepted backlog/docs/prompt-predictors.md as written, with one addition: the 11 prompts rated 3.0-3.5 by the word norms are to be rated by hand before the export is read, and the hand ratings replace the norms for those prompts in the model.
 
 DATASET READY, 2026-12-18 (Claude). TASK-115's export is audited and nothing in it is missing or broken. The rule in prompt-predictors.md leaves out 18 prompts whose Moondream3 runs hold repetition loops, 5 of them among the 15 the word norms rate below 3.0. A refit with all 133 was added as a check before any outcome was read. The fit waits on Ben's ratings (TASK-114.01).
+
+PERSON CHECK CHANGED TO PAIRS, 2026-12-19 (Ben). Before anyone had rated, Ben replaced the 1 to 5 ratings of the 20 prompts with a choice of the more concrete in each of their 190 pairs, because a place on the scale felt arbitrary to him and the rule reads only the order. The threshold of 0.8 and the sample are unchanged (prompt-predictors.md, "The predictors"). analysis/prompt_compare.py collects the choices and analysis/prompt_ratings.py scores them.
 <!-- SECTION:NOTES:END -->
