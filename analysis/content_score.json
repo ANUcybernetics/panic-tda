@@ -1,0 +1,516 @@
+{
+  "labels": "analysis/content_drift/review_sample.xlsx",
+  "models": {
+    "qwen3-8b": "analysis/content_drift/annotations_sample.parquet",
+    "qwen3-32b": "analysis/content_drift/annotations_sample_qwen3-32b.parquet"
+  },
+  "strata": {
+    "agree": 116,
+    "other_disagree": 45,
+    "element_disagree": 39
+  },
+  "elements": {
+    "qwen3-8b": {
+      "sample_estimate": 0.909,
+      "per_stratum": {
+        "agree": {
+          "acc": 0.912,
+          "n": 57
+        },
+        "other_disagree": {
+          "acc": 1.0,
+          "n": 3
+        },
+        "element_disagree": {
+          "acc": 0.795,
+          "n": 117
+        }
+      },
+      "n": 177
+    },
+    "qwen3-32b": {
+      "sample_estimate": 0.911,
+      "per_stratum": {
+        "agree": {
+          "acc": 0.912,
+          "n": 57
+        },
+        "other_disagree": {
+          "acc": 1.0,
+          "n": 3
+        },
+        "element_disagree": {
+          "acc": 0.803,
+          "n": 117
+        }
+      },
+      "n": 177
+    }
+  },
+  "elements_reworded": {
+    "qwen3-8b": {
+      "acc": 0.818,
+      "n": 22
+    },
+    "qwen3-32b": {
+      "acc": 0.818,
+      "n": 22
+    }
+  },
+  "fields": {
+    "qwen3-8b": {
+      "medium": {
+        "sample_estimate": 0.956,
+        "per_stratum": {
+          "agree": {
+            "acc": 0.95,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 1.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 0.923,
+            "n": 39
+          }
+        },
+        "n": 60
+      },
+      "near_empty": {
+        "sample_estimate": 1.0,
+        "per_stratum": {
+          "agree": {
+            "acc": 1.0,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 1.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 1.0,
+            "n": 39
+          }
+        },
+        "n": 60
+      },
+      "text_in_image": {
+        "sample_estimate": 0.985,
+        "per_stratum": {
+          "agree": {
+            "acc": 1.0,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 1.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 0.923,
+            "n": 39
+          }
+        },
+        "n": 60
+      },
+      "people_count": {
+        "sample_estimate": 0.978,
+        "per_stratum": {
+          "agree": {
+            "acc": 1.0,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 1.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 0.889,
+            "n": 36
+          }
+        },
+        "n": 57
+      },
+      "gender": {
+        "sample_estimate": 0.985,
+        "per_stratum": {
+          "agree": {
+            "acc": 1.0,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 1.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 0.923,
+            "n": 39
+          }
+        },
+        "n": 60
+      },
+      "age": {
+        "sample_estimate": 0.98,
+        "per_stratum": {
+          "agree": {
+            "acc": 1.0,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 1.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 0.897,
+            "n": 39
+          }
+        },
+        "n": 60
+      },
+      "ethnicity_stated": {
+        "sample_estimate": 0.966,
+        "per_stratum": {
+          "agree": {
+            "acc": 0.95,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 1.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 0.974,
+            "n": 39
+          }
+        },
+        "n": 60
+      }
+    },
+    "qwen3-32b": {
+      "medium": {
+        "sample_estimate": 0.946,
+        "per_stratum": {
+          "agree": {
+            "acc": 0.95,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 1.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 0.872,
+            "n": 39
+          }
+        },
+        "n": 60
+      },
+      "near_empty": {
+        "sample_estimate": 1.0,
+        "per_stratum": {
+          "agree": {
+            "acc": 1.0,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 1.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 1.0,
+            "n": 39
+          }
+        },
+        "n": 60
+      },
+      "text_in_image": {
+        "sample_estimate": 0.985,
+        "per_stratum": {
+          "agree": {
+            "acc": 1.0,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 1.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 0.923,
+            "n": 39
+          }
+        },
+        "n": 60
+      },
+      "people_count": {
+        "sample_estimate": 0.748,
+        "per_stratum": {
+          "agree": {
+            "acc": 1.0,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 0.861,
+            "n": 36
+          }
+        },
+        "n": 57
+      },
+      "gender": {
+        "sample_estimate": 0.98,
+        "per_stratum": {
+          "agree": {
+            "acc": 1.0,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 1.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 0.897,
+            "n": 39
+          }
+        },
+        "n": 60
+      },
+      "age": {
+        "sample_estimate": 0.745,
+        "per_stratum": {
+          "agree": {
+            "acc": 1.0,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 0.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 0.846,
+            "n": 39
+          }
+        },
+        "n": 60
+      },
+      "ethnicity_stated": {
+        "sample_estimate": 0.966,
+        "per_stratum": {
+          "agree": {
+            "acc": 0.95,
+            "n": 20
+          },
+          "other_disagree": {
+            "acc": 1.0,
+            "n": 1
+          },
+          "element_disagree": {
+            "acc": 0.974,
+            "n": 39
+          }
+        },
+        "n": 60
+      }
+    }
+  },
+  "misses_qwen3-32b": [
+    {
+      "item": "L007",
+      "element": "travellers (people)",
+      "human": "N",
+      "qwen3-8b": "N",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L014",
+      "element": "a woman",
+      "human": "N",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L015",
+      "element": "two people",
+      "human": "N",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L026",
+      "element": "the bicycle leans against the wall",
+      "human": "Y",
+      "qwen3-8b": "N",
+      "qwen3-32b": "N"
+    },
+    {
+      "item": "L051",
+      "element": "a windowsill or window",
+      "human": "Y",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "N"
+    },
+    {
+      "item": "L055",
+      "element": "travellers (people)",
+      "human": "N",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L061",
+      "element": "a river",
+      "human": "N",
+      "qwen3-8b": "N",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L064",
+      "element": "the firefighters are tackling the fire",
+      "human": "N",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L070",
+      "element": "travellers (people)",
+      "human": "N",
+      "qwen3-8b": "N",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L080",
+      "element": "a forest or heavy vegetation",
+      "human": "N",
+      "qwen3-8b": "N",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L080",
+      "element": "the city being overtaken or transformed",
+      "human": "Y",
+      "qwen3-8b": "N",
+      "qwen3-32b": "N"
+    },
+    {
+      "item": "L108",
+      "element": "a picnic basket",
+      "human": "N",
+      "qwen3-8b": "N",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L117",
+      "element": "the basket is under the tree",
+      "human": "N",
+      "qwen3-8b": "N",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L130",
+      "element": "a doorway or door",
+      "human": "Y",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "N"
+    },
+    {
+      "item": "L143",
+      "element": "a street",
+      "human": "N",
+      "qwen3-8b": "N",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L145",
+      "element": "the bottle is beside the candle",
+      "human": "Y",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "N"
+    },
+    {
+      "item": "L150",
+      "element": "fruit",
+      "human": "Y",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "N"
+    },
+    {
+      "item": "L150",
+      "element": "handmade crafts",
+      "human": "N",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L151",
+      "element": "the man is standing in the doorway",
+      "human": "Y",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "N"
+    },
+    {
+      "item": "L161",
+      "element": "a tree",
+      "human": "Y",
+      "qwen3-8b": "N",
+      "qwen3-32b": "N"
+    },
+    {
+      "item": "L164",
+      "element": "a narrow street",
+      "human": "Y",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "N"
+    },
+    {
+      "item": "L167",
+      "element": "the apple is red",
+      "human": "Y",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "N"
+    },
+    {
+      "item": "L174",
+      "element": "travellers (people)",
+      "human": "Y",
+      "qwen3-8b": "Y",
+      "qwen3-32b": "N"
+    },
+    {
+      "item": "L175",
+      "element": "the city being overtaken or transformed",
+      "human": "Y",
+      "qwen3-8b": "N",
+      "qwen3-32b": "N"
+    },
+    {
+      "item": "L178",
+      "element": "the luggage is colourful",
+      "human": "N",
+      "qwen3-8b": "N",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L181",
+      "element": "a procession or parade",
+      "human": "N",
+      "qwen3-8b": "N",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L200",
+      "element": "a procession or parade",
+      "human": "N",
+      "qwen3-8b": "N",
+      "qwen3-32b": "Y"
+    },
+    {
+      "item": "L200",
+      "element": "a narrow street",
+      "human": "N",
+      "qwen3-8b": "N",
+      "qwen3-32b": "Y"
+    }
+  ]
+}

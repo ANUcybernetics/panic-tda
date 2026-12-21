@@ -23,6 +23,11 @@ Two modes:
     # every Nth text state of one experiment
     CUDA_VISIBLE_DEVICES=2 ~/venvs/annotator/bin/python analysis/content_annotate.py \
         full 01a10613_parquet --every 5
+
+    # a second, larger model on the same sample, to check the first one
+    CUDA_VISIBLE_DEVICES=2 ~/venvs/annotator/bin/python analysis/content_annotate.py \
+        sample 01a09e21_parquet 01a10613_parquet --model Qwen/Qwen3-32B-AWQ \
+        --max-len 4096 --out analysis/content_drift/annotations_sample_qwen3-32b.parquet
 """
 
 import argparse
@@ -104,6 +109,8 @@ def main() -> None:
     ap.add_argument("--every", type=int, default=5, help="full mode: keep every Nth text state")
     ap.add_argument("--limit", type=int, help="annotate only the first N items (smoke test)")
     ap.add_argument("--out", type=pathlib.Path)
+    ap.add_argument("--model", default=MODEL)
+    ap.add_argument("--max-len", type=int, default=6144, help="context length; lower it for a model that nearly fills the GPU")
     args = ap.parse_args()
 
     caps = pl.concat([load_captions(e) for e in args.exports])
@@ -132,8 +139,8 @@ def main() -> None:
     # max_tokens runs out (5 of the first 200 answers). vLLM 0.10.1.1 reads this
     # only as an engine setting; the per-request flag is ignored.
     llm = LLM(
-        model=MODEL,
-        max_model_len=6144,
+        model=args.model,
+        max_model_len=args.max_len,
         gpu_memory_utilization=0.90,
         seed=0,
         guided_decoding_backend="xgrammar",
@@ -175,6 +182,7 @@ def main() -> None:
             rec[f"element_{j}_present"] = ans.get("elements", {}).get(f"e{j}") if j <= len(pe) else None
         for k in [*CHOICES, "ethnicity_or_skin", "main_subject", "setting"]:
             rec[k] = ans.get(k)
+        rec["model"] = args.model
         rec["raw"] = text
         records.append(rec)
 

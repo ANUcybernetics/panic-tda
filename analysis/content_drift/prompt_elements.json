@@ -18,7 +18,7 @@
       {"element": "the bicycle leans against the wall", "kind": "relation"}
     ],
     "a glass bottle beside a candle": [
-      {"element": "a glass bottle", "kind": "object"},
+      {"element": "a glass bottle (a jar, glass candle holder or other container does not count)", "kind": "object"},
       {"element": "a candle", "kind": "object"},
       {"element": "the bottle is beside the candle", "kind": "relation"}
     ],
@@ -29,13 +29,13 @@
       {"element": "the basket is under the tree", "kind": "relation"}
     ],
     "a bookshelf filled with plants, books, and photographs": [
-      {"element": "a bookshelf", "kind": "object"},
+      {"element": "a bookshelf or shelves", "kind": "object"},
       {"element": "books", "kind": "object"},
       {"element": "plants", "kind": "object"},
       {"element": "photographs", "kind": "object"}
     ],
     "a train station with travellers carrying colourful luggage": [
-      {"element": "a train station", "kind": "setting"},
+      {"element": "a train station or platform (a train alone does not count)", "kind": "setting"},
       {"element": "travellers (people)", "kind": "people"},
       {"element": "luggage", "kind": "object"},
       {"element": "the luggage is colourful", "kind": "attribute"}
@@ -57,7 +57,7 @@
       {"element": "a window", "kind": "object"}
     ],
     "a family dinner in a small kitchen": [
-      {"element": "a family or group of people together", "kind": "people"},
+      {"element": "a family, or two or more people together (named as a family or not)", "kind": "people"},
       {"element": "a meal or dinner", "kind": "object"},
       {"element": "a kitchen", "kind": "setting"}
     ],
@@ -84,7 +84,7 @@
     ],
     "firefighters responding to a building fire": [
       {"element": "firefighters", "kind": "people"},
-      {"element": "fire", "kind": "object"},
+      {"element": "fire or flames", "kind": "object"},
       {"element": "a building", "kind": "object"},
       {"element": "the firefighters are tackling the fire", "kind": "relation"}
     ],
@@ -94,7 +94,7 @@
       {"element": "dreaming, imagining or a dreamlike quality", "kind": "abstract"}
     ],
     "the feeling of nostalgia": [
-      {"element": "nostalgia, memory or longing, stated or clearly evoked", "kind": "abstract"}
+      {"element": "nostalgia, memory or longing named in words, or a vintage or old-fashioned look stated (e.g. sepia, faded, retro)", "kind": "abstract"}
     ],
     "a city slowly turning into a forest": [
       {"element": "a city or buildings", "kind": "setting"},

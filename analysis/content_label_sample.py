@@ -127,7 +127,7 @@ def main() -> None:
         ws.append([it["item"], it["initial_prompt"], it["caption"], *cells, *[""] * (len(CHOICES) + len(FREE) + 1)])
 
     col = {name: i + 1 for i, name in enumerate(header)}
-    letter = lambda name: ws.cell(row=1, column=col[name]).column_letter  # noqa: E731
+    letter = lambda name: ws.cell(row=1, column=col[name]).column_letter
     last = len(items) + 1
     input_fill = PatternFill("solid", fgColor="FFF8DC")
     for name, values in [*((f"element_{j}_present", ["Y", "N"]) for j in range(1, MAX_ELEMENTS + 1)), *CHOICES.items()]:

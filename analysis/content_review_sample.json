@@ -1,0 +1,15 @@
+{
+  "seed": 20261221,
+  "a": "analysis/content_drift/annotations_sample.parquet",
+  "b": "analysis/content_drift/annotations_sample_qwen3-32b.parquet",
+  "strata": {
+    "element_disagree": 39,
+    "other_disagree": 45,
+    "agree": 116
+  },
+  "picked": {
+    "element_disagree": 39,
+    "other_disagree": 1,
+    "agree": 20
+  }
+}

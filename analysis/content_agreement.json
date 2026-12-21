@@ -1,0 +1,86 @@
+{
+  "a": "analysis/content_drift/annotations_sample.parquet",
+  "b": "analysis/content_drift/annotations_sample_qwen3-32b.parquet",
+  "n_items": 200,
+  "fields": [
+    {
+      "field": "element_1_present",
+      "n": 200,
+      "agree": 0.92,
+      "kappa": 0.833
+    },
+    {
+      "field": "element_2_present",
+      "n": 192,
+      "agree": 0.948,
+      "kappa": 0.896
+    },
+    {
+      "field": "element_3_present",
+      "n": 184,
+      "agree": 0.935,
+      "kappa": 0.869
+    },
+    {
+      "field": "element_4_present",
+      "n": 80,
+      "agree": 0.925,
+      "kappa": 0.838
+    },
+    {
+      "field": "medium",
+      "n": 200,
+      "agree": 0.935,
+      "kappa": 0.878
+    },
+    {
+      "field": "near_empty",
+      "n": 200,
+      "agree": 0.995,
+      "kappa": 0.798
+    },
+    {
+      "field": "text_in_image",
+      "n": 200,
+      "agree": 0.96,
+      "kappa": 0.728
+    },
+    {
+      "field": "people_count",
+      "n": 200,
+      "agree": 0.855,
+      "kappa": 0.755
+    },
+    {
+      "field": "gender",
+      "n": 200,
+      "agree": 0.905,
+      "kappa": 0.845
+    },
+    {
+      "field": "age",
+      "n": 200,
+      "agree": 0.9,
+      "kappa": 0.83
+    },
+    {
+      "field": "ethnicity_or_skin",
+      "n": 200,
+      "agree": 0.94,
+      "kappa": null
+    },
+    {
+      "field": "main_subject",
+      "n": 200,
+      "agree": 0.3,
+      "kappa": null
+    },
+    {
+      "field": "setting",
+      "n": 200,
+      "agree": 0.31,
+      "kappa": null
+    }
+  ],
+  "n_items_disagreeing": 84
+}
