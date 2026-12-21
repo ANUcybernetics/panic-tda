@@ -1,11 +1,11 @@
 ---
 id: TASK-116
 title: What content does a run lose, and what does it drift toward?
-status: To Do
+status: In Progress
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-09T05:02:08Z'
+updated_date: '2026-12-21T11:30:00Z'
 labels:
   - analysis
   - paper
@@ -72,4 +72,5 @@ FOR AC#1. Keep objects, colours, setting and the people fields for gender and ag
 AGREED WITH BEN 2026-12-09. AC#2 is read as a log-spaced sample of text states (about 8,600 captions, 3.5 GPU-hours) in place of every caption (5.4 GPU-days), with a trimmed schema: objects as names, no counts, no relations, medium only where the caption states it, and a field for intensity language. Skin tone is dropped: captions state it in 0-9% of cases. Hand labels come before the annotator is chosen, weighted toward JoyCaption and Gemma4.
 
 SAMPLE ANNOTATED AND READ, 2026-12-09 (Claude; analysis/caption_annotation.py and caption_content.py with their JSON; write-up backlog/docs/caption-content.md). Gemma4 annotated 8,880 captions, every run of both experiments at log-spaced states. Every reply is usable; 99.7% or more of the words it lists are in the caption. SURVIVAL of a first caption's objects, chance-corrected within a network: 0.67 after one step, 0.40 at state 20, 0.23 at 149 (0.09-0.33), 0.11 at 999. Colours 0.15 at 149. Whether anyone is present 0.73 at 149 and 0.46 at 999. ENDINGS are particular to the network and none is shared: no object is common at state 149 in more than 7 of 16 networks; the largest gains (sky and lightning in Flux2Dev + Gemma4, a galaxy in SD35Medium + Gemma4, a plain background in SD35Medium + Moondream3) reach 4-12 of 20 prompts. People leave with Gemma4 and stay with JoyCaption. PEOPLE: for the four prompts with people as subject, a man 0.45 to 0.39 and a woman 0.44 to 0.41 over 150 states. NOT DONE: AC#1's agreement with a hand-labelled sample (the sheet of 100 is analysis/caption_annotation/for_people.json and nobody has labelled it), so AC#3-5 are reported from an unchecked annotator. AC#2 as written asks for every caption; a sample was annotated (output/caption_annotation/annotations.jsonl, 13 MB, untracked like the exports). The annotator pilot's script and JSON are deleted; its findings are in the note above.
+IN PROGRESS, 2026-12-21 (Sungyeon; branch sungyeon/task-116-content-drift). Sungyeon owns and leads this analysis, as the description says. AC#1: an annotator with a schema built on each prompt's own elements (analysis/content_drift/schema.md, prompt_elements.json; Qwen3-8B via vLLM, greedy, constrained JSON) is scored against 60 hand-labelled captions chosen with a second annotator (Qwen3-32B): element presence 0.91, medium 0.96, gender 0.99, people count 0.98 (analysis/content_score.py and .json). AC#2: every fifth text state of the follow-up (48,000 captions) and the panel (19,200) are annotated with it (the follow-up done, the panel running overnight on 2026-12-21). Next: how long each kind of prompt element survives (objects, attributes, relations, people, abstractions), and the figures of caption-content.md rechecked on the validated annotation, since they come from an annotator not yet checked against people (as that note says). AC#3-6 are to be read again against it before the task closes.
 <!-- SECTION:NOTES:END -->

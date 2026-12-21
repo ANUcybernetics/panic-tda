@@ -1,11 +1,11 @@
 ---
 id: TASK-114
 title: What predicts how much of a prompt a run remembers?
-status: To Do
+status: In Progress
 assignee:
   - sungyeon-hong
 created_date: '2026-12-02T15:00:00Z'
-updated_date: '2026-12-17T13:15:51Z'
+updated_date: '2026-12-21T11:30:00Z'
 labels:
   - analysis
   - paper
@@ -102,4 +102,5 @@ ANALYSIS SET BEFORE THE DATA, 2026-12-10 (Claude; backlog/docs/prompt-predictors
 PLAN ACCEPTED, 2026-12-11. Ben accepted backlog/docs/prompt-predictors.md as written, with one addition: the 11 prompts rated 3.0-3.5 by the word norms are to be rated by hand before the export is read, and the hand ratings replace the norms for those prompts in the model.
 
 DATASET READY, 2026-12-18 (Claude). TASK-115's export is audited and nothing in it is missing or broken. The rule in prompt-predictors.md leaves out 18 prompts whose Moondream3 runs hold repetition loops, 5 of them among the 15 the word norms rate below 3.0. A refit with all 133 was added as a check before any outcome was read. The fit waits on Ben's ratings (TASK-114.01).
+IN PROGRESS, 2026-12-21 (Sungyeon). Sungyeon owns and leads this analysis, as the description says. AC#3-4, modelling TASK-115's data and the write-up, are Sungyeon's to run. Sungyeon is reviewing the plan in backlog/docs/prompt-predictors.md before AC#3 is run.
 <!-- SECTION:NOTES:END -->
