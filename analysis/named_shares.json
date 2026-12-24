@@ -1,0 +1,1068 @@
+{
+ "concepts": {
+  "model": "klpeng/uce-gemma",
+  "revision": "250b1e7efac4fc1ff47532fa998bb753738daa73",
+  "in_use": 328,
+  "images_against_captions_spearman": {
+   "prompt": 0.9066286427064936,
+   "generator": 0.7302202066107553,
+   "captioner": 0.5131354056074233,
+   "pairing": 0.7153555632486139,
+   "chance": 0.868092995923964
+  },
+  "median_share_at_the_end": {
+   "images": {
+    "prompt": 0.3185097183135527,
+    "generator": 0.018826629589360804,
+    "captioner": 0.02401533922318888,
+    "pairing": 0.007703592464304604,
+    "chance": 0.6080587498324623
+   },
+   "captions": {
+    "prompt": 0.29889511225680804,
+    "generator": 0.01476191627674961,
+    "captioner": 0.04670896814950323,
+    "pairing": 0.007501205932662081,
+    "chance": 0.5962806786528365
+   }
+  },
+  "most_decided_by": {
+   "images": {
+    "prompt": [
+     {
+      "concept": "References to cats or the word \u201ccat\u201d",
+      "share_at_start": 0.9483388564646186,
+      "share_at_end": 0.7118158976694788,
+      "seen_in": 0.0434375
+     },
+     {
+      "concept": "Firefighters and fire departments",
+      "share_at_start": 0.9167830671808685,
+      "share_at_end": 0.7051951875931425,
+      "seen_in": 0.0371875
+     },
+     {
+      "concept": "Mentions of \u201capple\u201d (fruit or Apple Inc.)",
+      "share_at_start": 0.9326499559015485,
+      "share_at_end": 0.6866924591927098,
+      "seen_in": 0.058645833333333335
+     },
+     {
+      "concept": "Emergency response and management",
+      "share_at_start": 0.8620175648815801,
+      "share_at_end": 0.6763400217017607,
+      "seen_in": 0.0159375
+     },
+     {
+      "concept": "Bicycle brands, models, and related information",
+      "share_at_start": 0.9301286196398778,
+      "share_at_end": 0.6735899858833627,
+      "seen_in": 0.03885416666666667
+     },
+     {
+      "concept": "Cycling and bicycles",
+      "share_at_start": 0.9146006534729356,
+      "share_at_end": 0.667112537662097,
+      "seen_in": 0.04541666666666667
+     },
+     {
+      "concept": "Food and culinary topics",
+      "share_at_start": 0.9257342817027429,
+      "share_at_end": 0.6473046806517364,
+      "seen_in": 0.12114583333333333
+     },
+     {
+      "concept": "Animal-related content",
+      "share_at_start": 0.8902782613283151,
+      "share_at_end": 0.6210777078081791,
+      "seen_in": 0.049479166666666664
+     }
+    ],
+    "generator": [
+     {
+      "concept": "The word \u201cbackground\u201d and its meanings",
+      "share_at_start": 0.1084373393834709,
+      "share_at_end": 0.18364073509953785,
+      "seen_in": 0.07354166666666667
+     },
+     {
+      "concept": "\u201cOffice\u201d and its meanings",
+      "share_at_start": 0.027001482669005556,
+      "share_at_end": 0.14453669914451633,
+      "seen_in": 0.013020833333333334
+     },
+     {
+      "concept": "The word \u201cbench\u201d and its varied meanings",
+      "share_at_start": 0.02514775495433828,
+      "share_at_end": 0.14014329509872603,
+      "seen_in": 0.005729166666666666
+     },
+     {
+      "concept": "Mentions of the color red, including translations",
+      "share_at_start": 0.011361452953806354,
+      "share_at_end": 0.13903643309792732,
+      "seen_in": 0.013541666666666667
+     },
+     {
+      "concept": "\u201cBlack and white\u201d phrase and concept",
+      "share_at_start": -0.00618809304606751,
+      "share_at_end": 0.12882925965225078,
+      "seen_in": 0.050104166666666665
+     },
+     {
+      "concept": "The word \u201cneon\u201d and its names",
+      "share_at_start": 0.008186767989618555,
+      "share_at_end": 0.11168290262845161,
+      "seen_in": 0.009895833333333333
+     },
+     {
+      "concept": "Mentions of \u201csilhouette\u201d",
+      "share_at_start": 0.06420655231045806,
+      "share_at_end": 0.10777617961567744,
+      "seen_in": 0.015104166666666667
+     },
+     {
+      "concept": "Physical windows, especially architectural and church windows",
+      "share_at_start": 0.03633716205123193,
+      "share_at_end": 0.08977653399610112,
+      "seen_in": 0.015416666666666667
+     }
+    ],
+    "captioner": [
+     {
+      "concept": "Glasses and eyewear",
+      "share_at_start": 0.032816576352444664,
+      "share_at_end": 0.19992089910369246,
+      "seen_in": 0.005
+     },
+     {
+      "concept": "Mentions of the color white",
+      "share_at_start": 0.02947762015975029,
+      "share_at_end": 0.1415805557252083,
+      "seen_in": 0.16875
+     },
+     {
+      "concept": "The word \u201cpot\u201d and pot-related terms",
+      "share_at_start": 0.015778326443955396,
+      "share_at_end": 0.13173377778872009,
+      "seen_in": 0.012604166666666666
+     },
+     {
+      "concept": "The word \u201cbag\u201d and bag/sack equivalents",
+      "share_at_start": 0.00786028991178346,
+      "share_at_end": 0.12624124198478695,
+      "seen_in": 0.014270833333333333
+     },
+     {
+      "concept": "Descriptions of clothing and costumes worn",
+      "share_at_start": 0.013892024585168871,
+      "share_at_end": 0.12610879177307951,
+      "seen_in": 0.011458333333333333
+     },
+     {
+      "concept": "The word \u201ccottage\u201d",
+      "share_at_start": 0.008298696586467596,
+      "share_at_end": 0.11976915303296479,
+      "seen_in": 0.014479166666666666
+     },
+     {
+      "concept": "The word \u201cdark\u201d and its multilingual equivalents",
+      "share_at_start": 0.043319966431302225,
+      "share_at_end": 0.11822808094146028,
+      "seen_in": 0.013125
+     },
+     {
+      "concept": "The word \u201ccafe\u201d and its accented variants",
+      "share_at_start": 0.011360243946659493,
+      "share_at_end": 0.11821514699591891,
+      "seen_in": 0.022083333333333333
+     }
+    ],
+    "pairing": [
+     {
+      "concept": "The word \u201cneon\u201d and its names",
+      "share_at_start": 0.0038086074482084594,
+      "share_at_end": 0.08353006983535886,
+      "seen_in": 0.009895833333333333
+     },
+     {
+      "concept": "The word \u201chold\u201d and its inflected forms",
+      "share_at_start": 0.0012432391200528942,
+      "share_at_end": 0.07620033253127913,
+      "seen_in": 0.0069791666666666665
+     },
+     {
+      "concept": "Thunderstorms and their formation, characteristics, and weather effects",
+      "share_at_start": -0.0012117673013863621,
+      "share_at_end": 0.06797835085176525,
+      "seen_in": 0.006145833333333333
+     },
+     {
+      "concept": "Mentions of lightning",
+      "share_at_start": 0.0020254519566822978,
+      "share_at_end": 0.06587703768777937,
+      "seen_in": 0.021770833333333333
+     },
+     {
+      "concept": "The word \u201cimage\u201d and its variants",
+      "share_at_start": 0.004275931689273209,
+      "share_at_end": 0.06402483811387323,
+      "seen_in": 0.033541666666666664
+     },
+     {
+      "concept": "Mentions of the color red",
+      "share_at_start": -0.0034095826909945376,
+      "share_at_end": 0.06123353254456244,
+      "seen_in": 0.09739583333333333
+     },
+     {
+      "concept": "Mentions of \u201csun\u201d or \u201csolar\u201d",
+      "share_at_start": 0.008172309209087928,
+      "share_at_end": 0.06041588555304377,
+      "seen_in": 0.030625
+     },
+     {
+      "concept": "\u201cNight\u201d and nighttime-related text",
+      "share_at_start": 0.0043575672162187605,
+      "share_at_end": 0.054338997674588815,
+      "seen_in": 0.0571875
+     }
+    ],
+    "chance": [
+     {
+      "concept": "Mentions of \u201cgreen\u201d",
+      "share_at_start": 0.4899875161336979,
+      "share_at_end": 0.8660516442356304,
+      "seen_in": 0.09385416666666667
+     },
+     {
+      "concept": "The word \u201ctower\u201d",
+      "share_at_start": 0.4184797775982396,
+      "share_at_end": 0.8217382206295875,
+      "seen_in": 0.007083333333333333
+     },
+     {
+      "concept": "The word \u201clong\u201d and related forms or compounds",
+      "share_at_start": 0.41102875175040354,
+      "share_at_end": 0.8197390220807628,
+      "seen_in": 0.007083333333333333
+     },
+     {
+      "concept": "Christmas-related text and titles",
+      "share_at_start": 0.3792080584045198,
+      "share_at_end": 0.8190054957103888,
+      "seen_in": 0.016666666666666666
+     },
+     {
+      "concept": "Religious topics and institutions",
+      "share_at_start": 0.24749844434299634,
+      "share_at_end": 0.8167991175370386,
+      "seen_in": 0.008854166666666666
+     },
+     {
+      "concept": "The word \u201chand\u201d or \u201chands\u201d",
+      "share_at_start": 0.4343479878064846,
+      "share_at_end": 0.8150300641166044,
+      "seen_in": 0.01125
+     },
+     {
+      "concept": "\u201cStar\u201d and its translated or related forms",
+      "share_at_start": 0.4248894638338484,
+      "share_at_end": 0.8117316105159469,
+      "seen_in": 0.01
+     },
+     {
+      "concept": "Mentions of the color black",
+      "share_at_start": 0.5274492377292175,
+      "share_at_end": 0.8027524487119633,
+      "seen_in": 0.02666666666666667
+     }
+    ]
+   },
+   "captions": {
+    "prompt": [
+     {
+      "concept": "Firefighters and fire departments",
+      "share_at_start": 0.914161269995371,
+      "share_at_end": 0.7005743268574188,
+      "seen_in": 0.03697916666666667
+     },
+     {
+      "concept": "References to cats or the word \u201ccat\u201d",
+      "share_at_start": 0.924712323672736,
+      "share_at_end": 0.6830333086532724,
+      "seen_in": 0.043333333333333335
+     },
+     {
+      "concept": "Mentions of \u201capple\u201d (fruit or Apple Inc.)",
+      "share_at_start": 0.905738837006838,
+      "share_at_end": 0.6637595705265755,
+      "seen_in": 0.06239583333333333
+     },
+     {
+      "concept": "Bicycle brands, models, and related information",
+      "share_at_start": 0.8841754319663049,
+      "share_at_end": 0.6397651087037602,
+      "seen_in": 0.022604166666666668
+     },
+     {
+      "concept": "The word \u201cbicycle\u201d and bicycle-related text",
+      "share_at_start": 0.8390621432257189,
+      "share_at_end": 0.6198614956131157,
+      "seen_in": 0.0246875
+     },
+     {
+      "concept": "Cycling and bicycles",
+      "share_at_start": 0.8958349608129655,
+      "share_at_end": 0.6198347588964916,
+      "seen_in": 0.044270833333333336
+     },
+     {
+      "concept": "Food and culinary topics",
+      "share_at_start": 0.9083212758455169,
+      "share_at_end": 0.5978091425994454,
+      "seen_in": 0.08625
+     },
+     {
+      "concept": "The word \u201cbike\u201d or \u201cbicycle\u201d",
+      "share_at_start": 0.8306912402709646,
+      "share_at_end": 0.5960017976802335,
+      "seen_in": 0.043958333333333335
+     }
+    ],
+    "generator": [
+     {
+      "concept": "\u201cBlack and white\u201d phrase and concept",
+      "share_at_start": -0.008782950990350494,
+      "share_at_end": 0.13286004953237301,
+      "seen_in": 0.044895833333333336
+     },
+     {
+      "concept": "\u201cOffice\u201d and its meanings",
+      "share_at_start": 0.005756615283421745,
+      "share_at_end": 0.12384781558965237,
+      "seen_in": 0.026354166666666668
+     },
+     {
+      "concept": "\u201cOrange\u201d (the word and color/fruit concept)",
+      "share_at_start": 0.010178178773580066,
+      "share_at_end": 0.11742930629403193,
+      "seen_in": 0.1184375
+     },
+     {
+      "concept": "The word \u201cbench\u201d and its varied meanings",
+      "share_at_start": 0.0184437819823021,
+      "share_at_end": 0.11438514986254017,
+      "seen_in": 0.006458333333333333
+     },
+     {
+      "concept": "Mentions of the color red, including translations",
+      "share_at_start": 0.00034537393345092967,
+      "share_at_end": 0.11162436567646912,
+      "seen_in": 0.010729166666666666
+     },
+     {
+      "concept": "The word \u201cbackground\u201d and its meanings",
+      "share_at_start": 0.026717518529884823,
+      "share_at_end": 0.10390379459087529,
+      "seen_in": 0.10354166666666667
+     },
+     {
+      "concept": "Mentions of the color yellow",
+      "share_at_start": 0.009415358521402597,
+      "share_at_end": 0.09615908280659609,
+      "seen_in": 0.09354166666666666
+     },
+     {
+      "concept": "Restaurant and dining-related text",
+      "share_at_start": 0.01298307553511667,
+      "share_at_end": 0.09501920576871097,
+      "seen_in": 0.019270833333333334
+     }
+    ],
+    "captioner": [
+     {
+      "concept": "Long-form informational prose",
+      "share_at_start": 0.6532645104589719,
+      "share_at_end": 0.711349507571145,
+      "seen_in": 0.050208333333333334
+     },
+     {
+      "concept": "Photography and photographic practice",
+      "share_at_start": 0.4994255114043867,
+      "share_at_end": 0.4647945616722968,
+      "seen_in": 0.16583333333333333
+     },
+     {
+      "concept": "Mentions of photos, photographs, or pictures",
+      "share_at_start": 0.4144392208676355,
+      "share_at_end": 0.4378490801685337,
+      "seen_in": 0.18875
+     },
+     {
+      "concept": "Descriptions and captions of visual content",
+      "share_at_start": 0.2968248806364794,
+      "share_at_end": 0.3787401025442767,
+      "seen_in": 0.19770833333333335
+     },
+     {
+      "concept": "The word \u201cimage\u201d and its variants",
+      "share_at_start": 0.3497193293691183,
+      "share_at_end": 0.333205971026476,
+      "seen_in": 0.0790625
+     },
+     {
+      "concept": "The word \u201cblack\u201d and its translations",
+      "share_at_start": 0.22322903056334822,
+      "share_at_end": 0.2338847640216302,
+      "seen_in": 0.022083333333333333
+     },
+     {
+      "concept": "Festivals and celebrations",
+      "share_at_start": 0.07767330705013406,
+      "share_at_end": 0.22605933801290554,
+      "seen_in": 0.008541666666666666
+     },
+     {
+      "concept": "The word \u201cdark\u201d and its multilingual equivalents",
+      "share_at_start": 0.09932944333658089,
+      "share_at_end": 0.20918216701902737,
+      "seen_in": 0.0315625
+     }
+    ],
+    "pairing": [
+     {
+      "concept": "The word \u201cimage\u201d and its variants",
+      "share_at_start": 0.012010021715337812,
+      "share_at_end": 0.08500436860616373,
+      "seen_in": 0.0790625
+     },
+     {
+      "concept": "The word \u201cneon\u201d and its names",
+      "share_at_start": -0.00044323567274578117,
+      "share_at_end": 0.06788281131314881,
+      "seen_in": 0.0159375
+     },
+     {
+      "concept": "The word \u201chold\u201d and its inflected forms",
+      "share_at_start": -0.0007832219959254562,
+      "share_at_end": 0.05814999461886562,
+      "seen_in": 0.018333333333333333
+     },
+     {
+      "concept": "A single small object or distinct feature",
+      "share_at_start": 0.005127674065913758,
+      "share_at_end": 0.055686112843321374,
+      "seen_in": 0.0134375
+     },
+     {
+      "concept": "The word \u201chand\u201d or \u201chands\u201d",
+      "share_at_start": 0.0003869423226961283,
+      "share_at_end": 0.053007946471740335,
+      "seen_in": 0.02
+     },
+     {
+      "concept": "The word \u201creflection\u201d and its multilingual equivalents",
+      "share_at_start": 0.007539042506396122,
+      "share_at_end": 0.052276427272171896,
+      "seen_in": 0.014583333333333334
+     },
+     {
+      "concept": "Thunderstorms and their formation, characteristics, and weather effects",
+      "share_at_start": 0.0010865255647863402,
+      "share_at_end": 0.05173896148119635,
+      "seen_in": 0.0069791666666666665
+     },
+     {
+      "concept": "Mentions of computers",
+      "share_at_start": 0.00894651523251767,
+      "share_at_end": 0.05072948830776436,
+      "seen_in": 0.005104166666666667
+     }
+    ],
+    "chance": [
+     {
+      "concept": "The word \u201cgreen\u201d",
+      "share_at_start": 0.5105863827947025,
+      "share_at_end": 0.9324916792980467,
+      "seen_in": 0.12864583333333332
+     },
+     {
+      "concept": "The digit 5",
+      "share_at_start": 0.4874296669959438,
+      "share_at_end": 0.8472134156305986,
+      "seen_in": 0.050625
+     },
+     {
+      "concept": "Mentions of October dates",
+      "share_at_start": 0.5314099345482903,
+      "share_at_end": 0.8193584349164678,
+      "seen_in": 0.015208333333333334
+     },
+     {
+      "concept": "Mentions of purple and closely related color terms",
+      "share_at_start": 0.4678446926574698,
+      "share_at_end": 0.8117303939310581,
+      "seen_in": 0.016666666666666666
+     },
+     {
+      "concept": "Digit 6",
+      "share_at_start": 0.41003798386748924,
+      "share_at_end": 0.8006759235118243,
+      "seen_in": 0.029375
+     },
+     {
+      "concept": "\u201cStar\u201d and its translated or related forms",
+      "share_at_start": 0.42375423946568247,
+      "share_at_end": 0.8003184428765912,
+      "seen_in": 0.008958333333333334
+     },
+     {
+      "concept": "The word \u201ctower\u201d",
+      "share_at_start": 0.46823852447109365,
+      "share_at_end": 0.7976942595468416,
+      "seen_in": 0.0084375
+     },
+     {
+      "concept": "First-person plural pronouns (\u201cwe/us/our\u201d)",
+      "share_at_start": 0.3843284349623015,
+      "share_at_end": 0.7891355921460266,
+      "seen_in": 0.007916666666666667
+     }
+    ]
+   }
+  }
+ },
+ "kinds": {
+  "images": {
+   "things": {
+    "words": [
+     "window",
+     "tree",
+     "table",
+     "apple",
+     "flower",
+     "book",
+     "chair",
+     "door",
+     "lamp",
+     "car",
+     "suit",
+     "hat"
+    ],
+    "start": {
+     "prompt": 0.7804771450748826,
+     "generator": 0.007336369185650352,
+     "captioner": 0.0021355780873339686,
+     "pairing": 0.0006395029398665154,
+     "chance": 0.20941140471226663
+    },
+    "end": {
+     "prompt": 0.3800617692008909,
+     "generator": 0.018095816745986763,
+     "captioner": 0.030331221901037892,
+     "pairing": 0.007529953946163467,
+     "chance": 0.5639812382059208
+    },
+    "end_interval": {
+     "prompt": [
+      0.28551044028380484,
+      0.4498472309181934
+     ],
+     "generator": [
+      0.008266463979626954,
+      0.031140080973031652
+     ],
+     "captioner": [
+      0.016097346380635223,
+      0.0504299061254281
+     ],
+     "pairing": [
+      -0.0018651190894774564,
+      0.019498678271731858
+     ],
+     "chance": [
+      0.5024669738519814,
+      0.6461315589613907
+     ]
+    },
+    "odds_fall_by_a_factor_of": 5.530575571186203,
+    "odds_interval": [
+     3.8517509439844537,
+     7.176312530078911
+    ]
+   },
+   "places and materials": {
+    "words": [
+     "street",
+     "city",
+     "forest",
+     "road",
+     "house",
+     "wood",
+     "brick",
+     "grass"
+    ],
+    "start": {
+     "prompt": 0.7813015719926522,
+     "generator": 0.010069385084060032,
+     "captioner": 0.0010502416135575725,
+     "pairing": 0.0014706841547437392,
+     "chance": 0.20610811715498645
+    },
+    "end": {
+     "prompt": 0.35296541254355374,
+     "generator": 0.015321217745271915,
+     "captioner": 0.017388379191815337,
+     "pairing": 0.008930515003756481,
+     "chance": 0.6053944755156024
+    },
+    "end_interval": {
+     "prompt": [
+      0.22577834243096423,
+      0.4493605258805381
+     ],
+     "generator": [
+      0.004599147521191884,
+      0.030050557257185428
+     ],
+     "captioner": [
+      0.0037323773544227076,
+      0.035572835196270365
+     ],
+     "pairing": [
+      -0.004293640431510481,
+      0.022582412941178888
+     ],
+     "chance": [
+      0.5211810764457753,
+      0.7198765419684411
+     ]
+    },
+    "odds_fall_by_a_factor_of": 6.501744593478303,
+    "odds_interval": [
+     4.581598967384444,
+     9.3601708064063
+    ]
+   },
+   "sky and weather": {
+    "words": [
+     "cloud",
+     "sun",
+     "smoke",
+     "rain",
+     "fire",
+     "storm",
+     "night",
+     "star"
+    ],
+    "start": {
+     "prompt": 0.7301650387561708,
+     "generator": 0.012628974414937679,
+     "captioner": 0.0055491913074555005,
+     "pairing": 0.0031678685518887993,
+     "chance": 0.24848892696954739
+    },
+    "end": {
+     "prompt": 0.34988575937881955,
+     "generator": 0.009323737937526222,
+     "captioner": 0.026238205220878216,
+     "pairing": 0.02541015007430975,
+     "chance": 0.5891421473884662
+    },
+    "end_interval": {
+     "prompt": [
+      0.2170889177312449,
+      0.4345090397797427
+     ],
+     "generator": [
+      -0.0018261126993206346,
+      0.02159613461875555
+     ],
+     "captioner": [
+      0.013181063084612874,
+      0.04110561749058821
+     ],
+     "pairing": [
+      0.012202118331802155,
+      0.044963533329096826
+     ],
+     "chance": [
+      0.5134449706784259,
+      0.7047267768320132
+     ]
+    },
+    "odds_fall_by_a_factor_of": 4.94775083197862,
+    "odds_interval": [
+     3.3075347858131754,
+     7.1882715682453275
+    ]
+   },
+   "colours": {
+    "words": [
+     "red",
+     "blue",
+     "green",
+     "yellow",
+     "black",
+     "white",
+     "orange",
+     "purple"
+    ],
+    "start": {
+     "prompt": 0.549606101233137,
+     "generator": 0.007946292403377339,
+     "captioner": 0.0061588682683633815,
+     "pairing": 0.0019980365113557675,
+     "chance": 0.43429070158376665
+    },
+    "end": {
+     "prompt": 0.1748567062673443,
+     "generator": 0.050642169918334964,
+     "captioner": 0.0159185505864095,
+     "pairing": 0.016181667026858415,
+     "chance": 0.7424009062010528
+    },
+    "end_interval": {
+     "prompt": [
+      0.1194098908847586,
+      0.22042912119851998
+     ],
+     "generator": [
+      0.03329610715831367,
+      0.0688941463899611
+     ],
+     "captioner": [
+      0.005136833868954692,
+      0.026771471465050857
+     ],
+     "pairing": [
+      -0.00034159574794887036,
+      0.03502613691671187
+     ],
+     "chance": [
+      0.705391090027992,
+      0.785521491092658
+     ]
+    },
+    "odds_fall_by_a_factor_of": 5.373128341372339,
+    "odds_interval": [
+     3.9818066799045053,
+     7.344311050823321
+    ]
+   },
+   "people": {
+    "words": [
+     "woman",
+     "child"
+    ],
+    "start": {
+     "prompt": 0.630705482375313,
+     "generator": -0.001462701995890026,
+     "captioner": 0.007468058335544687,
+     "pairing": -0.002276084462533338,
+     "chance": 0.36556524574756566
+    },
+    "end": {
+     "prompt": 0.3137188678674182,
+     "generator": 0.0012447147950522053,
+     "captioner": 0.04580112009472977,
+     "pairing": 0.00377949706230965,
+     "chance": 0.6354558001804902
+    },
+    "end_interval": {
+     "prompt": [
+      0.1933628602453211,
+      0.4103610075602834
+     ],
+     "generator": [
+      -0.010357921821283537,
+      0.013782456981248288
+     ],
+     "captioner": [
+      0.012313593561957919,
+      0.08212669056864483
+     ],
+     "pairing": [
+      -0.016012337033994788,
+      0.025963083310749844
+     ],
+     "chance": [
+      0.5396132253481816,
+      0.7568013245784023
+     ]
+    },
+    "odds_fall_by_a_factor_of": 3.4946719524443233,
+    "odds_interval": [
+     1.7595581736720585,
+     6.879238802235148
+    ]
+   }
+  },
+  "captions": {
+   "things": {
+    "words": [
+     "window",
+     "tree",
+     "table",
+     "apple",
+     "flower",
+     "book",
+     "chair",
+     "door",
+     "lamp",
+     "car",
+     "suit",
+     "hat"
+    ],
+    "start": {
+     "prompt": 0.7443995608291711,
+     "generator": 0.002952544605237475,
+     "captioner": 0.020462871862892387,
+     "pairing": 5.216878236612379e-05,
+     "chance": 0.23213285392033287
+    },
+    "end": {
+     "prompt": 0.36327009118500825,
+     "generator": 0.018033653872189505,
+     "captioner": 0.051506345482581685,
+     "pairing": 0.006850339065615827,
+     "chance": 0.5603395703946046
+    },
+    "end_interval": {
+     "prompt": [
+      0.2776983308490031,
+      0.4219610158838299
+     ],
+     "generator": [
+      0.008471388684701,
+      0.02936164900359477
+     ],
+     "captioner": [
+      0.04107513656936619,
+      0.07220881743577874
+     ],
+     "pairing": [
+      -0.0031287942277150723,
+      0.017728630249125927
+     ],
+     "chance": [
+      0.5019872770072137,
+      0.6396876426676609
+     ]
+    },
+    "odds_fall_by_a_factor_of": 4.946421797747138,
+    "odds_interval": [
+     3.480059347690362,
+     6.385829946576203
+    ]
+   },
+   "places and materials": {
+    "words": [
+     "street",
+     "city",
+     "forest",
+     "road",
+     "house",
+     "wood",
+     "brick",
+     "grass"
+    ],
+    "start": {
+     "prompt": 0.7569908139377939,
+     "generator": 0.002236072345981566,
+     "captioner": 0.022752194161248192,
+     "pairing": 0.00021111662146448414,
+     "chance": 0.2178098029335119
+    },
+    "end": {
+     "prompt": 0.3780640348371376,
+     "generator": 0.015758695045856606,
+     "captioner": 0.04505217901635036,
+     "pairing": 0.0036214409490985255,
+     "chance": 0.5575036501515568
+    },
+    "end_interval": {
+     "prompt": [
+      0.24600404829804523,
+      0.46008625161176725
+     ],
+     "generator": [
+      0.006160084924369496,
+      0.030062566018265912
+     ],
+     "captioner": [
+      0.03000118173241368,
+      0.06318691159220508
+     ],
+     "pairing": [
+      -0.006687343417997882,
+      0.013852287767607632
+     ],
+     "chance": [
+      0.4796742865565744,
+      0.6783448566585016
+     ]
+    },
+    "odds_fall_by_a_factor_of": 5.125019681154328,
+    "odds_interval": [
+     3.298802482209739,
+     7.220012467620768
+    ]
+   },
+   "sky and weather": {
+    "words": [
+     "cloud",
+     "sun",
+     "smoke",
+     "rain",
+     "fire",
+     "storm",
+     "night",
+     "star"
+    ],
+    "start": {
+     "prompt": 0.7242651488723292,
+     "generator": 0.004614838726454729,
+     "captioner": 0.014138372940422311,
+     "pairing": 0.0013969971871121381,
+     "chance": 0.25558464227368166
+    },
+    "end": {
+     "prompt": 0.34309835372277725,
+     "generator": 0.013690190586893101,
+     "captioner": 0.03693316401631513,
+     "pairing": 0.021786259845489302,
+     "chance": 0.5844920318285253
+    },
+    "end_interval": {
+     "prompt": [
+      0.20455117459501287,
+      0.4315113406518763
+     ],
+     "generator": [
+      0.004063797734352944,
+      0.02863070341971486
+     ],
+     "captioner": [
+      0.025138875189682892,
+      0.050535315736770364
+     ],
+     "pairing": [
+      0.009049853634478067,
+      0.04427240507216467
+     ],
+     "chance": [
+      0.5107989762655119,
+      0.6998682173829526
+     ]
+    },
+    "odds_fall_by_a_factor_of": 4.82750569065684,
+    "odds_interval": [
+     3.2640921126120332,
+     6.874416562065849
+    ]
+   },
+   "colours": {
+    "words": [
+     "red",
+     "blue",
+     "green",
+     "yellow",
+     "black",
+     "white",
+     "orange",
+     "purple"
+    ],
+    "start": {
+     "prompt": 0.4877041152432093,
+     "generator": 0.002853900521381559,
+     "captioner": 0.012837095930920911,
+     "pairing": 0.002196916259862644,
+     "chance": 0.49440797204462555
+    },
+    "end": {
+     "prompt": 0.14285226929939795,
+     "generator": 0.053317785397374036,
+     "captioner": 0.029770449003956173,
+     "pairing": 0.01468231149099195,
+     "chance": 0.7593771848082799
+    },
+    "end_interval": {
+     "prompt": [
+      0.09354017411056983,
+      0.18108251746520238
+     ],
+     "generator": [
+      0.03680125092060571,
+      0.06936890929385371
+     ],
+     "captioner": [
+      0.016682660813028712,
+      0.04203048511467212
+     ],
+     "pairing": [
+      -0.001389716407142585,
+      0.03414612182165389
+     ],
+     "chance": [
+      0.7284144675613639,
+      0.7971642833727147
+     ]
+    },
+    "odds_fall_by_a_factor_of": 5.243742490999711,
+    "odds_interval": [
+     3.766630882017418,
+     7.294715375206246
+    ]
+   },
+   "people": {
+    "words": [
+     "woman",
+     "child"
+    ],
+    "start": {
+     "prompt": 0.6012316527211681,
+     "generator": -0.0013533642091307606,
+     "captioner": 0.011576622600949948,
+     "pairing": -0.003012093399741963,
+     "chance": 0.3915571822867546
+    },
+    "end": {
+     "prompt": 0.3316788877987691,
+     "generator": 0.004442113759561807,
+     "captioner": 0.0434303706790173,
+     "pairing": -0.002408503169405487,
+     "chance": 0.6228571309320574
+    },
+    "end_interval": {
+     "prompt": [
+      0.19221113653403593,
+      0.44900359547317015
+     ],
+     "generator": [
+      -0.006745774300989901,
+      0.016257799720444315
+     ],
+     "captioner": [
+      0.008967909332850724,
+      0.07887329519340251
+     ],
+     "pairing": [
+      -0.019944108904744212,
+      0.01728633606087571
+     ],
+     "chance": [
+      0.5124250266744,
+      0.7643663066035049
+     ]
+    },
+    "odds_fall_by_a_factor_of": 2.883482064991976,
+    "odds_interval": [
+     1.4570122462247403,
+     5.460031564819406
+    ]
+   }
+  }
+ }
+}
