@@ -89,8 +89,9 @@ within-condition variation is attributable. Batched steps use per-item
 generators, so an image depends only on its own seed.
 
 Every model is pinned to an explicit upstream revision (`_REVISIONS` in
-`priv/python/panic_models.py`). Only text is embedded: every second state in an
-alternating network is text, and a caption represents the image before it.
+`priv/python/panic_models.py`). The pipeline embeds only text: every second state
+in an alternating network is text, and a caption represents the image before it.
+`analysis/image_embedding.py` embeds the images of the panel and the follow-up.
 
 ### Approximate model run times
 

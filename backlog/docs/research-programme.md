@@ -143,8 +143,9 @@ Each has its JSON beside the script.
   to score the 60 pairs set aside for them (`judged_similarity.py`).
 - **The image side moves the same way.** Compressed image size is subdiffusive
   and ages, and ranks the six follow-up networks as the captions do (0.94 for
-  the ageing exponent). It does not confirm how much of a prompt is remembered
-  (`image_side.py`).
+  the ageing exponent) (`image_side.py`). Embedded directly, the images remember
+  0.32 of a prompt at the end of the panel against the captions' 0.39, and rank
+  networks (0.89) and prompts (0.97) alike (`image_robustness.py`).
 - **Runs are confined.** From state 150 over the next 800, a run moves
   0.20--0.36 while the distance to its twin grows 0.01--0.12. Late in a run it
   sits within two jitters of where it was fifty states earlier 33--75% of the
@@ -186,6 +187,23 @@ Each has its JSON beside the script.
   background) and reaches about half the prompts at most. The gender a
   caption states does not shift. The annotator is not yet checked against
   people's labels (`caption-content.md`).
+
+### Who decides: a shorter account of the same runs
+
+Both experiments cross every generator, captioner and prompt, so the spread
+between runs divides into the prompt's part, the models' and chance's
+(`who-decides.md`).
+
+- On images the prompt's share falls from 81% to 29% over the panel and chance's
+  rises from 18% to 66%. At 1,000 states they are 19% and 72%.
+- The odds of the prompt against chance fall by about a quarter each time a
+  run's age doubles. Two numbers fitted to 150 states put memory at 1,000 within
+  0.04.
+- Neither model has more than 2% of the spread between the panel's images. But
+  networks keep different parts of a prompt: what it does in every network falls
+  to 5% by 1,000 states.
+- It says nothing of how a run moves. A trap model or a spread of lifetimes does
+  that about equally well with three numbers shared by all networks.
 
 ### The old deep runs: a run covers its region, given long enough
 
@@ -294,7 +312,7 @@ variants' (TASK-101).
 | TASK-93 seed recording            | closed                  | attributable within-condition variation; RQ2 rests on it        |
 | TASK-117 a model of the curves    | written up              | a trap model passes the out-of-sample test; three misses listed |
 | TASK-116 content of the captions  | open, sample annotated  | survival and endings written up; hand labels are next           |
-| TASK-118 embedder and judgement   | open, people's scores   | holds under BGE-M3 and a model judge, but for convergence       |
+| TASK-118 embedder and judgement   | open, people's scores   | holds under BGE-M3, a model judge and on the images             |
 | TASK-112, 113 seed and length     | closed                  | neither a fixed seed nor a quarter of the words moves jitter    |
 | TASK-114, 115 predictors          | open, dataset complete  | 133 prompts by 3 runs on two networks; the fit is next          |
 | TASK-111 text-only and history    | deferred                | the arms that move toward Kong et al.'s design                  |
@@ -318,7 +336,7 @@ None of this is a paper claim, but the results rest on it.
 - every model is pinned to a revision (TASK-84)
 - inference is batched, and a transient CUDA error retries the step (TASK-74,
   TASK-78, TASK-79; `model-optimisation-log.md`)
-- only text is embedded, since every second state in an alternating network
+- the pipeline embeds only text, since every second state in an alternating network
   is already text
 
 The audits (`panel-audit.md`, `follow-up-audit.md`) regenerated stored images,

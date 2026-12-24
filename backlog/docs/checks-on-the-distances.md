@@ -4,17 +4,19 @@ Written 2026-12-09 for TASK-118, on the panel (experiment `01a09e21`: 16
 networks, 20 prompts, two runs per prompt, 150 text states) and the long
 follow-up (`01a10613`: 6 networks, 5 prompts, eight runs per prompt, 1,000 text
 states). Every number in `drift-and-memory.md` is a cosine distance between
-captions embedded by Qwen3Embed. Three checks ask whether those results would
+captions embedded by Qwen3Embed. Four checks ask whether those results would
 be found with another ruler: a second embedder, a judge who reads the captions,
-and a measurement on the images that never passes through a caption. The terms
+an embedding of the images themselves, and the images' compressed size. The terms
 are in `glossary.md`.
 
 ## In short
 
-- **The description of a run holds under all three checks.** Memory falls over
+- **The description of a run holds under every check.** Memory falls over
   a run, jitter is most of a step, and displacement grows more slowly than a
   random walk's and slows with age, under both embedders in every network. The
   slow, ageing movement is also in the compressed size of the images.
+- **Memory is in the images.** Embedded directly, they remember about as much of
+  a prompt as the captions do, and rank networks and prompts the same way.
 - **Embedding distance tracks judged similarity of the scenes.** Both embedders
   rank a blind judge's scene scores at Spearman 0.92--0.97 within a captioner.
 - **Convergence of different prompts is small and belongs to a few runs.** The
@@ -26,21 +28,19 @@ are in `glossary.md`.
 - **Single pairs are less safe than averages.** Pair by pair the two embedders
   rank distances at Spearman 0.64. Results averaged over many pairs carry over,
   and readings of one pair or one run do not.
-- **Two things are still owed.** No person has scored a pair, and the image
-  side has one scalar per image, which cannot confirm how much of a prompt is
-  remembered.
+- **People's scores are still owed.** No person has scored a pair.
 
 ## Which results hold
 
-| result                                               | second embedder                | judged similarity           | image size                    |
-| ---------------------------------------------------- | ------------------------------ | --------------------------- | ----------------------------- |
-| memory falls over a run                              | holds, 16 of 16 and 6 of 6     | not tested                  | memory positive, 6 of 6       |
-| jitter is most of a step                             | holds, 16 of 16                | not tested                  | not tested                    |
-| displacement grows more slowly than a random walk's  | holds, 6 of 6 (exponent 0.43)  | not tested                  | holds (exponent 0.34--0.63)   |
-| movement slows with age                              | holds, 6 of 6                  | not tested                  | holds, ranks networks at 0.94 |
-| order of networks and of prompts by memory           | holds (Spearman 0.93 and 0.97) | not tested                  | does not carry over (+0.31)   |
-| distance means difference in what is described       | n/a                            | holds (0.92--0.97)          | n/a                           |
-| runs of different prompts end closer than they start | 5 of 16 and 1 of 6 networks    | a few pairs do, most do not | not tested                    |
+| result                                               | second embedder                | judged similarity           | image size                    | image embedding |
+| ---------------------------------------------------- | ------------------------------ | --------------------------- | ----------------------------- | --- |
+| memory falls over a run                              | holds, 16 of 16 and 6 of 6     | not tested                  | memory positive, 6 of 6       | holds, 16 of 16 and 6 of 6 |
+| jitter is most of a step                             | holds, 16 of 16                | not tested                  | not tested                    | holds, 16 of 16 |
+| displacement grows more slowly than a random walk's  | holds, 6 of 6 (exponent 0.43)  | not tested                  | holds (exponent 0.34--0.63)   | holds, 6 of 6 (exponent 0.52) |
+| movement slows with age                              | holds, 6 of 6                  | not tested                  | holds, ranks networks at 0.94 | holds, 6 of 6 |
+| order of networks and of prompts by memory           | holds (Spearman 0.93 and 0.97) | not tested                  | does not carry over (+0.31)   | holds (0.89 and 0.97) |
+| distance means difference in what is described       | n/a                            | holds (0.92--0.97)          | n/a                           | n/a |
+| runs of different prompts end closer than they start | 5 of 16 and 1 of 6 networks    | a few pairs do, most do not | not tested                    | 10 of 16 and 5 of 6 networks |
 
 ## A second embedder
 
@@ -100,7 +100,36 @@ change pair by pair (Spearman -0.58 and -0.52). So the convergence Qwen3Embed
 reports is real and is the arrival of a few runs at a place they share, which a
 mean over all pairs dilutes.
 
-## The images
+## The images, embedded
+
+`analysis/image_embedding.py` embeds every image and caption of both experiments
+with EmbeddingGemma 2, which holds images and texts in one space, and
+`analysis/image_robustness.py` puts them through the comparison made for BGE-M3.
+
+| Median over networks | Qwen3Embed, captions | EmbeddingGemma 2, images | Rank agreement over networks |
+| --- | --- | --- | --- |
+| panel: memory at the end | 0.39 | 0.32 | 0.89 |
+| panel: jitter as a share of a step | 0.80 | 0.82 | -0.44 |
+| panel: stranger distance, end over start | 0.97 | 0.99 | 0.11 |
+| follow-up: memory at 1,000 | 0.24 | 0.20 | 0.94 |
+| follow-up: lag exponent | 0.50 | 0.52 | 0.77 |
+| follow-up: ageing exponent | 0.45 | 0.47 | 0.83 |
+| follow-up: stranger distance, end over start | 0.94 | 0.95 | -0.03 |
+
+Memory falls and jitter is most of a step in all 16 panel networks. Memory is
+still falling after state 400, and displacement is subdiffusive and ages, in all
+6 follow-up networks. The panel's prompts rank at 0.97 by memory. Two things
+differ. Which networks have the most jitter does not carry over, so that order
+belongs to the captions. And different prompts end closer together in 10 of 16
+panel networks and 5 of 6 follow-up networks, but not in the same networks as on
+the captions.
+
+In the pilot (`analysis/concept_encoder_pilot.py`) the labelled concepts read
+off the images put different prompts slightly closer at the end in 15 of 16
+panel networks (median 0.98), so the size of any convergence depends on the
+ruler here too.
+
+## The images' compressed size
 
 `analysis/image_side.py` puts the logarithm of each image's compressed size
 through the same statistics on the six follow-up networks. Its semivariogram
@@ -113,15 +142,13 @@ ageing movement is not made by the captioner or the embedder.
 Memory in size is positive in every network (0.17--0.53 at the end) and does
 not rank the networks as caption memory does (+0.31), and which prompts' runs
 sit furthest apart does not carry over at all (+0.01 over 30 prompt-and-network
-pairs). One number per image is too little to confirm how much of a prompt is
-remembered.
+pairs). One number per image is too little to say how much of a prompt is
+remembered. The embedding above does.
 
 ## What is still owed
 
 - People's scores. `analysis/judged_similarity/for_people.json` holds 60 of
   the calibration pairs with blank scene and manner fields, to check the model
   judge. Until then the judge is one model.
-- An image embedding, if the paper is to claim that memory is in the images
-  and not only in the captions.
 - A check of the manner of describing. The judge's manner score does not
   repeat, so whether runs converge in style is open.
