@@ -556,7 +556,7 @@ def draw(result: dict) -> None:
             ("in every network", BLUE, "the prompt, in every network"),
             ("in one network only", LIGHT_BLUE, "the prompt, in this network only"),
             ("models", AQUA, "the models themselves"),
-            ("chance", ORANGE, "chance (the seeds)"),
+            ("chance", ORANGE, "the seed"),
         )
         for part, colour, label in bands:
             high = low + share[part] * spread
@@ -592,7 +592,7 @@ def draw(result: dict) -> None:
     ax.set_yticks([0.25, 0.5, 1, 2, 4], ["1:4", "1:2", "1:1", "2:1", "4:1"])
     ax.minorticks_off()
     ax.set_xlabel("times round the loop", color=SECONDARY, fontsize=9)
-    ax.set_title("Odds of the prompt against chance\nin the 1,000-state runs", loc="left", color=INK, fontsize=10)  # fmt: skip
+    ax.set_title("Odds of the prompt against the seed\nin the 1,000-state runs", loc="left", color=INK, fontsize=10)  # fmt: skip
     ax.legend(loc="lower left", frameon=False, fontsize=8.5, labelcolor=SECONDARY)
     panel.FIGURES = OUT.with_suffix("")
     panel.save(fig, "shares")
