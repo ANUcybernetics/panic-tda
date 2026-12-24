@@ -202,6 +202,9 @@ between runs divides into the prompt's part, the models' and chance's
 - Neither model has more than 2% of the spread between the panel's images. But
   networks keep different parts of a prompt: what it does in every network falls
   to 5% by 1,000 states.
+- Followed object by object, two runs of a prompt in one network lose mostly the
+  same things (0.64 on a scale where 0 is independent losses) and runs in networks
+  that share no model much less so (0.31).
 - It says nothing of how a run moves. A trap model or a spread of lifetimes does
   that about equally well with three numbers shared by all networks.
 

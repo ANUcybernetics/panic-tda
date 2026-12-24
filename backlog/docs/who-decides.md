@@ -13,6 +13,7 @@ here is its number of times round the loop, which is its text state plus one.
 | --- | --- | --- |
 | the split, the law and variety | `analysis/who_decides.py` | `analysis/who_decides.json`, figure in `analysis/who_decides/` |
 | the split along named concepts | `analysis/named_shares.py` | `analysis/named_shares.json` |
+| which objects two runs lose | `analysis/same_losses.py` | `analysis/same_losses.json` |
 | one spread of lifetimes, against the trap model | `analysis/lifetimes.py` | `analysis/lifetimes.json` |
 | the image vectors, and checks on them | `analysis/image_embedding.py` | `analysis/image_embedding.json` |
 
@@ -29,8 +30,10 @@ here is its number of times round the loop, which is its text state plus one.
 - **The models' own share is small, but networks keep different parts of a
   prompt.** What a prompt does in every network falls from 68% of the spread to
   5% over 1,000 states. What it does in one network only stays near 15%.
-- **A prompt mostly loses its hold and gains nothing new.** What two runs of a
-  prompt share in their images at state 150 was already in their first images.
+- **Two runs of a prompt lose mostly the same things, and networks different
+  ones.** Followed object by object, twins agree on what they keep about twice as
+  well as runs in networks that share no model. Twins also come to share new
+  things: about a quarter of what they share at the end of the panel.
 - **The prompt keeps the things in a picture better than its colours.** Colours
   start with more chance in them. They do not fade faster.
 
@@ -127,19 +130,41 @@ error in memory after state 150.
 
 ## What a prompt loses
 
-Compare one run's first image with its twin's later ones. If a prompt only loses
-its hold, and both runs lose the same things, what they share across that gap
-equals what they share late: 100%. If each run lost things of its own it would
-be more. If the prompt gave its runs something new it would be less.
+`analysis/same_losses.py` follows the objects that the first captions of both
+runs of a pair list (the annotations of `caption-content.md`). Selectivity says
+whether the two runs keep the same ones, given how many each keeps: 0 if their
+losses are independent, 1 if they are as alike as the counts allow. The panel is
+read over states 20--149 and the follow-up over 250--999.
 
-- Between twins it is 103% (96--110) at the end of the panel, against 163% for
-  independent losses. At 1,000 states it is 84% (72--98), so by then a small
-  part of what twins share is new.
-- Between networks it is 184% (172--201) at the end of the panel, against 211%.
-  Two networks given one prompt lose mostly different parts of it.
+| Runs of one prompt in | Panel | Follow-up |
+| --- | --- | --- |
+| the same network (twins) | 0.64 (0.58--0.68) | 0.71 (0.64--0.78) |
+| networks that share a captioner | 0.42 (0.36--0.47) | 0.41 (0.31--0.50) |
+| networks that share a generator | 0.42 (0.36--0.47) | 0.29 (0.14--0.43) |
+| networks that share neither | 0.31 (0.24--0.38) | 0.31 (0.17--0.44) |
 
-Two runs that lose the same thing have moved together, which is enough to
-explain why twins move together early (`drift-and-memory.md`).
+- **Some things last in any network, and more depends on which network it is.**
+  Losses are alike even between networks that share no model, and most alike
+  between twins. The test was set before it was run: twins above 0, above every
+  other pairing, and above half the ceiling. It passes all three. The ceiling, a
+  run against itself one state later, is 0.95 when an object counts as kept if
+  its noun is anywhere in the caption, and twins score 0.63 on that reading.
+- **It is not only a network's habits.** Leaving out what a network often shows
+  whatever the prompt raises the twins' figure to 0.73 on the panel. That control
+  and leaving out the prompt's own words (0.63) keep the order. The first was
+  added after the test was read.
+- **Twins also gain things in common.** Of the objects twins share beyond what
+  strangers share, 58% (52--63) were in both first captions of the panel's runs,
+  16% in one and 27% (22--32) in neither. In the follow-up 45% (37--50) were in
+  neither. An object the first caption left out counts as new, so these are upper
+  bounds.
+
+On distances alone, what twins share across the gap from one run's first image
+to the other's later one is 103% (96--110) of what they share late in the panel,
+against 163% if each run lost things of its own. That figure mixes losses that
+differ, which raise it, with shared gains, which lower it, so it cannot show by
+itself that a prompt gives nothing new. Between networks it is 184% (172--201)
+against 211%.
 
 ## What each decides, by name
 
@@ -206,6 +231,7 @@ The first is the shortest account that answers both research questions.
 
 - The follow-up has five prompts. Its intervals resample runs and say nothing of
   other prompts.
+- The object annotations have not been checked against people's labels.
 - An embedding is mostly about meaning. A generator's style may be
   under-represented in it, and with it the generator's share.
 - Networks and single prompts scatter about the law, and the places several
