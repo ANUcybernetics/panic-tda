@@ -1,0 +1,592 @@
+{
+ "steps": 100,
+ "Hintze et al.": {
+  "generator": 0.002,
+  "captioner": 0.136,
+  "pairing": 0.008
+ },
+ "images, EmbeddingGemma 2": {
+  "step": {
+   "generator": {
+    "value": 0.25,
+    "interval": [
+     0.212,
+     0.323
+    ]
+   },
+   "captioner": {
+    "value": 0.105,
+    "interval": [
+     0.06,
+     0.184
+    ]
+   },
+   "pairing": {
+    "value": 0.019,
+    "interval": [
+     0.009,
+     0.049
+    ]
+   }
+  },
+  "jitter": {
+   "generator": {
+    "value": 0.199,
+    "interval": [
+     0.167,
+     0.271
+    ]
+   },
+   "captioner": {
+    "value": 0.136,
+    "interval": [
+     0.081,
+     0.233
+    ]
+   },
+   "pairing": {
+    "value": 0.017,
+    "interval": [
+     0.008,
+     0.048
+    ]
+   }
+  },
+  "kept": {
+   "generator": {
+    "value": 0.292,
+    "interval": [
+     0.228,
+     0.373
+    ]
+   },
+   "captioner": {
+    "value": 0.024,
+    "interval": [
+     0.007,
+     0.062
+    ]
+   },
+   "pairing": {
+    "value": 0.032,
+    "interval": [
+     0.02,
+     0.064
+    ]
+   }
+  },
+  "through jitter": {
+   "generator": {
+    "value": 0.756,
+    "interval": [
+     0.711,
+     0.791
+    ]
+   },
+   "captioner": {
+    "value": 0.97,
+    "interval": [
+     0.913,
+     1.039
+    ]
+   }
+  },
+  "networks' jitter": {
+   "generator": {
+    "value": 0.565,
+    "interval": [
+     0.43,
+     0.696
+    ]
+   },
+   "captioner": {
+    "value": 0.387,
+    "interval": [
+     0.268,
+     0.499
+    ]
+   },
+   "pairing": {
+    "value": 0.048,
+    "interval": [
+     0.024,
+     0.11
+    ]
+   }
+  },
+  "networks' jitter from state 75": {
+   "generator": {
+    "value": 0.509,
+    "interval": [
+     0.367,
+     0.657
+    ]
+   },
+   "captioner": {
+    "value": 0.418,
+    "interval": [
+     0.292,
+     0.522
+    ]
+   },
+   "pairing": {
+    "value": 0.073,
+    "interval": [
+     0.036,
+     0.16
+    ]
+   }
+  },
+  "mean step by captioner": {
+   "Gemma4": 0.0241,
+   "JoyCaption": 0.0252,
+   "Moondream3": 0.0354,
+   "Qwen25VL": 0.0344
+  },
+  "mean step by generator": {
+   "Flux2Dev": 0.025,
+   "Flux2Klein": 0.0338,
+   "SD35Medium": 0.0405,
+   "ZImageTurbo": 0.0198
+  },
+  "jitter share of a step": 0.763
+ },
+ "captions, EmbeddingGemma 2": {
+  "step": {
+   "generator": {
+    "value": 0.263,
+    "interval": [
+     0.197,
+     0.343
+    ]
+   },
+   "captioner": {
+    "value": 0.088,
+    "interval": [
+     0.054,
+     0.145
+    ]
+   },
+   "pairing": {
+    "value": 0.016,
+    "interval": [
+     0.012,
+     0.039
+    ]
+   }
+  },
+  "jitter": {
+   "generator": {
+    "value": 0.151,
+    "interval": [
+     0.097,
+     0.224
+    ]
+   },
+   "captioner": {
+    "value": 0.175,
+    "interval": [
+     0.122,
+     0.247
+    ]
+   },
+   "pairing": {
+    "value": 0.016,
+    "interval": [
+     0.009,
+     0.043
+    ]
+   }
+  },
+  "kept": {
+   "generator": {
+    "value": 0.336,
+    "interval": [
+     0.271,
+     0.413
+    ]
+   },
+   "captioner": {
+    "value": 0.011,
+    "interval": [
+     0.002,
+     0.04
+    ]
+   },
+   "pairing": {
+    "value": 0.023,
+    "interval": [
+     0.016,
+     0.05
+    ]
+   }
+  },
+  "through jitter": {
+   "generator": {
+    "value": 0.522,
+    "interval": [
+     0.479,
+     0.565
+    ]
+   },
+   "captioner": {
+    "value": 0.967,
+    "interval": [
+     0.846,
+     1.099
+    ]
+   }
+  },
+  "networks' jitter": {
+   "generator": {
+    "value": 0.441,
+    "interval": [
+     0.273,
+     0.606
+    ]
+   },
+   "captioner": {
+    "value": 0.512,
+    "interval": [
+     0.348,
+     0.654
+    ]
+   },
+   "pairing": {
+    "value": 0.047,
+    "interval": [
+     0.025,
+     0.118
+    ]
+   }
+  },
+  "networks' jitter from state 75": {
+   "generator": {
+    "value": 0.344,
+    "interval": [
+     0.232,
+     0.441
+    ]
+   },
+   "captioner": {
+    "value": 0.608,
+    "interval": [
+     0.481,
+     0.707
+    ]
+   },
+   "pairing": {
+    "value": 0.047,
+    "interval": [
+     0.035,
+     0.119
+    ]
+   }
+  },
+  "mean step by captioner": {
+   "Gemma4": 0.0316,
+   "JoyCaption": 0.0272,
+   "Moondream3": 0.0225,
+   "Qwen25VL": 0.027
+  },
+  "mean step by generator": {
+   "Flux2Dev": 0.0231,
+   "Flux2Klein": 0.0247,
+   "SD35Medium": 0.0367,
+   "ZImageTurbo": 0.0238
+  },
+  "jitter share of a step": 0.664
+ },
+ "captions, Qwen3Embed": {
+  "step": {
+   "generator": {
+    "value": 0.191,
+    "interval": [
+     0.144,
+     0.256
+    ]
+   },
+   "captioner": {
+    "value": 0.18,
+    "interval": [
+     0.128,
+     0.252
+    ]
+   },
+   "pairing": {
+    "value": 0.018,
+    "interval": [
+     0.014,
+     0.04
+    ]
+   }
+  },
+  "jitter": {
+   "generator": {
+    "value": 0.114,
+    "interval": [
+     0.08,
+     0.162
+    ]
+   },
+   "captioner": {
+    "value": 0.257,
+    "interval": [
+     0.191,
+     0.337
+    ]
+   },
+   "pairing": {
+    "value": 0.013,
+    "interval": [
+     0.009,
+     0.036
+    ]
+   }
+  },
+  "kept": {
+   "generator": {
+    "value": 0.244,
+    "interval": [
+     0.19,
+     0.311
+    ]
+   },
+   "captioner": {
+    "value": 0.038,
+    "interval": [
+     0.02,
+     0.072
+    ]
+   },
+   "pairing": {
+    "value": 0.04,
+    "interval": [
+     0.026,
+     0.083
+    ]
+   }
+  },
+  "through jitter": {
+   "generator": {
+    "value": 0.617,
+    "interval": [
+     0.578,
+     0.656
+    ]
+   },
+   "captioner": {
+    "value": 0.943,
+    "interval": [
+     0.881,
+     1.007
+    ]
+   }
+  },
+  "networks' jitter": {
+   "generator": {
+    "value": 0.296,
+    "interval": [
+     0.195,
+     0.409
+    ]
+   },
+   "captioner": {
+    "value": 0.67,
+    "interval": [
+     0.525,
+     0.766
+    ]
+   },
+   "pairing": {
+    "value": 0.034,
+    "interval": [
+     0.021,
+     0.092
+    ]
+   }
+  },
+  "networks' jitter from state 75": {
+   "generator": {
+    "value": 0.188,
+    "interval": [
+     0.125,
+     0.259
+    ]
+   },
+   "captioner": {
+    "value": 0.751,
+    "interval": [
+     0.641,
+     0.812
+    ]
+   },
+   "pairing": {
+    "value": 0.061,
+    "interval": [
+     0.042,
+     0.126
+    ]
+   }
+  },
+  "mean step by captioner": {
+   "Gemma4": 0.0591,
+   "JoyCaption": 0.0451,
+   "Moondream3": 0.0416,
+   "Qwen25VL": 0.044
+  },
+  "mean step by generator": {
+   "Flux2Dev": 0.0441,
+   "Flux2Klein": 0.0458,
+   "SD35Medium": 0.0592,
+   "ZImageTurbo": 0.0408
+  },
+  "jitter share of a step": 0.758
+ },
+ "captions, BGE-M3": {
+  "step": {
+   "generator": {
+    "value": 0.238,
+    "interval": [
+     0.178,
+     0.315
+    ]
+   },
+   "captioner": {
+    "value": 0.074,
+    "interval": [
+     0.04,
+     0.133
+    ]
+   },
+   "pairing": {
+    "value": 0.043,
+    "interval": [
+     0.032,
+     0.071
+    ]
+   }
+  },
+  "jitter": {
+   "generator": {
+    "value": 0.18,
+    "interval": [
+     0.12,
+     0.257
+    ]
+   },
+   "captioner": {
+    "value": 0.12,
+    "interval": [
+     0.073,
+     0.189
+    ]
+   },
+   "pairing": {
+    "value": 0.038,
+    "interval": [
+     0.026,
+     0.067
+    ]
+   }
+  },
+  "kept": {
+   "generator": {
+    "value": 0.182,
+    "interval": [
+     0.133,
+     0.244
+    ]
+   },
+   "captioner": {
+    "value": 0.159,
+    "interval": [
+     0.101,
+     0.239
+    ]
+   },
+   "pairing": {
+    "value": 0.039,
+    "interval": [
+     0.022,
+     0.081
+    ]
+   }
+  },
+  "through jitter": {
+   "generator": {
+    "value": 0.697,
+    "interval": [
+     0.66,
+     0.736
+    ]
+   },
+   "captioner": {
+    "value": 0.893,
+    "interval": [
+     0.722,
+     1.043
+    ]
+   }
+  },
+  "networks' jitter": {
+   "generator": {
+    "value": 0.532,
+    "interval": [
+     0.349,
+     0.694
+    ]
+   },
+   "captioner": {
+    "value": 0.355,
+    "interval": [
+     0.208,
+     0.513
+    ]
+   },
+   "pairing": {
+    "value": 0.112,
+    "interval": [
+     0.074,
+     0.191
+    ]
+   }
+  },
+  "networks' jitter from state 75": {
+   "generator": {
+    "value": 0.4,
+    "interval": [
+     0.28,
+     0.501
+    ]
+   },
+   "captioner": {
+    "value": 0.426,
+    "interval": [
+     0.298,
+     0.548
+    ]
+   },
+   "pairing": {
+    "value": 0.174,
+    "interval": [
+     0.115,
+     0.289
+    ]
+   }
+  },
+  "mean step by captioner": {
+   "Gemma4": 0.0545,
+   "JoyCaption": 0.0462,
+   "Moondream3": 0.0529,
+   "Qwen25VL": 0.0439
+  },
+  "mean step by generator": {
+   "Flux2Dev": 0.0459,
+   "Flux2Klein": 0.0456,
+   "SD35Medium": 0.0631,
+   "ZImageTurbo": 0.0429
+  },
+  "jitter share of a step": 0.787
+ }
+}

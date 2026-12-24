@@ -15,6 +15,7 @@ embedder.
 | the panel | `analysis/drift_memory.py` | `analysis/drift_memory.json` | `analysis/drift_memory/` |
 | late steps redrawn at new seeds | `analysis/seed_resample.py` | `analysis/seed_resample.json` | |
 | the follow-up | `analysis/long_follow_up.py` | `analysis/long_follow_up.json` | `analysis/long_follow_up/` |
+| the analysis of variance of Hintze et al. | `analysis/hintze_table.py` | `analysis/hintze_table.json` | |
 | the 5,000-invocation runs of April 2025 | `analysis/long_run_drift.py` | `analysis/long_run_drift.json` | `analysis/drift_memory/long_run.png` |
 
 Intervals on the panel resample the twenty prompts, with the same resample
@@ -451,8 +452,8 @@ panel:
 | a run's own offset at the end | 0.28--0.45 | 31% | 18% | 51% |
 | memory at the end | 0.08--0.48 | 28% | 22% | 50% |
 
-The captioner sets the jitter: 0.046 with Gemma4, 0.027 with Moondream3. The
-generator sets how much of a step is kept: 0.012 with SD35Medium, 0.006 with
+On these embeddings the captioner sets most of the jitter: 0.046 with Gemma4,
+0.027 with Moondream3. The generator sets how much of a step is kept: 0.012 with SD35Medium, 0.006 with
 ZImageTurbo. Those two shares are well determined. Resampling prompts leaves
 the captioner with 64--81% of the jitter and the generator with 59--84% of what
 is kept.
@@ -460,6 +461,41 @@ is kept.
 Memory and offset belong to the pairing more than to either model. With
 sixteen networks and no replication, the intervals on those shares run from
 near zero to over a half. The panel cannot say more than that.
+
+How much of the jitter is the captioner's depends on the embedder. The same
+division of the settled jitter, from state 75 on:
+
+| Embedding | Generator | Captioner |
+| --- | --- | --- |
+| captions, Qwen3Embed | 19% (12--26) | 75% (64--81) |
+| captions, EmbeddingGemma 2 | 34% (23--44) | 61% (48--71) |
+| captions, BGE-M3 | 40% (28--50) | 43% (30--55) |
+| images, EmbeddingGemma 2 | 51% (37--66) | 42% (29--52) |
+
+Both models affect the jitter on all four. That the captioner affects it more
+holds clearly on two of the three caption embedders.
+
+### The analysis of variance of Hintze et al.
+
+They ran four generators with four captioners, 40 runs of 100 steps each, and
+put each run's mean distance between consecutive embeddings through a two-way
+analysis of variance. The panel cut to 100 steps has the same shape. Share of
+the variance between runs:
+
+| Data | Generator | Captioner | Pairing |
+| --- | --- | --- | --- |
+| Hintze et al. | 0.2% | 13.6% | 0.8% |
+| captions, Qwen3Embed | 19% (14--26) | 18% (13--25) | 2% |
+| captions, EmbeddingGemma 2 | 26% (20--34) | 9% (5--15) | 2% |
+| captions, BGE-M3 | 24% (18--32) | 7% (4--13) | 4% |
+| images, EmbeddingGemma 2 | 25% (21--32) | 11% (6--18) | 2% |
+
+The captioner's share is about theirs. The generator's is far larger, so the
+captioner does not dominate here. Of the captioner's effect on step size,
+89--97% is an effect on jitter; of the generator's, 52--76%. Why the generator
+counts for so little in their data is not known. Their four are all Stable
+Diffusion models or relatives of them, and the panel's come from three families
+(Stable Diffusion 3.5, FLUX.2 twice, and Z-Image).
 
 ## The panel by network
 
@@ -651,4 +687,4 @@ several runs go to and stay. They are particular to one prompt in one network.
 
 RQ2, attribution. For where a caption ends up, neither the captioner nor the
 generator dominates once the captioner's way of writing is set aside. For how it
-moves, the captioner sets the jitter and the generator sets what is kept.
+moves, both affect the jitter and the generator sets what is kept.

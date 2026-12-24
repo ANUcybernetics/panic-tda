@@ -61,7 +61,8 @@ Two research questions:
 
 `~/projects/research-papers/typst/semantic-dynamics-2026/` --- `body.typ` is a
 structural skeleton with per-section notes, intended claims, and DECISION
-markers for open design choices. **That file is the plan.** This repo is the
+markers for open design choices. **That file is the plan.** The
+many-prompt study (TASK-114) is held for a later paper. This repo is the
 instrument and the data, and the paper follows the repo. Its research questions
 and section notes are this map's.
 
@@ -88,8 +89,11 @@ TASK-103 reads it off distances between embeddings, with no clustering.
   with Flux2Dev or JoyCaption.
 - Within a run, displacement is still growing at the longest separation the run
   allows, and is 23--59% of the way to the distance between twins.
-- The captioner sets the jitter and the generator sets how much of a step is
-  kept. For where a caption ends up, swapping either moves it 0.07 once the
+- Both models affect the jitter, and how much of it is the captioner's depends
+  on the embedder (43--75% on captions). The generator sets how much of a step
+  is kept. In the analysis of variance of Hintze et al. the generator has 19--26%
+  of step size on captions and the captioner 7--18%, against their 0.2% and 13.6%
+  (`analysis/hintze_table.py`). For where a caption ends up, swapping either moves it 0.07 once the
   captioner's way of writing is removed, against 0.19 for swapping the prompt.
 - Seven of the 640 runs spend a third or more of their length on images with
   almost nothing in them, and four end there.
@@ -267,8 +271,8 @@ Citations are in the paper skeleton's Related work notes.
   the Bland--Altman minimal detectable change computed from the seed-resample
   spread, and distilled generators may be the _least_ seed-noisy (distillation
   flattens seed sensitivity), so the noise share is measured per model with no
-  assumed direction. In the panel the jitter differs more by captioner than by
-  generator. Padding is a perturbation in T2I text encoders (Toker et
+  assumed direction. In the panel the jitter differs by both captioner
+  and generator. Padding is a perturbation in T2I text encoders (Toker et
   al. 2025), which is why `max_sequence_length` is frozen.
 
 Also worth carrying: an AR(1) fit to the embedding trajectory (Xu &
