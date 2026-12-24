@@ -1,0 +1,27 @@
+{
+ "model": [
+  "google/embeddinggemma-2",
+  "914f7f89142e33e77833254d9c9b90c3cef7303b"
+ ],
+ "prompts": 20,
+ "experiments": {
+  "01a09e21": {
+   "images": 64,
+   "least_cosine_twice": 0.9999998807907104,
+   "least_cosine_other_batch_mates": 0.9999998807907104,
+   "least_cosine_against_encode": 0.9999731779098511,
+   "runs": 640,
+   "pairs": 96000,
+   "largest_error_in_length": 1.7881393432617188e-07
+  },
+  "01a10613": {
+   "images": 64,
+   "least_cosine_twice": 0.9999998807907104,
+   "least_cosine_other_batch_mates": 0.9999998807907104,
+   "least_cosine_against_encode": 0.9999758005142212,
+   "runs": 240,
+   "pairs": 240000,
+   "largest_error_in_length": 1.7881393432617188e-07
+  }
+ }
+}

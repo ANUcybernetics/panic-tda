@@ -1,0 +1,2392 @@
+{
+ "panel": {
+  "images": {
+   "networks": 16,
+   "numbers": {
+    "noise": {
+     "first": {
+      "median": 0.033173232882134904,
+      "range": [
+       0.021890044233789513,
+       0.05035247030170319
+      ]
+     },
+     "second": {
+      "median": 0.01995358262481715,
+      "range": [
+       0.009878144287291186,
+       0.03590205518618062
+      ]
+     },
+     "rank_agreement_across_networks": -0.14705882352941177
+    },
+    "noise_share": {
+     "first": {
+      "median": 0.8015816563653528,
+      "range": [
+       0.7313506571413536,
+       0.8675362354858591
+      ]
+     },
+     "second": {
+      "median": 0.8170821305074671,
+      "range": [
+       0.7269622167665528,
+       0.8718740510114593
+      ]
+     },
+     "rank_agreement_across_networks": -0.4382352941176471,
+     "median_absolute_difference": 0.05347786663730236
+    },
+    "offset_start": {
+     "first": {
+      "median": 0.1576445789268533,
+      "range": [
+       0.12342504486071866,
+       0.19777839475641745
+      ]
+     },
+     "second": {
+      "median": 0.10583355036731318,
+      "range": [
+       0.08269635763190522,
+       0.12906696274959878
+      ]
+     },
+     "rank_agreement_across_networks": 0.8352941176470589
+    },
+    "offset_end": {
+     "first": {
+      "median": 0.3595409808232297,
+      "range": [
+       0.2822258131036598,
+       0.4542727758477204
+      ]
+     },
+     "second": {
+      "median": 0.22930746182072909,
+      "range": [
+       0.19611360624585789,
+       0.31090433905498505
+      ]
+     },
+     "rank_agreement_across_networks": 0.7617647058823529
+    },
+    "prompt_gap_end": {
+     "first": {
+      "median": 0.21022832439072797,
+      "range": [
+       0.03756229295772062,
+       0.25627969408566936
+      ]
+     },
+     "second": {
+      "median": 0.10923297149128795,
+      "range": [
+       0.017319114283693843,
+       0.14234578992145946
+      ]
+     },
+     "rank_agreement_across_networks": 0.9411764705882352
+    },
+    "memory_start": {
+     "first": {
+      "median": 0.7175437626410122,
+      "range": [
+       0.6408711861154476,
+       0.7824270325191137
+      ]
+     },
+     "second": {
+      "median": 0.6788144578542454,
+      "range": [
+       0.6010119479827225,
+       0.7475183302660837
+      ]
+     },
+     "rank_agreement_across_networks": 0.9088235294117648,
+     "median_absolute_difference": 0.039559447419885874
+    },
+    "memory_end": {
+     "first": {
+      "median": 0.39357768866755294,
+      "range": [
+       0.07638041271155475,
+       0.4758949910224902
+      ]
+     },
+     "second": {
+      "median": 0.3239694327414082,
+      "range": [
+       0.05476583770182776,
+       0.4172097755749185
+      ]
+     },
+     "rank_agreement_across_networks": 0.8852941176470588,
+     "median_absolute_difference": 0.048533279623379125
+    },
+    "stranger_change": {
+     "first": {
+      "median": 0.9663026552608462,
+      "range": [
+       0.9172339064904925,
+       0.9929910215697001
+      ]
+     },
+     "second": {
+      "median": 0.993502435206995,
+      "range": [
+       0.9288252461496738,
+       1.050610291636287
+      ]
+     },
+     "rank_agreement_across_networks": 0.10882352941176471,
+     "median_absolute_difference": 0.028100896603693137
+    },
+    "accumulated_70": {
+     "first": {
+      "median": 0.1414095554853801,
+      "range": [
+       0.08426668345099465,
+       0.21558918579954067
+      ]
+     },
+     "second": {
+      "median": 0.09685631449245821,
+      "range": [
+       0.049856797774016866,
+       0.15021494703912347
+      ]
+     },
+     "rank_agreement_across_networks": 0.9352941176470588
+    },
+    "reached": {
+     "first": {
+      "median": 0.3832059287690377,
+      "range": [
+       0.23430956165380235,
+       0.5888167848425122
+      ]
+     },
+     "second": {
+      "median": 0.3935510448307191,
+      "range": [
+       0.2507372435176394,
+       0.6162289230315456
+      ]
+     },
+     "rank_agreement_across_networks": 0.8794117647058824,
+     "median_absolute_difference": 0.02328209755793917
+    },
+    "shared_late_share": {
+     "first": {
+      "median": 0.033288566319116177,
+      "range": [
+       -0.05519027135295239,
+       0.10575091934141453
+      ]
+     },
+     "second": {
+      "median": 0.029104554813079036,
+      "range": [
+       -0.02510864787959639,
+       0.08250752645536312
+      ]
+     },
+     "rank_agreement_across_networks": 0.7705882352941176,
+     "median_absolute_difference": 0.016561179313748984
+    }
+   },
+   "claims": {
+    "memory falls over the run": {
+     "first": 16,
+     "second": 16,
+     "networks_where_they_agree": 16
+    },
+    "prompts end closer together than they start": {
+     "first": 16,
+     "second": 10,
+     "networks_where_they_agree": 10
+    },
+    "a run has not covered its offset by lag 70": {
+     "first": 16,
+     "second": 16,
+     "networks_where_they_agree": 16
+    },
+    "jitter is most of a step": {
+     "first": 16,
+     "second": 16,
+     "networks_where_they_agree": 16
+    }
+   },
+   "by_network": {
+    "Flux2Dev + Gemma4": {
+     "first": {
+      "noise": 0.044843037814123125,
+      "noise_share": 0.8476852661974446,
+      "offset_start": 0.16132553312630732,
+      "offset_end": 0.4542727758477204,
+      "prompt_gap_end": 0.03756229295772062,
+      "memory_start": 0.6996013151132309,
+      "memory_end": 0.07638041271155475,
+      "stranger_change": 0.9338428619096034,
+      "accumulated_70": 0.1673380280908099,
+      "reached": 0.36836464121923146,
+      "shared_late_share": 0.030591275622881237
+     },
+     "second": {
+      "noise": 0.01208103520888245,
+      "noise_share": 0.7269622167665528,
+      "offset_start": 0.11895906381068161,
+      "offset_end": 0.29889794609016296,
+      "prompt_gap_end": 0.017319114283693843,
+      "memory_start": 0.646534781687648,
+      "memory_end": 0.05476583770182776,
+      "stranger_change": 0.9288252461496738,
+      "accumulated_70": 0.115676277765923,
+      "reached": 0.38700927617290853,
+      "shared_late_share": 0.028485969770642126
+     }
+    },
+    "Flux2Dev + JoyCaption": {
+     "first": {
+      "noise": 0.034281332024270694,
+      "noise_share": 0.8432556819708175,
+      "offset_start": 0.15376254276697038,
+      "offset_end": 0.3136791139312037,
+      "prompt_gap_end": 0.21308938518500806,
+      "memory_start": 0.7324182151435211,
+      "memory_end": 0.4045173484711023,
+      "stranger_change": 0.9274912759827781,
+      "accumulated_70": 0.12901891851571742,
+      "reached": 0.4113086041935643,
+      "shared_late_share": 0.07709585279546352
+     },
+     "second": {
+      "noise": 0.016906427237570312,
+      "noise_share": 0.8064552312771154,
+      "offset_start": 0.10430228544179267,
+      "offset_end": 0.23516348748639615,
+      "prompt_gap_end": 0.10187796480605302,
+      "memory_start": 0.6910949162715361,
+      "memory_end": 0.3022816763178313,
+      "stranger_change": 0.9921805226462135,
+      "accumulated_70": 0.09408722133820689,
+      "reached": 0.40009281348852976,
+      "shared_late_share": 0.0037457173207497496
+     }
+    },
+    "Flux2Dev + Moondream3": {
+     "first": {
+      "noise": 0.021902959559039245,
+      "noise_share": 0.7939161484462502,
+      "offset_start": 0.18242114752747862,
+      "offset_end": 0.31399188466248706,
+      "prompt_gap_end": 0.20210719641303868,
+      "memory_start": 0.6675507400971693,
+      "memory_end": 0.3916038909157945,
+      "stranger_change": 0.9328665423411935,
+      "accumulated_70": 0.09812428685202987,
+      "reached": 0.31250580554814217,
+      "shared_late_share": -0.05519027135295239
+     },
+     "second": {
+      "noise": 0.021856738887184132,
+      "noise_share": 0.8718740510114593,
+      "offset_start": 0.11987101745753131,
+      "offset_end": 0.23202008829184542,
+      "prompt_gap_end": 0.10911923717045385,
+      "memory_start": 0.636768612835318,
+      "memory_end": 0.3198643595259506,
+      "stranger_change": 1.001744022421087,
+      "accumulated_70": 0.0744288128913291,
+      "reached": 0.32078607261673464,
+      "shared_late_share": -0.02510864787959639
+     }
+    },
+    "Flux2Dev + Qwen25VL": {
+     "first": {
+      "noise": 0.027035540535999117,
+      "noise_share": 0.7532823043296416,
+      "offset_start": 0.13067187156192328,
+      "offset_end": 0.3594436999544309,
+      "prompt_gap_end": 0.23525959616312567,
+      "memory_start": 0.7824270325191137,
+      "memory_end": 0.39558918365310336,
+      "stranger_change": 0.9815203820228047,
+      "accumulated_70": 0.1490532927063945,
+      "reached": 0.4146777164971622,
+      "shared_late_share": 0.10575091934141453
+     },
+     "second": {
+      "noise": 0.022045424874919475,
+      "noise_share": 0.8595524853367741,
+      "offset_start": 0.08269635763190522,
+      "offset_end": 0.22659483534961278,
+      "prompt_gap_end": 0.11587658546452549,
+      "memory_start": 0.7475183302660837,
+      "memory_end": 0.33833874850628204,
+      "stranger_change": 1.0240014448020058,
+      "accumulated_70": 0.08604011513582922,
+      "reached": 0.3797090741414211,
+      "shared_late_share": 0.07619989835871757
+     }
+    },
+    "Flux2Klein + Gemma4": {
+     "first": {
+      "noise": 0.04667315517594141,
+      "noise_share": 0.860575841026891,
+      "offset_start": 0.12342504486071866,
+      "offset_end": 0.33511416842902275,
+      "prompt_gap_end": 0.22113010355429263,
+      "memory_start": 0.780788266155469,
+      "memory_end": 0.39758027924828787,
+      "stranger_change": 0.9904005376919474,
+      "accumulated_70": 0.1555254143027619,
+      "reached": 0.4640968032830346,
+      "shared_late_share": 0.08035946126873583
+     },
+     "second": {
+      "noise": 0.018288742952467366,
+      "noise_share": 0.8086589824079262,
+      "offset_start": 0.0913244651046831,
+      "offset_end": 0.2097374644564678,
+      "prompt_gap_end": 0.12195538062435768,
+      "memory_start": 0.7249647784932021,
+      "memory_end": 0.36767771672711935,
+      "stranger_change": 0.9729760919031288,
+      "accumulated_70": 0.09962540764670953,
+      "reached": 0.47500053414342364,
+      "shared_late_share": 0.06548844956781281
+     }
+    },
+    "Flux2Klein + JoyCaption": {
+     "first": {
+      "noise": 0.03206513373999911,
+      "noise_share": 0.8220901457054599,
+      "offset_start": 0.14980605200108915,
+      "offset_end": 0.2950979789158285,
+      "prompt_gap_end": 0.2465453914878402,
+      "memory_start": 0.7449105544644701,
+      "memory_end": 0.45513910800434493,
+      "stranger_change": 0.9172339064904925,
+      "accumulated_70": 0.1055287351165572,
+      "reached": 0.3576057535340065,
+      "shared_late_share": 0.011866703366977583
+     },
+     "second": {
+      "noise": 0.01881507723888253,
+      "noise_share": 0.8235110906689893,
+      "offset_start": 0.11406032429996162,
+      "offset_end": 0.22103333999085145,
+      "prompt_gap_end": 0.12940631123779675,
+      "memory_start": 0.6641672588401618,
+      "memory_end": 0.369251668319013,
+      "stranger_change": 0.9948243477677764,
+      "accumulated_70": 0.07959358537365853,
+      "reached": 0.36009764579838,
+      "shared_late_share": -0.012206001127724832
+     }
+    },
+    "Flux2Klein + Moondream3": {
+     "first": {
+      "noise": 0.021890044233789513,
+      "noise_share": 0.7370186376417871,
+      "offset_start": 0.1950334139544732,
+      "offset_end": 0.4000847342503988,
+      "prompt_gap_end": 0.13457243802405008,
+      "memory_start": 0.6408711861154476,
+      "memory_end": 0.2516823324998312,
+      "stranger_change": 0.9609951476936234,
+      "accumulated_70": 0.1337658182643657,
+      "reached": 0.3343437197497429,
+      "shared_late_share": 0.00031330556757615507
+     },
+     "second": {
+      "noise": 0.029730432794385572,
+      "noise_share": 0.847825934062539,
+      "offset_start": 0.12288368901355572,
+      "offset_end": 0.2700670123169887,
+      "prompt_gap_end": 0.06675803077196735,
+      "memory_start": 0.6228348331443556,
+      "memory_end": 0.19821644780621642,
+      "stranger_change": 0.9901044150666626,
+      "accumulated_70": 0.10813714780959775,
+      "reached": 0.4004085759377112,
+      "shared_late_share": 0.004219981004422241
+     }
+    },
+    "Flux2Klein + Qwen25VL": {
+     "first": {
+      "noise": 0.02983678803977819,
+      "noise_share": 0.7445690998824279,
+      "offset_start": 0.15764772089126164,
+      "offset_end": 0.35839979182716164,
+      "prompt_gap_end": 0.23453445805205153,
+      "memory_start": 0.735673032424958,
+      "memory_end": 0.3955514864193113,
+      "stranger_change": 0.9872397246118073,
+      "accumulated_70": 0.1554168080308018,
+      "reached": 0.4336408992830877,
+      "shared_late_share": 0.06645173228519663
+     },
+     "second": {
+      "noise": 0.03473288569268936,
+      "noise_share": 0.8691530980848595,
+      "offset_start": 0.09701465547197008,
+      "offset_end": 0.2239606642799819,
+      "prompt_gap_end": 0.10934670581212205,
+      "memory_start": 0.6963483248060035,
+      "memory_end": 0.3280745059568659,
+      "stranger_change": 1.0144628002398715,
+      "accumulated_70": 0.10250950579002946,
+      "reached": 0.45771209921880907,
+      "shared_late_share": 0.08250752645536312
+     }
+    },
+    "SD35Medium + Gemma4": {
+     "first": {
+      "noise": 0.05035247030170319,
+      "noise_share": 0.8092471642844554,
+      "offset_start": 0.15576664499256826,
+      "offset_end": 0.3661396742574232,
+      "prompt_gap_end": 0.15862073125065496,
+      "memory_start": 0.7128898370022216,
+      "memory_end": 0.3022723563931123,
+      "stranger_change": 0.9700517044878902,
+      "accumulated_70": 0.21558918579954067,
+      "reached": 0.5888167848425122,
+      "shared_late_share": 0.09230396627942832
+     },
+     "second": {
+      "noise": 0.02079432713279071,
+      "noise_share": 0.7349839541819052,
+      "offset_start": 0.10606691014347501,
+      "offset_end": 0.2437648435911434,
+      "prompt_gap_end": 0.08506261809377297,
+      "memory_start": 0.6730956497814043,
+      "memory_end": 0.2586716818399688,
+      "stranger_change": 0.9997291423376801,
+      "accumulated_70": 0.15021494703912347,
+      "reached": 0.6162289230315456,
+      "shared_late_share": 0.08115265831655956
+     }
+    },
+    "SD35Medium + JoyCaption": {
+     "first": {
+      "noise": 0.03606937106949594,
+      "noise_share": 0.7823653655747904,
+      "offset_start": 0.18018534929155228,
+      "offset_end": 0.3882714367082003,
+      "prompt_gap_end": 0.1985701282516505,
+      "memory_start": 0.6920491121710288,
+      "memory_end": 0.33836989017978775,
+      "stranger_change": 0.9929910215697001,
+      "accumulated_70": 0.15092308004189495,
+      "reached": 0.3887050804494768,
+      "shared_late_share": -0.012385534868477523
+     },
+     "second": {
+      "noise": 0.02386356914165988,
+      "noise_share": 0.7706728736519504,
+      "offset_start": 0.1238894600716878,
+      "offset_end": 0.2512626315542521,
+      "prompt_gap_end": 0.09583643556960997,
+      "memory_start": 0.6271053894846649,
+      "memory_end": 0.27610563375538916,
+      "stranger_change": 1.0097784613631269,
+      "accumulated_70": 0.11569823189463861,
+      "reached": 0.46046732528015133,
+      "shared_late_share": -0.016062092989652
+     }
+    },
+    "SD35Medium + Moondream3": {
+     "first": {
+      "noise": 0.03665923561383441,
+      "noise_share": 0.7313506571413536,
+      "offset_start": 0.18780630710017776,
+      "offset_end": 0.4499909823998549,
+      "prompt_gap_end": 0.06702788267366927,
+      "memory_start": 0.6430339926062825,
+      "memory_end": 0.12960946930924397,
+      "stranger_change": 0.9566665615334051,
+      "accumulated_70": 0.19271755773870045,
+      "reached": 0.4282698215660123,
+      "shared_late_share": 0.07476854681961197
+     },
+     "second": {
+      "noise": 0.03590205518618062,
+      "noise_share": 0.809642152727583,
+      "offset_start": 0.12906696274959878,
+      "offset_end": 0.31090433905498505,
+      "prompt_gap_end": 0.03729409764004943,
+      "memory_start": 0.6010119479827225,
+      "memory_end": 0.10710031549701171,
+      "stranger_change": 1.050610291636287,
+      "accumulated_70": 0.14177818700992303,
+      "reached": 0.4560186822765726,
+      "shared_late_share": 0.05770198236228049
+     }
+    },
+    "SD35Medium + Qwen25VL": {
+     "first": {
+      "noise": 0.038273296820769076,
+      "noise_share": 0.7665939082636432,
+      "offset_start": 0.19777839475641745,
+      "offset_end": 0.40920567184963924,
+      "prompt_gap_end": 0.18483686515976094,
+      "memory_start": 0.6784012287077706,
+      "memory_end": 0.3111117653614805,
+      "stranger_change": 0.9625536060338024,
+      "accumulated_70": 0.18961161984118632,
+      "reached": 0.4633650823658628,
+      "shared_late_share": 0.0294343421142598
+     },
+     "second": {
+      "noise": 0.030932070189470057,
+      "noise_share": 0.8200888335336615,
+      "offset_start": 0.11983554669566733,
+      "offset_end": 0.24444994895545846,
+      "prompt_gap_end": 0.09201287090224589,
+      "memory_start": 0.6290769877095411,
+      "memory_end": 0.27351295724100266,
+      "stranger_change": 0.9874633724988026,
+      "accumulated_70": 0.1254999980419751,
+      "reached": 0.5133975219804304,
+      "shared_late_share": 0.060078218370497184
+     }
+    },
+    "ZImageTurbo + Gemma4": {
+     "first": {
+      "noise": 0.04255837538181212,
+      "noise_share": 0.8675362354858591,
+      "offset_start": 0.15764143696244493,
+      "offset_end": 0.3639582617103953,
+      "prompt_gap_end": 0.20736726359644791,
+      "memory_start": 0.7256005629226864,
+      "memory_end": 0.3629741086592838,
+      "stranger_change": 0.9899490604980226,
+      "accumulated_70": 0.12105116815941556,
+      "reached": 0.3325962916476863,
+      "shared_late_share": 0.0003170264694680761
+     },
+     "second": {
+      "noise": 0.011275530041943614,
+      "noise_share": 0.8140754274812727,
+      "offset_start": 0.10315326194255262,
+      "offset_end": 0.21322219944593496,
+      "prompt_gap_end": 0.11660523812702317,
+      "memory_start": 0.6937746624365853,
+      "memory_end": 0.3535260175074233,
+      "stranger_change": 0.9754703278040665,
+      "accumulated_70": 0.0751906946235734,
+      "reached": 0.3526400854083625,
+      "shared_late_share": 0.011299144640056356
+     }
+    },
+    "ZImageTurbo + JoyCaption": {
+     "first": {
+      "noise": 0.029676412367854364,
+      "noise_share": 0.8513753070724632,
+      "offset_start": 0.14386527433199686,
+      "offset_end": 0.3005157562096291,
+      "prompt_gap_end": 0.24464621792970373,
+      "memory_start": 0.7532881807968835,
+      "memory_end": 0.4487537848731983,
+      "stranger_change": 0.9397909509707021,
+      "accumulated_70": 0.09735931980575221,
+      "reached": 0.32397409385029985,
+      "shared_late_share": 0.03598585701535111
+     },
+     "second": {
+      "noise": 0.009878144287291186,
+      "noise_share": 0.8078994262239384,
+      "offset_start": 0.09214711758365346,
+      "offset_end": 0.19611360624585789,
+      "prompt_gap_end": 0.13818844679442582,
+      "memory_start": 0.7282649221863076,
+      "memory_end": 0.41335974326138925,
+      "stranger_change": 0.9687696685500242,
+      "accumulated_70": 0.05912454547516503,
+      "reached": 0.3014810986701429,
+      "shared_late_share": 0.041818561232071304
+     }
+    },
+    "ZImageTurbo + Moondream3": {
+     "first": {
+      "noise": 0.025563732195876904,
+      "noise_share": 0.8141012247537391,
+      "offset_start": 0.15020615150067057,
+      "offset_end": 0.2822258131036598,
+      "prompt_gap_end": 0.25627969408566936,
+      "memory_start": 0.7221976882798026,
+      "memory_end": 0.4758949910224902,
+      "stranger_change": 0.9888218458573075,
+      "accumulated_70": 0.10659860227859252,
+      "reached": 0.3777067770885986,
+      "shared_late_share": 0.0552744095041251
+     },
+     "second": {
+      "noise": 0.01911283811684359,
+      "noise_share": 0.8552502048689579,
+      "offset_start": 0.10229492171220449,
+      "offset_end": 0.20507833569070216,
+      "prompt_gap_end": 0.13982448855618007,
+      "memory_start": 0.6921606662394956,
+      "memory_end": 0.405402650606598,
+      "stranger_change": 1.007956838448775,
+      "accumulated_70": 0.06926609631021699,
+      "reached": 0.3377543321527812,
+      "shared_late_share": 0.029723139855515945
+     }
+    },
+    "ZImageTurbo + Qwen25VL": {
+     "first": {
+      "noise": 0.026324421874314767,
+      "noise_share": 0.7898912210509229,
+      "offset_start": 0.1791662399676042,
+      "offset_end": 0.3596382616920285,
+      "prompt_gap_end": 0.24099962579936385,
+      "memory_start": 0.7035451087735125,
+      "memory_end": 0.40123887626423893,
+      "stranger_change": 0.9837181535884835,
+      "accumulated_70": 0.08426668345099465,
+      "reached": 0.23430956165380235,
+      "shared_late_share": 0.02895850468264999
+     },
+     "second": {
+      "noise": 0.016185153605534013,
+      "noise_share": 0.8418674781263945,
+      "offset_start": 0.10560019059115133,
+      "offset_end": 0.19884081468937997,
+      "prompt_gap_end": 0.14234578992145946,
+      "memory_start": 0.6845332659270865,
+      "memory_end": 0.4172097755749185,
+      "stranger_change": 0.9853529071885145,
+      "accumulated_70": 0.049856797774016866,
+      "reached": 0.2507372435176394,
+      "shared_late_share": 0.007161552488001306
+     }
+    }
+   },
+   "memory_by_prompt": {
+    "rank_agreement": 0.9744360902255638,
+    "memory": {
+     "a bicycle leaning against a brick wall": 0.43032373081147124,
+     "a bookshelf filled with plants, books, and photographs": 0.21226819110706036,
+     "a bustling Tokyo street at night": 0.22096534601223294,
+     "a cat sitting on a windowsill": 0.38399708733681315,
+     "a city slowly turning into a forest": 0.1090073632016712,
+     "a family dinner in a small kitchen": 0.3795729295945697,
+     "a festival procession moving through a narrow street": 0.2245368631457764,
+     "a glass bottle beside a candle": 0.3602122098377406,
+     "a library with impossible architecture": 0.22370236937085625,
+     "a machine dreaming of a forest": 0.27600660621932405,
+     "a man standing in a doorway": 0.1419698685666412,
+     "a market stall displaying fruit, flowers, and handmade crafts": 0.17647374025335086,
+     "a picnic basket under a tree beside a river": 0.37381527955527294,
+     "a red apple on a wooden table": 0.6226812225150503,
+     "a storm approaching a fishing village": 0.2912410962768538,
+     "a train station with travellers carrying colourful luggage": 0.36116800597371557,
+     "a woman reading beside a window": 0.3140275840194019,
+     "firefighters responding to a building fire": 0.48730482170344547,
+     "the feeling of nostalgia": 0.0823864417314015,
+     "two friends talking at a cafe": 0.33819525962005825
+    }
+   }
+  },
+  "captions": {
+   "networks": 16,
+   "numbers": {
+    "noise": {
+     "first": {
+      "median": 0.033173232882134904,
+      "range": [
+       0.021890044233789513,
+       0.05035247030170319
+      ]
+     },
+     "second": {
+      "median": 0.016274901478787695,
+      "range": [
+       0.009005822323571243,
+       0.02675642799935056
+      ]
+     },
+     "rank_agreement_across_networks": 0.8970588235294116
+    },
+    "noise_share": {
+     "first": {
+      "median": 0.8015816563653528,
+      "range": [
+       0.7313506571413536,
+       0.8675362354858591
+      ]
+     },
+     "second": {
+      "median": 0.7299797188558246,
+      "range": [
+       0.6136243091290692,
+       0.8109046166739493
+      ]
+     },
+     "rank_agreement_across_networks": 0.9705882352941176,
+     "median_absolute_difference": 0.07688142388833735
+    },
+    "offset_start": {
+     "first": {
+      "median": 0.1576445789268533,
+      "range": [
+       0.12342504486071866,
+       0.19777839475641745
+      ]
+     },
+     "second": {
+      "median": 0.13632698685617822,
+      "range": [
+       0.10662855109718937,
+       0.17466252785401495
+      ]
+     },
+     "rank_agreement_across_networks": 0.7235294117647059
+    },
+    "offset_end": {
+     "first": {
+      "median": 0.3595409808232297,
+      "range": [
+       0.2822258131036598,
+       0.4542727758477204
+      ]
+     },
+     "second": {
+      "median": 0.26537002711808494,
+      "range": [
+       0.21039612242109906,
+       0.33301547899451667
+      ]
+     },
+     "rank_agreement_across_networks": 0.8676470588235294
+    },
+    "prompt_gap_end": {
+     "first": {
+      "median": 0.21022832439072797,
+      "range": [
+       0.03756229295772062,
+       0.25627969408566936
+      ]
+     },
+     "second": {
+      "median": 0.11445453660051619,
+      "range": [
+       0.010950325063546762,
+       0.16417428632929576
+      ]
+     },
+     "rank_agreement_across_networks": 0.9382352941176471
+    },
+    "memory_start": {
+     "first": {
+      "median": 0.7175437626410122,
+      "range": [
+       0.6408711861154476,
+       0.7824270325191137
+      ]
+     },
+     "second": {
+      "median": 0.6474268231357715,
+      "range": [
+       0.5466783983098757,
+       0.7235308860521492
+      ]
+     },
+     "rank_agreement_across_networks": 0.9264705882352942,
+     "median_absolute_difference": 0.07018630657471586
+    },
+    "memory_end": {
+     "first": {
+      "median": 0.39357768866755294,
+      "range": [
+       0.07638041271155475,
+       0.4758949910224902
+      ]
+     },
+     "second": {
+      "median": 0.3049706921975336,
+      "range": [
+       0.03472351380468159,
+       0.4096493967997814
+      ]
+     },
+     "rank_agreement_across_networks": 0.9294117647058824,
+     "median_absolute_difference": 0.06179746075778923
+    },
+    "stranger_change": {
+     "first": {
+      "median": 0.9663026552608462,
+      "range": [
+       0.9172339064904925,
+       0.9929910215697001
+      ]
+     },
+     "second": {
+      "median": 0.9682863425769175,
+      "range": [
+       0.907924893951421,
+       1.0065453391042862
+      ]
+     },
+     "rank_agreement_across_networks": 0.5117647058823529,
+     "median_absolute_difference": 0.016090214305811812
+    },
+    "accumulated_70": {
+     "first": {
+      "median": 0.1414095554853801,
+      "range": [
+       0.08426668345099465,
+       0.21558918579954067
+      ]
+     },
+     "second": {
+      "median": 0.10894202466530185,
+      "range": [
+       0.07258474838246345,
+       0.1756921424766273
+      ]
+     },
+     "rank_agreement_across_networks": 0.9588235294117649
+    },
+    "reached": {
+     "first": {
+      "median": 0.3832059287690377,
+      "range": [
+       0.23430956165380235,
+       0.5888167848425122
+      ]
+     },
+     "second": {
+      "median": 0.41429287633418,
+      "range": [
+       0.3053086001125824,
+       0.6251530074146443
+      ]
+     },
+     "rank_agreement_across_networks": 0.9647058823529412,
+     "median_absolute_difference": 0.035316976204885275
+    },
+    "shared_late_share": {
+     "first": {
+      "median": 0.033288566319116177,
+      "range": [
+       -0.05519027135295239,
+       0.10575091934141453
+      ]
+     },
+     "second": {
+      "median": 0.03135364438690666,
+      "range": [
+       -0.02399995530752989,
+       0.08515515352146688
+      ]
+     },
+     "rank_agreement_across_networks": 0.8294117647058824,
+     "median_absolute_difference": 0.012420588774474675
+    }
+   },
+   "claims": {
+    "memory falls over the run": {
+     "first": 16,
+     "second": 16,
+     "networks_where_they_agree": 16
+    },
+    "prompts end closer together than they start": {
+     "first": 16,
+     "second": 14,
+     "networks_where_they_agree": 14
+    },
+    "a run has not covered its offset by lag 70": {
+     "first": 16,
+     "second": 16,
+     "networks_where_they_agree": 16
+    },
+    "jitter is most of a step": {
+     "first": 16,
+     "second": 16,
+     "networks_where_they_agree": 16
+    }
+   },
+   "by_network": {
+    "Flux2Dev + Gemma4": {
+     "first": {
+      "noise": 0.044843037814123125,
+      "noise_share": 0.8476852661974446,
+      "offset_start": 0.16132553312630732,
+      "offset_end": 0.4542727758477204,
+      "prompt_gap_end": 0.03756229295772062,
+      "memory_start": 0.6996013151132309,
+      "memory_end": 0.07638041271155475,
+      "stranger_change": 0.9338428619096034,
+      "accumulated_70": 0.1673380280908099,
+      "reached": 0.36836464121923146,
+      "shared_late_share": 0.030591275622881237
+     },
+     "second": {
+      "noise": 0.022451761351455858,
+      "noise_share": 0.8055350157999289,
+      "offset_start": 0.13404126278999767,
+      "offset_end": 0.3048243077802883,
+      "prompt_gap_end": 0.010950325063546762,
+      "memory_start": 0.6288063638914916,
+      "memory_end": 0.03472351380468159,
+      "stranger_change": 0.907924893951421,
+      "accumulated_70": 0.11822380219065556,
+      "reached": 0.38784243635802523,
+      "shared_late_share": 0.02697922735483671
+     }
+    },
+    "Flux2Dev + JoyCaption": {
+     "first": {
+      "noise": 0.034281332024270694,
+      "noise_share": 0.8432556819708175,
+      "offset_start": 0.15376254276697038,
+      "offset_end": 0.3136791139312037,
+      "prompt_gap_end": 0.21308938518500806,
+      "memory_start": 0.7324182151435211,
+      "memory_end": 0.4045173484711023,
+      "stranger_change": 0.9274912759827781,
+      "accumulated_70": 0.12901891851571742,
+      "reached": 0.4113086041935643,
+      "shared_late_share": 0.07709585279546352
+     },
+     "second": {
+      "noise": 0.015581742558944848,
+      "noise_share": 0.7711046958359191,
+      "offset_start": 0.1364711504964084,
+      "offset_end": 0.2576367434455883,
+      "prompt_gap_end": 0.11446741027144353,
+      "memory_start": 0.6684099664371258,
+      "memory_end": 0.3076359709207156,
+      "stranger_change": 0.9111876469743196,
+      "accumulated_70": 0.1055318515443869,
+      "reached": 0.4096149102531827,
+      "shared_late_share": 0.02973921434071664
+     }
+    },
+    "Flux2Dev + Moondream3": {
+     "first": {
+      "noise": 0.021902959559039245,
+      "noise_share": 0.7939161484462502,
+      "offset_start": 0.18242114752747862,
+      "offset_end": 0.31399188466248706,
+      "prompt_gap_end": 0.20210719641303868,
+      "memory_start": 0.6675507400971693,
+      "memory_end": 0.3916038909157945,
+      "stranger_change": 0.9328665423411935,
+      "accumulated_70": 0.09812428685202987,
+      "reached": 0.31250580554814217,
+      "shared_late_share": -0.05519027135295239
+     },
+     "second": {
+      "noise": 0.009005822323571243,
+      "noise_share": 0.6939173176129884,
+      "offset_start": 0.14037482968622142,
+      "offset_end": 0.23618848699289954,
+      "prompt_gap_end": 0.10233916042781643,
+      "memory_start": 0.6058579542322776,
+      "memory_end": 0.3023054134743515,
+      "stranger_change": 0.9421758006824134,
+      "accumulated_70": 0.07345547607149985,
+      "reached": 0.3110036268351561,
+      "shared_late_share": -0.014455941597958847
+     }
+    },
+    "Flux2Dev + Qwen25VL": {
+     "first": {
+      "noise": 0.027035540535999117,
+      "noise_share": 0.7532823043296416,
+      "offset_start": 0.13067187156192328,
+      "offset_end": 0.3594436999544309,
+      "prompt_gap_end": 0.23525959616312567,
+      "memory_start": 0.7824270325191137,
+      "memory_end": 0.39558918365310336,
+      "stranger_change": 0.9815203820228047,
+      "accumulated_70": 0.1490532927063945,
+      "reached": 0.4146777164971622,
+      "shared_late_share": 0.10575091934141453
+     },
+     "second": {
+      "noise": 0.013087260384397465,
+      "noise_share": 0.6902233026647443,
+      "offset_start": 0.10662855109718937,
+      "offset_end": 0.24715847556785064,
+      "prompt_gap_end": 0.12851468391268858,
+      "memory_start": 0.7235308860521492,
+      "memory_end": 0.3420829597138021,
+      "stranger_change": 0.9728917402361094,
+      "accumulated_70": 0.1088209311134847,
+      "reached": 0.440288081820649,
+      "shared_late_share": 0.08372025824609589
+     }
+    },
+    "Flux2Klein + Gemma4": {
+     "first": {
+      "noise": 0.04667315517594141,
+      "noise_share": 0.860575841026891,
+      "offset_start": 0.12342504486071866,
+      "offset_end": 0.33511416842902275,
+      "prompt_gap_end": 0.22113010355429263,
+      "memory_start": 0.780788266155469,
+      "memory_end": 0.39758027924828787,
+      "stranger_change": 0.9904005376919474,
+      "accumulated_70": 0.1555254143027619,
+      "reached": 0.4640968032830346,
+      "shared_late_share": 0.08035946126873583
+     },
+     "second": {
+      "noise": 0.01953814716875999,
+      "noise_share": 0.7903320737048066,
+      "offset_start": 0.10849530753467623,
+      "offset_end": 0.23363062194587214,
+      "prompt_gap_end": 0.13742977247983754,
+      "memory_start": 0.7216250810752332,
+      "memory_end": 0.3703702705191313,
+      "stranger_change": 0.9567222198210336,
+      "accumulated_70": 0.11644022474740542,
+      "reached": 0.49839453312067306,
+      "shared_late_share": 0.07665353552118472
+     }
+    },
+    "Flux2Klein + JoyCaption": {
+     "first": {
+      "noise": 0.03206513373999911,
+      "noise_share": 0.8220901457054599,
+      "offset_start": 0.14980605200108915,
+      "offset_end": 0.2950979789158285,
+      "prompt_gap_end": 0.2465453914878402,
+      "memory_start": 0.7449105544644701,
+      "memory_end": 0.45513910800434493,
+      "stranger_change": 0.9172339064904925,
+      "accumulated_70": 0.1055287351165572,
+      "reached": 0.3576057535340065,
+      "shared_late_share": 0.011866703366977583
+     },
+     "second": {
+      "noise": 0.016233533576649865,
+      "noise_share": 0.7490815926319268,
+      "offset_start": 0.1501079052331544,
+      "offset_end": 0.25685111981009484,
+      "prompt_gap_end": 0.13770997428421655,
+      "memory_start": 0.6439207684299307,
+      "memory_end": 0.34896585892953247,
+      "stranger_change": 0.9330239002557358,
+      "accumulated_70": 0.0965512545366443,
+      "reached": 0.3759035763909861,
+      "shared_late_share": -0.023113419718254518
+     }
+    },
+    "Flux2Klein + Moondream3": {
+     "first": {
+      "noise": 0.021890044233789513,
+      "noise_share": 0.7370186376417871,
+      "offset_start": 0.1950334139544732,
+      "offset_end": 0.4000847342503988,
+      "prompt_gap_end": 0.13457243802405008,
+      "memory_start": 0.6408711861154476,
+      "memory_end": 0.2516823324998312,
+      "stranger_change": 0.9609951476936234,
+      "accumulated_70": 0.1337658182643657,
+      "reached": 0.3343437197497429,
+      "shared_late_share": 0.00031330556757615507
+     },
+     "second": {
+      "noise": 0.009969910538048903,
+      "noise_share": 0.6231167298485981,
+      "offset_start": 0.15130514017644053,
+      "offset_end": 0.2855809265511978,
+      "prompt_gap_end": 0.06015304307582783,
+      "memory_start": 0.5712935241877551,
+      "memory_end": 0.1739690135608183,
+      "stranger_change": 0.9658232890941912,
+      "accumulated_70": 0.109063118217119,
+      "reached": 0.3818991678968679,
+      "shared_late_share": 0.011244369819137526
+     }
+    },
+    "Flux2Klein + Qwen25VL": {
+     "first": {
+      "noise": 0.02983678803977819,
+      "noise_share": 0.7445690998824279,
+      "offset_start": 0.15764772089126164,
+      "offset_end": 0.35839979182716164,
+      "prompt_gap_end": 0.23453445805205153,
+      "memory_start": 0.735673032424958,
+      "memory_end": 0.3955514864193113,
+      "stranger_change": 0.9872397246118073,
+      "accumulated_70": 0.1554168080308018,
+      "reached": 0.4336408992830877,
+      "shared_late_share": 0.06645173228519663
+     },
+     "second": {
+      "noise": 0.015709890068878296,
+      "noise_share": 0.6561013649099318,
+      "offset_start": 0.13246069549009554,
+      "offset_end": 0.2731033107905816,
+      "prompt_gap_end": 0.12437247257226916,
+      "memory_start": 0.6636865075840035,
+      "memory_end": 0.31294229865624523,
+      "stranger_change": 1.0048511669986027,
+      "accumulated_70": 0.13477770630371053,
+      "reached": 0.4935044760664196,
+      "shared_late_share": 0.08515515352146688
+     }
+    },
+    "SD35Medium + Gemma4": {
+     "first": {
+      "noise": 0.05035247030170319,
+      "noise_share": 0.8092471642844554,
+      "offset_start": 0.15576664499256826,
+      "offset_end": 0.3661396742574232,
+      "prompt_gap_end": 0.15862073125065496,
+      "memory_start": 0.7128898370022216,
+      "memory_end": 0.3022723563931123,
+      "stranger_change": 0.9700517044878902,
+      "accumulated_70": 0.21558918579954067,
+      "reached": 0.5888167848425122,
+      "shared_late_share": 0.09230396627942832
+     },
+     "second": {
+      "noise": 0.02675642799935056,
+      "noise_share": 0.7284928695813139,
+      "offset_start": 0.13550391680971477,
+      "offset_end": 0.28103862637278526,
+      "prompt_gap_end": 0.08902929027662393,
+      "memory_start": 0.636941965639583,
+      "memory_end": 0.24058365373918203,
+      "stranger_change": 1.0065453391042862,
+      "accumulated_70": 0.1756921424766273,
+      "reached": 0.6251530074146443,
+      "shared_late_share": 0.08120126615103283
+     }
+    },
+    "SD35Medium + JoyCaption": {
+     "first": {
+      "noise": 0.03606937106949594,
+      "noise_share": 0.7823653655747904,
+      "offset_start": 0.18018534929155228,
+      "offset_end": 0.3882714367082003,
+      "prompt_gap_end": 0.1985701282516505,
+      "memory_start": 0.6920491121710288,
+      "memory_end": 0.33836989017978775,
+      "stranger_change": 0.9929910215697001,
+      "accumulated_70": 0.15092308004189495,
+      "reached": 0.3887050804494768,
+      "shared_late_share": -0.012385534868477523
+     },
+     "second": {
+      "noise": 0.020866869753658923,
+      "noise_share": 0.6912380404782983,
+      "offset_start": 0.17466252785401495,
+      "offset_end": 0.29152133336615493,
+      "prompt_gap_end": 0.11444166292958885,
+      "memory_start": 0.5814068754643479,
+      "memory_end": 0.28188014004597706,
+      "stranger_change": 0.9643813462136651,
+      "accumulated_70": 0.14137701908532513,
+      "reached": 0.484962858302221,
+      "shared_late_share": -0.02399995530752989
+     }
+    },
+    "SD35Medium + Moondream3": {
+     "first": {
+      "noise": 0.03665923561383441,
+      "noise_share": 0.7313506571413536,
+      "offset_start": 0.18780630710017776,
+      "offset_end": 0.4499909823998549,
+      "prompt_gap_end": 0.06702788267366927,
+      "memory_start": 0.6430339926062825,
+      "memory_end": 0.12960946930924397,
+      "stranger_change": 0.9566665615334051,
+      "accumulated_70": 0.19271755773870045,
+      "reached": 0.4282698215660123,
+      "shared_late_share": 0.07476854681961197
+     },
+     "second": {
+      "noise": 0.01776434048930966,
+      "noise_share": 0.6136243091290692,
+      "offset_start": 0.16436598323518892,
+      "offset_end": 0.33301547899451667,
+      "prompt_gap_end": 0.030992332262818806,
+      "memory_start": 0.5466783983098757,
+      "memory_end": 0.08514087330829578,
+      "stranger_change": 0.9972707888560877,
+      "accumulated_70": 0.16868767029147527,
+      "reached": 0.5065460344389963,
+      "shared_late_share": 0.05684176432281043
+     }
+    },
+    "SD35Medium + Qwen25VL": {
+     "first": {
+      "noise": 0.038273296820769076,
+      "noise_share": 0.7665939082636432,
+      "offset_start": 0.19777839475641745,
+      "offset_end": 0.40920567184963924,
+      "prompt_gap_end": 0.18483686515976094,
+      "memory_start": 0.6784012287077706,
+      "memory_end": 0.3111117653614805,
+      "stranger_change": 0.9625536060338024,
+      "accumulated_70": 0.18961161984118632,
+      "reached": 0.4633650823658628,
+      "shared_late_share": 0.0294343421142598
+     },
+     "second": {
+      "noise": 0.021251360311759726,
+      "noise_share": 0.6691238397784283,
+      "offset_start": 0.15862636644110426,
+      "offset_end": 0.29869590328613593,
+      "prompt_gap_end": 0.09914449755515711,
+      "memory_start": 0.6066165584026816,
+      "memory_end": 0.2492055464998323,
+      "stranger_change": 0.971639961117124,
+      "accumulated_70": 0.16419624371713926,
+      "reached": 0.5497103974668422,
+      "shared_late_share": 0.05884058230943844
+     }
+    },
+    "ZImageTurbo + Gemma4": {
+     "first": {
+      "noise": 0.04255837538181212,
+      "noise_share": 0.8675362354858591,
+      "offset_start": 0.15764143696244493,
+      "offset_end": 0.3639582617103953,
+      "prompt_gap_end": 0.20736726359644791,
+      "memory_start": 0.7256005629226864,
+      "memory_end": 0.3629741086592838,
+      "stranger_change": 0.9899490604980226,
+      "accumulated_70": 0.12105116815941556,
+      "reached": 0.3325962916476863,
+      "shared_late_share": 0.0003170264694680761
+     },
+     "second": {
+      "noise": 0.02067506016314055,
+      "noise_share": 0.8109046166739493,
+      "offset_start": 0.13329994311865834,
+      "offset_end": 0.27697892703836224,
+      "prompt_gap_end": 0.11311561115517416,
+      "memory_start": 0.6707254746746679,
+      "memory_end": 0.2899651147005252,
+      "stranger_change": 0.9740722608948574,
+      "accumulated_70": 0.09132922028024598,
+      "reached": 0.3297334611582081,
+      "shared_late_share": -0.0006567990438804811
+     }
+    },
+    "ZImageTurbo + JoyCaption": {
+     "first": {
+      "noise": 0.029676412367854364,
+      "noise_share": 0.8513753070724632,
+      "offset_start": 0.14386527433199686,
+      "offset_end": 0.3005157562096291,
+      "prompt_gap_end": 0.24464621792970373,
+      "memory_start": 0.7532881807968835,
+      "memory_end": 0.4487537848731983,
+      "stranger_change": 0.9397909509707021,
+      "accumulated_70": 0.09735931980575221,
+      "reached": 0.32397409385029985,
+      "shared_late_share": 0.03598585701535111
+     },
+     "second": {
+      "noise": 0.01530703929596466,
+      "noise_share": 0.7819004244881845,
+      "offset_start": 0.13618282321594807,
+      "offset_end": 0.2365936868666067,
+      "prompt_gap_end": 0.16417428632929576,
+      "memory_start": 0.6790014860744537,
+      "memory_end": 0.4096493967997814,
+      "stranger_change": 0.9391663663282483,
+      "accumulated_70": 0.08162677484149221,
+      "reached": 0.34500825411928254,
+      "shared_late_share": 0.02275909990545413
+     }
+    },
+    "ZImageTurbo + Moondream3": {
+     "first": {
+      "noise": 0.025563732195876904,
+      "noise_share": 0.8141012247537391,
+      "offset_start": 0.15020615150067057,
+      "offset_end": 0.2822258131036598,
+      "prompt_gap_end": 0.25627969408566936,
+      "memory_start": 0.7221976882798026,
+      "memory_end": 0.4758949910224902,
+      "stranger_change": 0.9888218458573075,
+      "accumulated_70": 0.10659860227859252,
+      "reached": 0.3777067770885986,
+      "shared_late_share": 0.0552744095041251
+     },
+     "second": {
+      "noise": 0.012667552258283553,
+      "noise_share": 0.7314665681303352,
+      "offset_start": 0.12187042276807691,
+      "offset_end": 0.21039612242109906,
+      "prompt_gap_end": 0.13676865949335604,
+      "memory_start": 0.6609766503359199,
+      "memory_end": 0.3939602105503348,
+      "stranger_change": 0.9707493960596437,
+      "accumulated_70": 0.08814984065165465,
+      "reached": 0.41897084241517735,
+      "shared_late_share": 0.05105400877262032
+     }
+    },
+    "ZImageTurbo + Qwen25VL": {
+     "first": {
+      "noise": 0.026324421874314767,
+      "noise_share": 0.7898912210509229,
+      "offset_start": 0.1791662399676042,
+      "offset_end": 0.3596382616920285,
+      "prompt_gap_end": 0.24099962579936385,
+      "memory_start": 0.7035451087735125,
+      "memory_end": 0.40123887626423893,
+      "stranger_change": 0.9837181535884835,
+      "accumulated_70": 0.08426668345099465,
+      "reached": 0.23430956165380235,
+      "shared_late_share": 0.02895850468264999
+     },
+     "second": {
+      "noise": 0.016316269380925525,
+      "noise_share": 0.7440285339339238,
+      "offset_start": 0.1405526678136256,
+      "offset_end": 0.23774223312313467,
+      "prompt_gap_end": 0.1611854850168748,
+      "memory_start": 0.6509328778416122,
+      "memory_end": 0.4040463152605155,
+      "stranger_change": 0.9909604181079147,
+      "accumulated_70": 0.07258474838246345,
+      "reached": 0.3053086001125824,
+      "shared_late_share": 0.032968074433096684
+     }
+    }
+   },
+   "memory_by_prompt": {
+    "rank_agreement": 0.9804511278195487,
+    "memory": {
+     "a bicycle leaning against a brick wall": 0.4731052497450166,
+     "a bookshelf filled with plants, books, and photographs": 0.16475031692007402,
+     "a bustling Tokyo street at night": 0.20254491152303344,
+     "a cat sitting on a windowsill": 0.34364289271065845,
+     "a city slowly turning into a forest": 0.07132525763101308,
+     "a family dinner in a small kitchen": 0.340167802564008,
+     "a festival procession moving through a narrow street": 0.21383060262798614,
+     "a glass bottle beside a candle": 0.3544277916727432,
+     "a library with impossible architecture": 0.2082139923301934,
+     "a machine dreaming of a forest": 0.309093984651474,
+     "a man standing in a doorway": 0.1482925109526851,
+     "a market stall displaying fruit, flowers, and handmade crafts": 0.15320393737222815,
+     "a picnic basket under a tree beside a river": 0.39020197928947564,
+     "a red apple on a wooden table": 0.5330858544074293,
+     "a storm approaching a fishing village": 0.2728317222297396,
+     "a train station with travellers carrying colourful luggage": 0.36428328953576494,
+     "a woman reading beside a window": 0.3064252721748756,
+     "firefighters responding to a building fire": 0.43709815248221484,
+     "the feeling of nostalgia": 0.0808634811899104,
+     "two friends talking at a cafe": 0.3154080730606239
+    }
+   }
+  }
+ },
+ "follow_up": {
+  "images": {
+   "networks": 6,
+   "numbers": {
+    "noise": {
+     "first": {
+      "median": 0.03762867232265289,
+      "range": [
+       0.020293791099414503,
+       0.04793901913330963
+      ]
+     },
+     "second": {
+      "median": 0.018121415905150533,
+      "range": [
+       0.011366478294566882,
+       0.030693891883620178
+      ]
+     },
+     "rank_agreement_across_networks": -0.6
+    },
+    "noise_share": {
+     "first": {
+      "median": 0.861789140836017,
+      "range": [
+       0.7500996643722532,
+       0.9084914973142454
+      ]
+     },
+     "second": {
+      "median": 0.8401307956514676,
+      "range": [
+       0.7911639557113948,
+       0.8729207372515103
+      ]
+     },
+     "rank_agreement_across_networks": -0.3714285714285715,
+     "median_absolute_difference": 0.05601532136226245
+    },
+    "memory_start": {
+     "first": {
+      "median": 0.7571043310919192,
+      "range": [
+       0.6951578122249141,
+       0.800645990462425
+      ]
+     },
+     "second": {
+      "median": 0.732945125036686,
+      "range": [
+       0.6580360885481669,
+       0.7550541707877361
+      ]
+     },
+     "rank_agreement_across_networks": 0.942857142857143,
+     "median_absolute_difference": 0.03864225137908173
+    },
+    "memory_150": {
+     "first": {
+      "median": 0.3932476801583579,
+      "range": [
+       0.27482509305529407,
+       0.4847307287540267
+      ]
+     },
+     "second": {
+      "median": 0.3293489648521989,
+      "range": [
+       0.2504002181317472,
+       0.43214844329043967
+      ]
+     },
+     "rank_agreement_across_networks": 1.0,
+     "median_absolute_difference": 0.05389673782258986
+    },
+    "memory_end": {
+     "first": {
+      "median": 0.24437522558929892,
+      "range": [
+       0.12176815727459263,
+       0.4397034804685106
+      ]
+     },
+     "second": {
+      "median": 0.19492048017515867,
+      "range": [
+       0.10237501110287335,
+       0.3679769499770304
+      ]
+     },
+     "rank_agreement_across_networks": 0.942857142857143,
+     "median_absolute_difference": 0.03896655446294897
+    },
+    "stranger_change": {
+     "first": {
+      "median": 0.9426445379575257,
+      "range": [
+       0.9177125913175297,
+       0.98431387378597
+      ]
+     },
+     "second": {
+      "median": 0.9543322876595199,
+      "range": [
+       0.8783279419523669,
+       1.009380971106351
+      ]
+     },
+     "rank_agreement_across_networks": -0.028571428571428574,
+     "median_absolute_difference": 0.03173446124057444
+    },
+    "reached_150": {
+     "first": {
+      "median": 0.2931195316229503,
+      "range": [
+       0.19991903328874408,
+       0.3812269791104217
+      ]
+     },
+     "second": {
+      "median": 0.3031074219703446,
+      "range": [
+       0.21132744728511196,
+       0.4134213697058615
+      ]
+     },
+     "rank_agreement_across_networks": 0.8285714285714287,
+     "median_absolute_difference": 0.015658237716525164
+    },
+    "reached_500": {
+     "first": {
+      "median": 0.5593332268580098,
+      "range": [
+       0.41505738848430307,
+       0.6478516905526999
+      ]
+     },
+     "second": {
+      "median": 0.574314862177762,
+      "range": [
+       0.4398867537029267,
+       0.6837183954404581
+      ]
+     },
+     "rank_agreement_across_networks": 0.942857142857143,
+     "median_absolute_difference": 0.029272508995363294
+    },
+    "late_growth": {
+     "first": {
+      "median": 1.3486518828052487,
+      "range": [
+       1.3137420688552512,
+       1.4698558365659302
+      ]
+     },
+     "second": {
+      "median": 1.3745870800397222,
+      "range": [
+       1.2891764441307212,
+       1.4871777989997659
+      ]
+     },
+     "rank_agreement_across_networks": 1.0,
+     "median_absolute_difference": 0.020943793579182857
+    },
+    "memory_per_doubling_mid": {
+     "first": {
+      "median": -0.05461719501249254,
+      "range": [
+       -0.06412769980466627,
+       -0.004028919183036848
+      ]
+     },
+     "second": {
+      "median": -0.04795557071001271,
+      "range": [
+       -0.07618040450318227,
+       -0.011589497509919467
+      ]
+     },
+     "rank_agreement_across_networks": 1.0,
+     "median_absolute_difference": 0.007491462111826626
+    },
+    "memory_per_doubling_late": {
+     "first": {
+      "median": -0.04962783593476511,
+      "range": [
+       -0.08960410712199435,
+       -0.007371667258272564
+      ]
+     },
+     "second": {
+      "median": -0.03979581239662446,
+      "range": [
+       -0.06781652626497331,
+       -0.010788903024749316
+      ]
+     },
+     "rank_agreement_across_networks": 0.8857142857142858,
+     "median_absolute_difference": 0.010081420620707172
+    },
+    "twin_per_doubling_late": {
+     "first": {
+      "median": 0.014716044542581491,
+      "range": [
+       0.003112786437333979,
+       0.06965689326603651
+      ]
+     },
+     "second": {
+      "median": 0.00894169670299082,
+      "range": [
+       -0.006049746566950606,
+       0.027785347575100414
+      ]
+     },
+     "rank_agreement_across_networks": 0.8857142857142858
+    },
+    "lag_exponent": {
+     "first": {
+      "median": 0.49664171254702805,
+      "range": [
+       0.43166321032263577,
+       0.5268098979200155
+      ]
+     },
+     "second": {
+      "median": 0.5160964378832594,
+      "range": [
+       0.468256462743318,
+       0.5707552425835506
+      ]
+     },
+     "rank_agreement_across_networks": 0.7714285714285715,
+     "median_absolute_difference": 0.032695875088789045
+    },
+    "ageing_exponent": {
+     "first": {
+      "median": 0.4483187005470549,
+      "range": [
+       0.2655092910627054,
+       0.5747558375528433
+      ]
+     },
+     "second": {
+      "median": 0.4675004621191992,
+      "range": [
+       0.2320506223476057,
+       0.6553601702321419
+      ]
+     },
+     "rank_agreement_across_networks": 0.8285714285714287,
+     "median_absolute_difference": 0.04062000582687583
+    }
+   },
+   "claims": {
+    "memory is lower at 1,000 than at 150": {
+     "first": 6,
+     "second": 6,
+     "networks_where_they_agree": 6
+    },
+    "memory still falling after 400": {
+     "first": 6,
+     "second": 6,
+     "networks_where_they_agree": 6
+    },
+    "prompts end closer together than they start": {
+     "first": 6,
+     "second": 5,
+     "networks_where_they_agree": 5
+    },
+    "prompts end over 3% closer together": {
+     "first": 4,
+     "second": 4,
+     "networks_where_they_agree": 2
+    },
+    "displacement still growing at lag 500": {
+     "first": 6,
+     "second": 6,
+     "networks_where_they_agree": 6
+    },
+    "displacement grows more slowly than a random walk's": {
+     "first": 6,
+     "second": 6,
+     "networks_where_they_agree": 6
+    },
+    "a run moves less the older it is": {
+     "first": 6,
+     "second": 6,
+     "networks_where_they_agree": 6
+    }
+   },
+   "by_network": {
+    "Flux2Klein + Gemma4": {
+     "first": {
+      "noise": 0.04478491389419464,
+      "noise_share": 0.8810125464292582,
+      "memory_start": 0.7952169498691523,
+      "memory_150": 0.41290103094040276,
+      "memory_end": 0.229612914328851,
+      "stranger_change": 0.98431387378597,
+      "reached_150": 0.296675261324867,
+      "reached_500": 0.587416078053478,
+      "late_growth": 1.421562854740805,
+      "memory_per_doubling_mid": -0.053910209631729065,
+      "memory_per_doubling_late": -0.08960410712199435,
+      "twin_per_doubling_late": 0.06965689326603651,
+      "lag_exponent": 0.5168256909139901,
+      "ageing_exponent": 0.28805527845750645
+     },
+     "second": {
+      "noise": 0.015291243622122024,
+      "noise_share": 0.8292677603704341,
+      "memory_start": 0.7550541707877361,
+      "memory_150": 0.34031479050967733,
+      "memory_end": 0.20735092293331964,
+      "stranger_change": 0.9517192222052901,
+      "reached_150": 0.29848443392855656,
+      "reached_500": 0.5928310121305017,
+      "late_growth": 1.4116519164068124,
+      "memory_per_doubling_mid": -0.04301040660404878,
+      "memory_per_doubling_late": -0.06781652626497331,
+      "twin_per_doubling_late": 0.027785347575100414,
+      "lag_exponent": 0.5530561019477437,
+      "ageing_exponent": 0.30055477014366133
+     }
+    },
+    "Flux2Klein + Moondream3": {
+     "first": {
+      "noise": 0.020293791099414503,
+      "noise_share": 0.7500996643722532,
+      "memory_start": 0.7266287428579312,
+      "memory_150": 0.3735943293763131,
+      "memory_end": 0.25913753684974683,
+      "stranger_change": 0.933001633225869,
+      "reached_150": 0.3356052902122593,
+      "reached_500": 0.5927907772478405,
+      "late_growth": 1.3240480710613618,
+      "memory_per_doubling_mid": -0.06412769980466627,
+      "memory_per_doubling_late": -0.019954639613324374,
+      "twin_per_doubling_late": 0.003112786437333979,
+      "lag_exponent": 0.5268098979200155,
+      "ageing_exponent": 0.40813767838892034
+     },
+     "second": {
+      "noise": 0.02753837376262211,
+      "noise_share": 0.8708110650758204,
+      "memory_start": 0.6637590278509803,
+      "memory_150": 0.3183831391947204,
+      "memory_end": 0.1824900374169977,
+      "stranger_change": 0.9569453531137496,
+      "reached_150": 0.370074156949135,
+      "reached_500": 0.6358421503704373,
+      "late_growth": 1.2989396113446678,
+      "memory_per_doubling_mid": -0.07618040450318227,
+      "memory_per_doubling_late": -0.010788903024749316,
+      "twin_per_doubling_late": -0.006049746566950606,
+      "lag_exponent": 0.5265738024426283,
+      "ageing_exponent": 0.4080264296242071
+     }
+    },
+    "SD35Medium + Gemma4": {
+     "first": {
+      "noise": 0.04793901913330963,
+      "noise_share": 0.8717931574065674,
+      "memory_start": 0.6951578122249141,
+      "memory_150": 0.27482509305529407,
+      "memory_end": 0.1880457419428611,
+      "stranger_change": 0.9177125913175297,
+      "reached_150": 0.28782234857545025,
+      "reached_500": 0.5220830594529192,
+      "late_growth": 1.3375904485941574,
+      "memory_per_doubling_mid": -0.004028919183036848,
+      "memory_per_doubling_late": -0.03265764755041774,
+      "twin_per_doubling_late": 0.011907651123351404,
+      "lag_exponent": 0.4515208433084437,
+      "ageing_exponent": 0.5747558375528433
+     },
+     "second": {
+      "noise": 0.017458650050716895,
+      "noise_share": 0.7911639557113948,
+      "memory_start": 0.6580360885481669,
+      "memory_150": 0.2504002181317472,
+      "memory_end": 0.16736662403240807,
+      "stranger_change": 0.8783279419523669,
+      "reached_150": 0.3077304100121327,
+      "reached_500": 0.5557987122250222,
+      "late_growth": 1.3474545043242254,
+      "memory_per_doubling_mid": -0.011589497509919467,
+      "memory_per_doubling_late": -0.02869037379950889,
+      "twin_per_doubling_late": 0.0073494347134806575,
+      "lag_exponent": 0.468256462743318,
+      "ageing_exponent": 0.5269744946141913
+     }
+    },
+    "SD35Medium + Moondream3": {
+     "first": {
+      "noise": 0.035634484291167334,
+      "noise_share": 0.7864935108975117,
+      "memory_start": 0.7407360069706376,
+      "memory_150": 0.3190022736588617,
+      "memory_end": 0.12176815727459263,
+      "stranger_change": 0.9180461235208618,
+      "reached_150": 0.3812269791104217,
+      "reached_500": 0.6478516905526999,
+      "late_growth": 1.3137420688552512,
+      "memory_per_doubling_mid": -0.05741656047759156,
+      "memory_per_doubling_late": -0.07559047270473643,
+      "twin_per_doubling_late": 0.01752443796181158,
+      "lag_exponent": 0.43166321032263577,
+      "ageing_exponent": 0.2655092910627054
+     },
+     "second": {
+      "noise": 0.030693891883620178,
+      "noise_share": 0.8320559506543909,
+      "memory_start": 0.7177006372217576,
+      "memory_150": 0.26684345634071144,
+      "memory_end": 0.10237501110287335,
+      "stranger_change": 1.009380971106351,
+      "reached_150": 0.4134213697058615,
+      "reached_500": 0.6837183954404581,
+      "late_growth": 1.2891764441307212,
+      "memory_per_doubling_mid": -0.056339540010164814,
+      "memory_per_doubling_late": -0.05090125099374003,
+      "twin_per_doubling_late": 0.01983485554668609,
+      "lag_exponent": 0.4982895582881665,
+      "ageing_exponent": 0.2320506223476057
+     }
+    },
+    "ZImageTurbo + Gemma4": {
+     "first": {
+      "noise": 0.03962286035413845,
+      "noise_share": 0.9084914973142454,
+      "memory_start": 0.7734726552132009,
+      "memory_150": 0.4583897957964921,
+      "memory_end": 0.27468856870047825,
+      "stranger_change": 0.9707078945813742,
+      "reached_150": 0.19991903328874408,
+      "reached_500": 0.41505738848430307,
+      "late_growth": 1.4698558365659302,
+      "memory_per_doubling_mid": -0.05532418039325601,
+      "memory_per_doubling_late": -0.06659802431911248,
+      "twin_per_doubling_late": 0.03370159672720278,
+      "lag_exponent": 0.5182696015420398,
+      "ageing_exponent": 0.5400381799484644
+     },
+     "second": {
+      "noise": 0.011366478294566882,
+      "noise_share": 0.8482056406485445,
+      "memory_start": 0.7481896128516143,
+      "memory_150": 0.3743891398904203,
+      "memory_end": 0.21901745117011168,
+      "stranger_change": 0.9398336236809052,
+      "reached_150": 0.21132744728511196,
+      "reached_500": 0.4398867537029267,
+      "late_growth": 1.4871777989997659,
+      "memory_per_doubling_mid": -0.052900734815976645,
+      "memory_per_doubling_late": -0.05829593099592437,
+      "twin_per_doubling_late": 0.009242664375598309,
+      "lag_exponent": 0.5707552425835506,
+      "ageing_exponent": 0.6553601702321419
+     }
+    },
+    "ZImageTurbo + Moondream3": {
+     "first": {
+      "noise": 0.02693331344175675,
+      "noise_share": 0.8517851242654666,
+      "memory_start": 0.800645990462425,
+      "memory_150": 0.4847307287540267,
+      "memory_end": 0.4397034804685106,
+      "stranger_change": 0.9522874426891823,
+      "reached_150": 0.2895638019210336,
+      "reached_500": 0.5312503756625416,
+      "late_growth": 1.3597133170163402,
+      "memory_per_doubling_mid": -0.036733571705525686,
+      "memory_per_doubling_late": -0.007371667258272564,
+      "twin_per_doubling_late": 0.004147802839099114,
+      "lag_exponent": 0.47645773418006604,
+      "ageing_exponent": 0.48849972270518943
+     },
+     "second": {
+      "noise": 0.018784181759584167,
+      "noise_share": 0.8729207372515103,
+      "memory_start": 0.7525065405344632,
+      "memory_150": 0.43214844329043967,
+      "memory_end": 0.3679769499770304,
+      "stranger_change": 0.9716122576973893,
+      "reached_150": 0.28673629764020653,
+      "reached_500": 0.5554315735192651,
+      "late_growth": 1.401719655755219,
+      "memory_per_doubling_mid": -0.029311225808755052,
+      "memory_per_doubling_late": -0.01836877191111185,
+      "twin_per_doubling_late": 0.008640729030383331,
+      "lag_exponent": 0.5056190733238906,
+      "ageing_exponent": 0.5752095244108918
+     }
+    }
+   }
+  },
+  "captions": {
+   "networks": 6,
+   "numbers": {
+    "noise": {
+     "first": {
+      "median": 0.03762867232265289,
+      "range": [
+       0.020293791099414503,
+       0.04793901913330963
+      ]
+     },
+     "second": {
+      "median": 0.01868397301704936,
+      "range": [
+       0.008404717667939699,
+       0.02809554810815211
+      ]
+     },
+     "rank_agreement_across_networks": 0.942857142857143
+    },
+    "noise_share": {
+     "first": {
+      "median": 0.861789140836017,
+      "range": [
+       0.7500996643722532,
+       0.9084914973142454
+      ]
+     },
+     "second": {
+      "median": 0.7941704883023497,
+      "range": [
+       0.6423754126766114,
+       0.8599039460607165
+      ]
+     },
+     "rank_agreement_across_networks": 1.0,
+     "median_absolute_difference": 0.06787218709756282
+    },
+    "memory_start": {
+     "first": {
+      "median": 0.7571043310919192,
+      "range": [
+       0.6951578122249141,
+       0.800645990462425
+      ]
+     },
+     "second": {
+      "median": 0.6908993244718431,
+      "range": [
+       0.6129684251503934,
+       0.7386067309143035
+      ]
+     },
+     "rank_agreement_across_networks": 0.7714285714285715,
+     "median_absolute_difference": 0.07897972372340761
+    },
+    "memory_150": {
+     "first": {
+      "median": 0.3932476801583579,
+      "range": [
+       0.27482509305529407,
+       0.4847307287540267
+      ]
+     },
+     "second": {
+      "median": 0.3074149243404132,
+      "range": [
+       0.21456273241043072,
+       0.3890259222171014
+      ]
+     },
+     "rank_agreement_across_networks": 1.0,
+     "median_absolute_difference": 0.08583275581794475
+    },
+    "memory_end": {
+     "first": {
+      "median": 0.24437522558929892,
+      "range": [
+       0.12176815727459263,
+       0.4397034804685106
+      ]
+     },
+     "second": {
+      "median": 0.18066361222276903,
+      "range": [
+       0.1045445290248593,
+       0.3578237806849837
+      ]
+     },
+     "rank_agreement_across_networks": 0.8285714285714287,
+     "median_absolute_difference": 0.06004189994605039
+    },
+    "stranger_change": {
+     "first": {
+      "median": 0.9426445379575257,
+      "range": [
+       0.9177125913175297,
+       0.98431387378597
+      ]
+     },
+     "second": {
+      "median": 0.8963540843140274,
+      "range": [
+       0.864777442796173,
+       0.949026976687116
+      ]
+     },
+     "rank_agreement_across_networks": -0.08571428571428573,
+     "median_absolute_difference": 0.051089209900761545
+    },
+    "reached_150": {
+     "first": {
+      "median": 0.2931195316229503,
+      "range": [
+       0.19991903328874408,
+       0.3812269791104217
+      ]
+     },
+     "second": {
+      "median": 0.3161988825583734,
+      "range": [
+       0.22640124343836493,
+       0.4497789551106284
+      ]
+     },
+     "rank_agreement_across_networks": 0.8285714285714287,
+     "median_absolute_difference": 0.027505807310131497
+    },
+    "reached_500": {
+     "first": {
+      "median": 0.5593332268580098,
+      "range": [
+       0.41505738848430307,
+       0.6478516905526999
+      ]
+     },
+     "second": {
+      "median": 0.5881371615964177,
+      "range": [
+       0.44422379795472305,
+       0.7134221630591618
+      ]
+     },
+     "rank_agreement_across_networks": 1.0,
+     "median_absolute_difference": 0.03180032924725881
+    },
+    "late_growth": {
+     "first": {
+      "median": 1.3486518828052487,
+      "range": [
+       1.3137420688552512,
+       1.4698558365659302
+      ]
+     },
+     "second": {
+      "median": 1.3436459225032742,
+      "range": [
+       1.2690015347680679,
+       1.4440374419130946
+      ]
+     },
+     "rank_agreement_across_networks": 1.0,
+     "median_absolute_difference": 0.020334082902234707
+    },
+    "memory_per_doubling_mid": {
+     "first": {
+      "median": -0.05461719501249254,
+      "range": [
+       -0.06412769980466627,
+       -0.004028919183036848
+      ]
+     },
+     "second": {
+      "median": -0.04933010688471029,
+      "range": [
+       -0.06779152906822548,
+       0.00964529132586593
+      ]
+     },
+     "rank_agreement_across_networks": 0.7714285714285715,
+     "median_absolute_difference": 0.007848647522805237
+    },
+    "memory_per_doubling_late": {
+     "first": {
+      "median": -0.04962783593476511,
+      "range": [
+       -0.08960410712199435,
+       -0.007371667258272564
+      ]
+     },
+     "second": {
+      "median": -0.04063619568465096,
+      "range": [
+       -0.06002074123406423,
+       -0.007253647447757223
+      ]
+     },
+     "rank_agreement_across_networks": 0.942857142857143,
+     "median_absolute_difference": 0.014386294935522848
+    },
+    "twin_per_doubling_late": {
+     "first": {
+      "median": 0.014716044542581491,
+      "range": [
+       0.003112786437333979,
+       0.06965689326603651
+      ]
+     },
+     "second": {
+      "median": 0.008066652445746609,
+      "range": [
+       -0.00630314246992017,
+       0.026245179380852513
+      ]
+     },
+     "rank_agreement_across_networks": 0.942857142857143
+    },
+    "lag_exponent": {
+     "first": {
+      "median": 0.49664171254702805,
+      "range": [
+       0.43166321032263577,
+       0.5268098979200155
+      ]
+     },
+     "second": {
+      "median": 0.5000812870898719,
+      "range": [
+       0.4261161435812869,
+       0.5303892806945204
+      ]
+     },
+     "rank_agreement_across_networks": 0.942857142857143,
+     "median_absolute_difference": 0.004814171738943496
+    },
+    "ageing_exponent": {
+     "first": {
+      "median": 0.4483187005470549,
+      "range": [
+       0.2655092910627054,
+       0.5747558375528433
+      ]
+     },
+     "second": {
+      "median": 0.44066466571742124,
+      "range": [
+       0.23465956383882086,
+       0.533356840814752
+      ]
+     },
+     "rank_agreement_across_networks": 1.0,
+     "median_absolute_difference": 0.019850871376081575
+    }
+   },
+   "claims": {
+    "memory is lower at 1,000 than at 150": {
+     "first": 6,
+     "second": 6,
+     "networks_where_they_agree": 6
+    },
+    "memory still falling after 400": {
+     "first": 6,
+     "second": 6,
+     "networks_where_they_agree": 6
+    },
+    "prompts end closer together than they start": {
+     "first": 6,
+     "second": 6,
+     "networks_where_they_agree": 6
+    },
+    "prompts end over 3% closer together": {
+     "first": 4,
+     "second": 6,
+     "networks_where_they_agree": 4
+    },
+    "displacement still growing at lag 500": {
+     "first": 6,
+     "second": 6,
+     "networks_where_they_agree": 6
+    },
+    "displacement grows more slowly than a random walk's": {
+     "first": 6,
+     "second": 6,
+     "networks_where_they_agree": 6
+    },
+    "a run moves less the older it is": {
+     "first": 6,
+     "second": 6,
+     "networks_where_they_agree": 6
+    }
+   },
+   "by_network": {
+    "Flux2Klein + Gemma4": {
+     "first": {
+      "noise": 0.04478491389419464,
+      "noise_share": 0.8810125464292582,
+      "memory_start": 0.7952169498691523,
+      "memory_150": 0.41290103094040276,
+      "memory_end": 0.229612914328851,
+      "stranger_change": 0.98431387378597,
+      "reached_150": 0.296675261324867,
+      "reached_500": 0.587416078053478,
+      "late_growth": 1.421562854740805,
+      "memory_per_doubling_mid": -0.053910209631729065,
+      "memory_per_doubling_late": -0.08960410712199435,
+      "twin_per_doubling_late": 0.06965689326603651,
+      "lag_exponent": 0.5168256909139901,
+      "ageing_exponent": 0.28805527845750645
+     },
+     "second": {
+      "noise": 0.01942770783092471,
+      "noise_share": 0.8223268750302007,
+      "memory_start": 0.7386067309143035,
+      "memory_150": 0.3242342820020354,
+      "memory_end": 0.1914088142202771,
+      "stranger_change": 0.9122912206982673,
+      "reached_150": 0.30755644552662087,
+      "reached_500": 0.5975434633983083,
+      "late_growth": 1.4033041377844793,
+      "memory_per_doubling_mid": -0.055964523713825404,
+      "memory_per_doubling_late": -0.06002074123406423,
+      "twin_per_doubling_late": 0.026245179380852513,
+      "lag_exponent": 0.5153598450607447,
+      "ageing_exponent": 0.31496520353005797
+     }
+    },
+    "Flux2Klein + Moondream3": {
+     "first": {
+      "noise": 0.020293791099414503,
+      "noise_share": 0.7500996643722532,
+      "memory_start": 0.7266287428579312,
+      "memory_150": 0.3735943293763131,
+      "memory_end": 0.25913753684974683,
+      "stranger_change": 0.933001633225869,
+      "reached_150": 0.3356052902122593,
+      "reached_500": 0.5927907772478405,
+      "late_growth": 1.3240480710613618,
+      "memory_per_doubling_mid": -0.06412769980466627,
+      "memory_per_doubling_late": -0.019954639613324374,
+      "twin_per_doubling_late": 0.003112786437333979,
+      "lag_exponent": 0.5268098979200155,
+      "ageing_exponent": 0.40813767838892034
+     },
+     "second": {
+      "noise": 0.008404717667939699,
+      "noise_share": 0.6423754126766114,
+      "memory_start": 0.6129684251503934,
+      "memory_150": 0.29059556667879094,
+      "memory_end": 0.17095030368844988,
+      "stranger_change": 0.8753588375840102,
+      "reached_150": 0.3647596368708937,
+      "reached_500": 0.6272250262719381,
+      "late_growth": 1.3016386222132181,
+      "memory_per_doubling_mid": -0.06779152906822548,
+      "memory_per_doubling_late": -0.007253647447757223,
+      "twin_per_doubling_late": -0.00630314246992017,
+      "lag_exponent": 0.5303892806945204,
+      "ageing_exponent": 0.3953458607093087
+     }
+    },
+    "SD35Medium + Gemma4": {
+     "first": {
+      "noise": 0.04793901913330963,
+      "noise_share": 0.8717931574065674,
+      "memory_start": 0.6951578122249141,
+      "memory_150": 0.27482509305529407,
+      "memory_end": 0.1880457419428611,
+      "stranger_change": 0.9177125913175297,
+      "reached_150": 0.28782234857545025,
+      "reached_500": 0.5220830594529192,
+      "late_growth": 1.3375904485941574,
+      "memory_per_doubling_mid": -0.004028919183036848,
+      "memory_per_doubling_late": -0.03265764755041774,
+      "twin_per_doubling_late": 0.011907651123351404,
+      "lag_exponent": 0.4515208433084437,
+      "ageing_exponent": 0.5747558375528433
+     },
+     "second": {
+      "noise": 0.02809554810815211,
+      "noise_share": 0.813614555135301,
+      "memory_start": 0.6151885761252996,
+      "memory_150": 0.21456273241043072,
+      "memory_end": 0.15785964066846583,
+      "stranger_change": 0.8849563500985368,
+      "reached_150": 0.31481493534353583,
+      "reached_500": 0.5492810621355914,
+      "late_growth": 1.3208873154374388,
+      "memory_per_doubling_mid": 0.00964529132586593,
+      "memory_per_doubling_late": -0.03074596475566798,
+      "twin_per_doubling_late": 0.006200503889993322,
+      "lag_exponent": 0.4261161435812869,
+      "ageing_exponent": 0.533356840814752
+     }
+    },
+    "SD35Medium + Moondream3": {
+     "first": {
+      "noise": 0.035634484291167334,
+      "noise_share": 0.7864935108975117,
+      "memory_start": 0.7407360069706376,
+      "memory_150": 0.3190022736588617,
+      "memory_end": 0.12176815727459263,
+      "stranger_change": 0.9180461235208618,
+      "reached_150": 0.3812269791104217,
+      "reached_500": 0.6478516905526999,
+      "late_growth": 1.3137420688552512,
+      "memory_per_doubling_mid": -0.05741656047759156,
+      "memory_per_doubling_late": -0.07559047270473643,
+      "twin_per_doubling_late": 0.01752443796181158,
+      "lag_exponent": 0.43166321032263577,
+      "ageing_exponent": 0.2655092910627054
+     },
+     "second": {
+      "noise": 0.01794023820317401,
+      "noise_share": 0.6836714144382842,
+      "memory_start": 0.6591428698284619,
+      "memory_150": 0.24268789992425344,
+      "memory_end": 0.1045445290248593,
+      "stranger_change": 0.949026976687116,
+      "reached_150": 0.4497789551106284,
+      "reached_500": 0.7134221630591618,
+      "late_growth": 1.2690015347680679,
+      "memory_per_doubling_mid": -0.0453830946955403,
+      "memory_per_doubling_late": -0.054968245962684806,
+      "twin_per_doubling_late": 0.01902720958021131,
+      "lag_exponent": 0.4377121710260179,
+      "ageing_exponent": 0.23465956383882086
+     }
+    },
+    "ZImageTurbo + Gemma4": {
+     "first": {
+      "noise": 0.03962286035413845,
+      "noise_share": 0.9084914973142454,
+      "memory_start": 0.7734726552132009,
+      "memory_150": 0.4583897957964921,
+      "memory_end": 0.27468856870047825,
+      "stranger_change": 0.9707078945813742,
+      "reached_150": 0.19991903328874408,
+      "reached_500": 0.41505738848430307,
+      "late_growth": 1.4698558365659302,
+      "memory_per_doubling_mid": -0.05532418039325601,
+      "memory_per_doubling_late": -0.06659802431911248,
+      "twin_per_doubling_late": 0.03370159672720278,
+      "lag_exponent": 0.5182696015420398,
+      "ageing_exponent": 0.5400381799484644
+     },
+     "second": {
+      "noise": 0.020601261373898914,
+      "noise_share": 0.8599039460607165,
+      "memory_start": 0.7252974999486488,
+      "memory_150": 0.33911041401811215,
+      "memory_end": 0.19037692075708817,
+      "stranger_change": 0.864777442796173,
+      "reached_150": 0.22640124343836493,
+      "reached_500": 0.44422379795472305,
+      "late_growth": 1.4440374419130946,
+      "memory_per_doubling_mid": -0.053277119073880275,
+      "memory_per_doubling_late": -0.050526426613633935,
+      "twin_per_doubling_late": 0.009932801001499895,
+      "lag_exponent": 0.5168865345325235,
+      "ageing_exponent": 0.5279924366868628
+     }
+    },
+    "ZImageTurbo + Moondream3": {
+     "first": {
+      "noise": 0.02693331344175675,
+      "noise_share": 0.8517851242654666,
+      "memory_start": 0.800645990462425,
+      "memory_150": 0.4847307287540267,
+      "memory_end": 0.4397034804685106,
+      "stranger_change": 0.9522874426891823,
+      "reached_150": 0.2895638019210336,
+      "reached_500": 0.5312503756625416,
+      "late_growth": 1.3597133170163402,
+      "memory_per_doubling_mid": -0.036733571705525686,
+      "memory_per_doubling_late": -0.007371667258272564,
+      "twin_per_doubling_late": 0.004147802839099114,
+      "lag_exponent": 0.47645773418006604,
+      "ageing_exponent": 0.48849972270518943
+     },
+     "second": {
+      "noise": 0.013416921829969397,
+      "noise_share": 0.7747264214693984,
+      "memory_start": 0.7226557791152243,
+      "memory_150": 0.3890259222171014,
+      "memory_end": 0.3578237806849837,
+      "stranger_change": 0.907751818529518,
+      "reached_150": 0.317582829773211,
+      "reached_500": 0.5787308597945271,
+      "late_growth": 1.3664045295691098,
+      "memory_per_doubling_mid": -0.009454030385699707,
+      "memory_per_doubling_late": -0.011217663725547439,
+      "twin_per_doubling_late": 0.001245086998638963,
+      "lag_exponent": 0.4848027291189991,
+      "ageing_exponent": 0.48598347072553383
+     }
+    }
+   }
+  }
+ }
+}
