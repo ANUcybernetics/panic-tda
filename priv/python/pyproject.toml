@@ -27,3 +27,6 @@ dependencies = [
   "backoff>=2.2",
   "evoc>=0.3",
 ]
+
+[tool.uv]
+exclude-newer = "7 days"
