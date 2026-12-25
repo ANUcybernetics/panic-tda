@@ -6,9 +6,12 @@
 #   "numpy>=2.0",
 #   "scipy>=1.13",
 #   "matplotlib>=3.9",
-#   "httpx>=0.27",
+#   "httpx2",
 #   "openpyxl>=3.1",
 # ]
+#
+# [tool.uv]
+# exclude-newer = "7 days"
 # ///
 """A prompt set that crosses concreteness with typicality (TASK-115 AC#1, CPU, GPU, CPU)
 
@@ -169,12 +172,12 @@ def names_something(prompt: str, category: str) -> bool:
 
 
 def fetch(url: str, name: str) -> pathlib.Path:
-    import httpx
+    import httpx2
 
     path = RAW / "sources" / name
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(httpx.get(url, follow_redirects=True, timeout=120).content)
+        path.write_bytes(httpx2.get(url, follow_redirects=True, timeout=120).content)
     return path
 
 
