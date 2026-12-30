@@ -12,8 +12,8 @@ to:
    (a cycling list of models)
 2. starting from a specified initial prompt, recursively iterate the output of
    one model in as the input of the next to create a "run" of model invocations
-3. embed each output into a high-dimensional embedding space using one or more
-   embedding models
+3. embed each text output into a high-dimensional embedding space using one or
+   more embedding models
 4. analyse the trajectories: clustering, distance statistics and (opt-in)
    persistence diagrams
 
@@ -51,7 +51,7 @@ example configuration:
 
 ```json
 {
-  "network": ["SD35Medium", "Moondream3"],
+  "networks": [["SD35Medium", "Moondream3"]],
   "prompts": ["a red apple"],
   "embedding_models": ["Qwen3Embed"],
   "max_length": 100,
@@ -61,17 +61,20 @@ example configuration:
 
 Fields:
 
-- **network**: a list of models that cycle (T2I -> I2T -> T2I -> ...)
-- **prompts**: initial text inputs; each prompt creates `num_runs` runs
+- **networks**: one or more networks, each a list of models that cycle (T2I ->
+  I2T -> T2I -> ...)
+- **prompts**: initial text inputs; each prompt creates `num_runs` runs in every
+  network
 - **embedding_models**: models used in the embeddings stage
 - **max_length**: number of model invocations per run
-- **num_runs** (optional, default 1): how many runs to create per prompt
+- **num_runs** (optional, default 1): how many runs to create per prompt in each
+  network
 - **i2t_max_new_tokens** (optional): uniform generation ceiling for every
   image-to-text model; defaults to each model's own limit
 - **i2t_instruction** (optional): the instruction given to every image-to-text
   model; defaults to "Describe this image."
-- **run_seeds** (optional): one text-to-image seed per run number, used at
-  every step of that run; by default every invocation draws its own seed
+- **run_seeds** (optional): one text-to-image seed per run number, used at every
+  step of that run; by default every invocation draws its own seed
 
 Then, to run the experiment:
 
@@ -100,19 +103,25 @@ mise exec -- mix experiment.resume abc123
 
 ### Approximate run times
 
-Measured on a single NVIDIA RTX 4090 with NF4 quantisation where applicable.
-Times include model loading/swapping overhead.
+Seconds per item when batched, on one NVIDIA RTX 6000 Ada.
 
-| Model             | Single | Batch of 3 (per image) |
-| ----------------- | ------ | ---------------------- |
-| **Text-to-image** |        |                        |
-| SD35Medium        | ~9s    | ~3s                    |
-| ZImageTurbo       | ~8s    | ~6s                    |
-| Flux2Klein        | ~20s   | ~7s                    |
-| Flux2Dev          | ~100s  | ~75s                   |
-| **Image-to-text** |        |                        |
-| Moondream3        | —      | ~2.4s                  |
-| Qwen25VL          | ~12s   | ~5s                    |
+| Model             | Per item |
+| ----------------- | -------- |
+| **Text-to-image** |          |
+| SD35Medium        | ~6.5 †   |
+| ZImageTurbo       | ~6       |
+| Flux2Klein        | ~4.1 †   |
+| Flux2Dev          | ~43 ‡    |
+| **Image-to-text** |          |
+| Moondream3        | ~2.4 ¶   |
+| Qwen25VL          | ~0.9 †   |
+| Qwen3VL           | ~4.0 ¶   |
+| Gemma4            | ~2.6 ¶   |
+| JoyCaption        | ~2.2 ¶   |
+
+† is a median over 300 batches of 40. ‡ is warm time from `mix gpu.bench` at
+`batch=4`. ¶ is per caption at natural length over a batch of four; Moondream3
+captions one image at a time. ZImageTurbo's figure is a rough estimate.
 
 The design space of different models is vast; with both fundamentally different
 architectures and many different finetunes of the same base models. This
@@ -172,9 +181,9 @@ truths about the process).
 
 ## Authors
 
-[Ben Swift](https://benswift.me) wrote the code, and Sunyeon Hong is the
+[Ben Swift](https://benswift.me) wrote the code, and Sungyeon Hong is the
 mastermind behind the TDA stuff.
 
 ## Licence
 
-MIT
+[MIT](LICENSE)

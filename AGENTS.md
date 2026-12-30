@@ -89,33 +89,16 @@ within-condition variation is attributable. Batched steps use per-item
 generators, so an image depends only on its own seed.
 
 Every model is pinned to an explicit upstream revision (`_REVISIONS` in
-`priv/python/panic_models.py`). The pipeline embeds only text: every second state
-in an alternating network is text, and a caption represents the image before it.
-`analysis/image_embedding.py` embeds the images of the panel and the follow-up.
+`priv/python/panic_models.py`). The pipeline embeds only text: every second
+state in an alternating network is text, and a caption represents the image
+before it. `analysis/image_embedding.py` embeds the images of the panel and the
+follow-up.
 
-### Approximate model run times
+### Model run times
 
-Seconds per item when batched, on one NVIDIA RTX 6000 Ada.
-
-| Model             | Per item |
-| ----------------- | -------- |
-| **Text-to-image** |          |
-| SD35Medium        | ~6.5 †   |
-| ZImageTurbo       | ~6       |
-| Flux2Klein        | ~4.1 †   |
-| Flux2Dev          | ~43 ‡    |
-| **Image-to-text** |          |
-| Moondream3        | ~2.4 ¶   |
-| Qwen25VL          | ~0.9 †   |
-| Qwen3VL           | ~4.0 ¶   |
-| Gemma4            | ~2.6 ¶   |
-| JoyCaption        | ~2.2 ¶   |
-
-† is a median over 300 batches of 40. ‡ is warm time from `mix gpu.bench` at
-`batch=4`. ¶ is per caption at natural length over a batch of four; the
-captioner batch cap is 40 (`_I2T_MAX_BATCH`), and Moondream3 captions serially.
-ZImageTurbo's figure is a rough estimate. Benchmark and quality gate:
-`mix gpu.bench`; history is in `backlog/docs/model-optimisation-log.md`.
+The README has the measured times. Benchmark and quality gate: `mix gpu.bench`;
+history is in `backlog/docs/model-optimisation-log.md`. The captioner batch cap
+is 40 (`_I2T_MAX_BATCH`).
 
 ### Other experiment tasks
 
