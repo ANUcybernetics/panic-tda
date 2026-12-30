@@ -96,9 +96,9 @@ follow-up.
 
 ### Model run times
 
-The README has the measured times. Benchmark and quality gate: `mix gpu.bench`;
-history is in `backlog/docs/model-optimisation-log.md`. The captioner batch cap
-is 40 (`_I2T_MAX_BATCH`).
+`docs/experiments.md` has the measured times. Benchmark and quality gate:
+`mix gpu.bench`; history is in `backlog/docs/model-optimisation-log.md`. The
+captioner batch cap is 40 (`_I2T_MAX_BATCH`).
 
 ### Other experiment tasks
 

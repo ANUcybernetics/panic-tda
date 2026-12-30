@@ -27,14 +27,16 @@ structure to the trajectories that the genAI model outputs "trace out". This
 tool is an attempt to quantify and understand that structure (see [_why?_](#why)
 below).
 
-## Requirements
+## Setup
+
+### Requirements
 
 - [mise](https://mise.jdx.dev/) for managing Erlang/Elixir versions (see
   `mise.toml`)
 - a GPU which supports CUDA (for running the genAI and embedding models)
 - SQLite3
 
-## Installation
+### Installation
 
 ```bash
 # install Erlang & Elixir via mise
@@ -44,7 +46,7 @@ mise install
 mise exec -- mix setup
 ```
 
-## Use
+## Usage
 
 Experiments are configured via JSON files and run with Mix tasks. Here's an
 example configuration:
@@ -59,17 +61,8 @@ example configuration:
 }
 ```
 
-Fields:
-
-- **networks**: one or more networks, each a list of models that cycle (T2I ->
-  I2T -> T2I -> ...)
-- **prompts**: initial text inputs; each prompt creates `num_runs` runs in every
-  network
-- **embedding_models**: models used in the embeddings stage
-- **max_length**: number of model invocations per run
-- **num_runs** (optional, default 1): how many runs to create per prompt in each
-  network
-
+The [config fields](docs/experiments.md#config-fields) set the networks,
+prompts, embedding models, run length and number of runs.
 `mise exec -- mix help experiment.run` lists the other optional fields. Then, to
 run the experiment:
 
@@ -94,44 +87,15 @@ embedding, `lib/panic_tda/models/embeddings.ex`, including dummy models for
 testing. The example above uses `SD35Medium` (text-to-image), `Moondream3`
 (image-to-text) and `Qwen3Embed` (text embedding).
 
-### Approximate run times
-
-Seconds per item when batched, on one NVIDIA RTX 6000 Ada.
-
-| Model             | Per item |
-| ----------------- | -------- |
-| **Text-to-image** |          |
-| SD35Medium        | ~6.5 †   |
-| ZImageTurbo       | ~6       |
-| Flux2Klein        | ~4.1 †   |
-| Flux2Dev          | ~43 ‡    |
-| **Image-to-text** |          |
-| Moondream3        | ~2.4 ¶   |
-| Qwen25VL          | ~0.9 †   |
-| Qwen3VL           | ~4.0 ¶   |
-| Gemma4            | ~2.6 ¶   |
-| JoyCaption        | ~2.2 ¶   |
-
-† is a median over 300 batches of 40. ‡ is warm time from `mix gpu.bench` at
-`batch=4`. ¶ is per caption at natural length over a batch of four; Moondream3
-captions one image at a time. ZImageTurbo's figure is a rough estimate.
+There are
+[approximate run times per item](docs/experiments.md#approximate-run-times) for
+the text-to-image and image-to-text models.
 
 The design space of different models is vast; with both fundamentally different
 architectures and many different finetunes of the same base models. This
 project's goals involve asking questions about both: are different architectures
 more likely to diverge (long-term trajectory-wise) than finetunes of the same
 model? Or is there no particular pattern there?
-
-## Testing
-
-Tests use ExUnit with dummy models (no GPU required):
-
-    mise exec -- mix test
-
-GPU smoke tests (all real model combinations) are tagged `:gpu` and excluded by
-default:
-
-    mise exec -- mix test --include gpu
 
 ## Why?
 
@@ -171,6 +135,17 @@ truths about the process).
 - does a certain genAI model "dominate" the behaviour of the network? or is the
   prompt more important? or is it an emergent property of the interactions
   between all models in the network?
+
+## Development
+
+Tests use ExUnit with dummy models (no GPU required):
+
+    mise exec -- mix test
+
+GPU smoke tests (all real model combinations) are tagged `:gpu` and excluded by
+default:
+
+    mise exec -- mix test --include gpu
 
 ## Authors
 
