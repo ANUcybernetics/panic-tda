@@ -69,14 +69,9 @@ Fields:
 - **max_length**: number of model invocations per run
 - **num_runs** (optional, default 1): how many runs to create per prompt in each
   network
-- **i2t_max_new_tokens** (optional): uniform generation ceiling for every
-  image-to-text model; defaults to each model's own limit
-- **i2t_instruction** (optional): the instruction given to every image-to-text
-  model; defaults to "Describe this image."
-- **run_seeds** (optional): one text-to-image seed per run number, used at every
-  step of that run; by default every invocation draws its own seed
 
-Then, to run the experiment:
+`mise exec -- mix help experiment.run` lists the other optional fields. Then, to
+run the experiment:
 
 ```bash
 # run an experiment
@@ -94,12 +89,10 @@ mise exec -- mix experiment.resume abc123
 
 ### Available models
 
-| Type            | Models                                                                      |
-| --------------- | --------------------------------------------------------------------------- |
-| text-to-image   | `SD35Medium`, `Flux2Klein`, `Flux2Dev`, `ZImageTurbo`                       |
-| image-to-text   | `Moondream3`, `Qwen25VL`, `Qwen3VL`, `Gemma4`, `JoyCaption`                 |
-| text embedding  | `Qwen3Embed`                                                                |
-| dummy (testing) | `DummyT2I`, `DummyI2T`, `DummyT2I2`, `DummyI2T2`, `DummyText`, `DummyText2` |
+Model names are listed in `lib/panic_tda/models/genai.ex` and, for text
+embedding, `lib/panic_tda/models/embeddings.ex`, including dummy models for
+testing. The example above uses `SD35Medium` (text-to-image), `Moondream3`
+(image-to-text) and `Qwen3Embed` (text embedding).
 
 ### Approximate run times
 
