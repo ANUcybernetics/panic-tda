@@ -6,5 +6,12 @@ sqlite = "latest"
 node = "26"
 uv = "latest"
 
+[env]
+# Ben's encrypted API keys. On any other machine the files don't exist, and mise
+# skips them.
+_.file = [
+  { path = "~/.dotfiles/private/secrets/huggingface.env.json", redact = true },
+]
+
 [tasks.test]
 run = "mix test"
